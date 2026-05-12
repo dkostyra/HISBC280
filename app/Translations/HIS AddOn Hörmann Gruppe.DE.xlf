@@ -8526,7 +8526,6 @@
         <trans-unit id="Table 4055436599 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Entry No.</source>
           <target>Lfd. Nr.</target>
-          <target>[NAB: SUGGESTION]yLfd. Nr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Entry No. - Property Caption</note>
         </trans-unit>
@@ -8539,8 +8538,7 @@
         <trans-unit id="Table 4055436599 - Field 3472623471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Journal Batch Name</source>
           <target>Buch.-Blattname</target>
-          <target>[NAB: SUGGESTION]Buch.-Blattstapelname</target>
-          <target>[NAB: SUGGESTION]Journalstapelname</target>
+          <target>Buch.-Blattstapelname</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Jnl. Batch Name - Property Caption</note>
         </trans-unit>

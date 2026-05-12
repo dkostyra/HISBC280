@@ -18138,6 +18138,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJQ Pmt. Import - ReportDataItem Integer - Method OnAfterGetRecord - NamedType ErrorLabel</note>
         </trans-unit>
+        <trans-unit id="Report 1753062516 - Control 3811185706 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Geben Sie den Datumsfilter für die Umsätze ein (z.B. 01.01.2023..31.12.2023)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISLieferanten LkSG - Control DateFilterField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1753062516 - Control 3811185706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Datumsfilter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISLieferanten LkSG - Control DateFilterField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2572097444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Opening</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23752,6 +23762,16 @@
           <source>No %1 for USER-ID %2 has been found. No general setting exists, too.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAHR Cockpit - Method GetCreateHRCockpitSetups - NamedType SetupMissingErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1275235215 - Field 2673076844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1074650993">
+          <source>Handyman Mobile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAHR Cockpit - Field Handyman Mobile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1275235215 - Field 2412228324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1074650993">
+          <source>Handyman Office</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAHR Cockpit - Field Handyman Office - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1275235215 - Field 1316667938 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1074650993">
           <source>Administration Project No.</source>
