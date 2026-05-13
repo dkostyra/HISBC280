@@ -1,4 +1,4 @@
-table 50059 HISJobLedgTimeLedgDupLog
+table 60000 HISJobLedgTimeLedgDupLog
 {
     Caption = 'Job Ledger Entry Time Ledger Duplicate Log';
     DataClassification = CustomerContent;

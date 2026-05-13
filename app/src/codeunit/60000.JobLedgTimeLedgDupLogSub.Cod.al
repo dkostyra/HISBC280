@@ -1,4 +1,4 @@
-codeunit 50171 HISJobLedgTimeLedgDupLogSub
+codeunit 60000 HISJobLedgTimeLedgDupLogSub
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobTransferLine, KVSPSAOnAfterCopyFieldsFromZDELineToJobJnlLine, '', false, false)]
     local procedure LogDuplicateTimeLedgerKVSPSAOnAfterCopyFieldsFromZDELineToJobJnlLine(var JobJournalLine: Record "Job Journal Line")
