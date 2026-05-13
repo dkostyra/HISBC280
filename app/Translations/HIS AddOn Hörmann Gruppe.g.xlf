@@ -10718,10 +10718,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeSheetTravelExpensesMgt - NamedType C_KVS_NoTEEmplFoundErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 547435309 - Method 3139913691 - NamedType 289760879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posten Restmenge %1, Status offen: %2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTMP Item ledger Entry Corr - Method PurchItemApplyCorr - NamedType ItemLedgCorrLabel</note>
+        <trans-unit id="Codeunit 3231779817 - NamedType 289920199" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sub-activity: </source>
+          <note from="Developer" annotates="general" priority="2">Teil.-Akt.: </note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTransferOrderEventSub - NamedType AddInfoTeilAkt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 326358099 - Method 1715094856 - NamedType 289920199" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sub-activity: </source>
+          <note from="Developer" annotates="general" priority="2">Teil.-Akt.: </note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTransferShipmentEventSub - Method KVSPSAOnBeforeAddDocumentLine - NamedType AddInfoTeilAkt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3347742361 - Method 3310093446 - NamedType 2020408937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ending Date must be given in Codeunit 50047.</source>
@@ -18148,6 +18153,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISLieferanten LkSG - Control DateFilterField - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1753062516 - Control 4246019522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Aktivieren Sie diese Option, um Debitoren statt Kreditoren anzuzeigen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISLieferanten LkSG - Control ShowCustomersField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1753062516 - Control 4246019522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Debitoren anzeigen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISLieferanten LkSG - Control ShowCustomersField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2572097444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Opening</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19942,11 +19957,6 @@
           <source>Release has been cancelled.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemCard - Change KVSKBAFinishItemMaintenance - Method OnBeforeAction - NamedType ReleaseCancelledErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 4194216884 - Action 404117143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
-          <source>EK-Storno korrigieren</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemLedgerEntries - Action HISProcessEntry - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 643312015 - Action 825008041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>EPlan Import Worksheet</source>
@@ -28122,6 +28132,16 @@
           <source>Print List Of Totals</source>
           <note from="Developer" annotates="general" priority="2">Titelzusammenstellung andrucken</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesQuote - Control PrintListOfTotals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 552454827 - Control 2540899594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1667190525">
+          <source>Print Add. Information</source>
+          <note from="Developer" annotates="general" priority="2">Zusätzliche Info drucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBATransferOrder - Control PrintInternalOptions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 1649420721 - Control 2540899594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 4174765295">
+          <source>Print Add. Information</source>
+          <note from="Developer" annotates="general" priority="2">Zusätzliche Info drucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBATransferShipment - Control PrintInternalOptions - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 4292224588 - Control 4000518296 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1096984969">
           <source>Printing Type</source>
