@@ -115,8 +115,6 @@ permissionset 50000 HISAllHISObjects
         tabledata HISJobBudgetEntryAdd = RIMD,
         table HISJobLedgerEntryAdd = X,
         tabledata HISJobLedgerEntryAdd = RIMD,
-        table HISJobLedgTimeLedgDupLog = X,
-        tabledata HISJobLedgTimeLedgDupLog = RIMD,
         table HISJobLossReason = X,
         tabledata HISJobLossReason = RIMD,
         table HISJobReportingBuffer = X,

@@ -8505,90 +8505,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgerEntryAdd - Field WorkPackageCode - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 4055436599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Ledger Entry Time Ledger Duplicate Log</source>
-          <target>Projektposten-Zeitposten-Doppelzuordnungsprotokoll</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 313599960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Call Stack</source>
-          <target>Aufrufliste</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Call Stack - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 1016837963 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Date/Time</source>
-          <target>Datum/Uhrzeit</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Date Time - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Entry No.</source>
-          <target>Lfd. Nr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Entry No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 2633630038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Existing Job Ledger Entry No.</source>
-          <target>Vorhandene Projektpostennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Existing Job Ledger Entry No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 3472623471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Journal Batch Name</source>
-          <target>Buch.-Blattname</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Jnl. Batch Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 3689732082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Journal Document No.</source>
-          <target>Buch.-Blatt-Belegnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Jnl. Document No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 1983155849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Journal Line No.</source>
-          <target>Buch.-Blattzeilennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Jnl. Line No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 1408512414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Journal Posting Date</source>
-          <target>Buch.-Blatt-Buchungsdatum</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Jnl. Posting Date - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 2826789419 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Journal Template Name</source>
-          <target>Buch.-Blattvorlagenname</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Jnl. Template Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 2843000315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Ledger Entry No.</source>
-          <target>Projektpostennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Job Ledger Entry No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job No.</source>
-          <target>Projektnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Job No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 2321756885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Time Ledger Entry No.</source>
-          <target>Zeitpostennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field Time Ledger Entry No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4055436599 - Field 2708250016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>User ID</source>
-          <target>Benutzer-ID</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobLedgTimeLedgDupLog - Field User ID - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3798397198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Loss Reason</source>
           <target>Projektverlustgrund</target>
@@ -11954,6 +11870,12 @@
           <target>Es gibt einen Filter auf %1 mit Filtergruppe %3, der noch nicht auf den Zuschlagsposten übertragen wurde: %2. (Siehe Codeunit 50035)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobEvaluationTemplateMgt - NamedType FilterMustBeTransferredToAdditionEntryMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1225868419 - NamedType 2844870214" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A Job Ledger Entry with the same Time Ledger Entry No. %1 already exists.</source>
+          <target>Ein Projektposten mit der gleichen Zeitpostennr. %1 existiert bereits.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobLedgTimeLedgDupLogSub - NamedType DoubleEntryconnectionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 838528064 - Method 3153185419 - NamedType 3511664788" size-unit="char" translate="yes" xml:space="preserve">
           <source>For Job %1 a deactivation was already posted.</source>
@@ -20288,6 +20210,18 @@
           <target>Startdatum</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control StartingDateReq - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2453807980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Find Data Inconsistencies between Job Ledger Entry and Time Ledger Entry</source>
+          <target>Finde Dateninkonsistenzen zwischen Projektposten und Zeitposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFindDataInconsistencies - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2453807980 - ReportLayout 3052838111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Time Ledger Entry Inconsistencies</source>
+          <target>Projektzeitposteninkonsistenzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFindDataInconsistencies - ReportLayout ExcelList - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2496024567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fixed Asset - Book Value Adv.</source>
