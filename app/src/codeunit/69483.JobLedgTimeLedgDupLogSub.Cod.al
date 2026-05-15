@@ -1,4 +1,4 @@
-codeunit 60000 HISJobLedgTimeLedgDupLogSub
+codeunit 69483 HISJobLedgTimeLedgDupLogSub
 {
     ObsoleteReason = 'Only for debugging and making sure the data is consistent';
     ObsoleteState = Pending;
