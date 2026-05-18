@@ -25,7 +25,7 @@ page 50035 "HISAudit Codes"
                 field("Average Assesment"; Rec."Average Assesment")
                 {
                     BlankZero = true;
-                    NotBlank = true;
+                    //NotBlank = true;
                     ShowMandatory = true;
                 }
                 field("Weightning Factor"; Rec."Weightning Factor") { }
