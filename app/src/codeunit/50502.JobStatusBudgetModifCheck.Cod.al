@@ -218,14 +218,15 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         JobLossReasonLoc: Record HISJobLossReason;
         UserSetupLoc: Record "User Setup";
         C_KVS_NoAllowancetoChangeStatusErr: Label 'You have, regarding to field %1 in user setup, no allowance to change the job status.';
+        HISConfirmLabel: Label 'Do you want to set Status to finished?';
     begin
         if CheckActivatedBySetup() and
            not UserHasPermission()
         then
             Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
 
-        if not (JobVar.Status in [JobVar.Status::Quote, JobVar.Status::Planning]) then
-            JobVar.FieldError(Status);
+        //if not (JobVar.Status in [JobVar.Status::Quote, JobVar.Status::Planning]) then
+        //    JobVar.FieldError(Status);
 
         JobLossReasonLoc.Reset();
         JobLossReasonLoc.Code := JobVar."HISJob Loss Reason Code";
@@ -242,7 +243,8 @@ codeunit 50502 HISJobStatusBudgetModifCheck
 
         JobVar."HISJob Loss Reason Code" := JobLossReasonLoc.Code;
         JobVar.HISLost := true;
-        JobVar.Validate(Status, Enum::"Job Status"::Completed);
+        if Confirm(HISConfirmLabel, true) then
+            JobVar.Validate(Status, Enum::"Job Status"::Completed);
         JobVar.Modify(true);
     end;
 
