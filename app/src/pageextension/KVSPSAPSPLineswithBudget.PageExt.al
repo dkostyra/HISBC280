@@ -205,8 +205,11 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                         Job: Record Job;
                         JobPSPLine: Record KVSPSAJobPSPLine;
                         HandymanMgt: Codeunit "HISExport Job To Handyman";
-                        PSPExportedLbl: Label 'PSP Lines exported to Handyman';
                         OrderNoText: Text;
+                        TooLongOrderNo: Text;
+                        TooLong: Boolean;
+                        PSPExportedLbl: Label 'PSP Lines exported to Handyman';
+                        PSPNotExportedLabel: Label 'None or not all PSP Lines could be exported, because the Order No %1 is longer than 20.';
                     begin
                         if not Job.Get(Rec."Job No.") then
                             exit;
@@ -217,12 +220,19 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                         JobPSPLine.SetFilter("HISInstallation Site", '<>%1', '');
                         if JobPSPLine.FindSet() then
                             repeat
-                                OrderNoText := JobPSPLine."Job No." + ' - ' + JobPSPLine."HISInstallation Site";
+                                OrderNoText := JobPSPLine."Job No." + '-' + JobPSPLine."HISInstallation Site";
                                 if StrLen(OrderNoText) <= 20 then
-                                    HandymanMgt.ExportToHandyman(JobPSPLine, Job);
+                                    HandymanMgt.ExportToHandyman(JobPSPLine, Job)
+                                else begin
+                                    TooLongOrderNo := OrderNoText;
+                                    TooLong := true;
+                                end;
                             until JobPSPLine.Next() = 0;
                         if GuiAllowed then
-                            Message(PSPExportedLbl);
+                            if TooLong then
+                                Message(PSPNotExportedLabel, TooLongOrderNo)
+                            else
+                                Message(PSPExportedLbl);
                     end;
                 }
                 action(HISResetHandymanStatusExported)
