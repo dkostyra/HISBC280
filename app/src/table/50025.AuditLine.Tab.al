@@ -31,46 +31,52 @@ table 50025 "HISAudit Line"
             begin
                 AuditCode.Get("Audit Code", "Audit Type");
 
-                if (Rating < AuditCode."Min. Value") or (Rating > AuditCode."Max. Value") then
+                if ((Rating < AuditCode."Min. Value") or (Rating > AuditCode."Max. Value")) and (Rating <> 0) then
                     Error(ErrValueEnterLabel, AuditCode."Min. Value", AuditCode."Max. Value");
 
-                if not AuditCode."School Rating" then
-                    Percent := (Rating / AuditCode."Max. Value") * 100
-                else begin
-                    Percent := 100 - ((Rating / (AuditCode."Max. Value" + 1)) * 100);
-                    if Rating = AuditCode."Min. Value" then
-                        Percent := 100;
-                    if Rating = AuditCode."Max. Value" then
-                        Percent := 0;
-                end;
-                if Percent <= 19 then
-                    Indicator := '*';
-                if Percent > 20 then
-                    Indicator := '**';
-                if Percent > 40 then
-                    Indicator := '***';
-                if Percent > 60 then
-                    Indicator := '****';
-                if Percent > 80 then
-                    Indicator := '*****';
-
-                if AuditCode."Default Description" <> '' then
-                    if (Comment = '') or (StrPos(AuditCode."Default Description", Comment) <> 0) then
-#pragma warning disable AA0139
-                        Comment := SelectStr(Rating, AuditCode."Default Description");
+                if Rating <> 0 then begin
+                    if not AuditCode."School Rating" then
+                        Percent := (Rating / AuditCode."Max. Value") * 100
+                    else begin
+                        Percent := 100 - ((Rating / (AuditCode."Max. Value" + 1)) * 100);
+                        if Rating = AuditCode."Min. Value" then
+                            Percent := 100;
+                        if Rating = AuditCode."Max. Value" then
+                            Percent := 0;
+                    end;
+                    if Percent <= 19 then
+                        Indicator := '*';
+                    if Percent > 20 then
+                        Indicator := '**';
+                    if Percent > 40 then
+                        Indicator := '***';
+                    if Percent > 60 then
+                        Indicator := '****';
+                    if Percent > 80 then
+                        Indicator := '*****';
 #pragma warning restore AA0139
 
-                "Weightning Value" := ((Percent * "Weightning Factor") / 100);
-                if Percent <= 40 then begin
-                    msgPercent := Percent;
-                    if "Max. Value" > 2 then
-                        if GuiAllowed then
-                            if not Confirm(QuestBadRatingLabel, false, Round(msgPercent, 0.01, '<'), Indicator) then
-                                Error('');
+                    "Weightning Value" := ((Percent * "Weightning Factor") / 100);
+                    if Percent <= 40 then begin
+                        msgPercent := Percent;
+                        if "Max. Value" > 2 then
+                            if GuiAllowed then
+                                if not Confirm(QuestBadRatingLabel, false, Round(msgPercent, 0.01, '<'), Indicator) then
+                                    Error('');
+                    end;
+                    Validate(Percent);
+                    if Percent = 100 then
+                        "Full Points" := true;
+#pragma warning disable AA0139
+
+                    if AuditCode."Default Description" <> '' then
+                        if (Comment = '') or (StrPos(AuditCode."Default Description", Comment) <> 0) then
+                            Comment := SelectStr(Rating, AuditCode."Default Description");
+                end else Begin
+                    Percent := 0;
+                    Comment := '';
                 end;
-                Validate(Percent);
-                if Percent = 100 then
-                    "Full Points" := true;
+
             end;
         }
         field(5; Percent; Decimal)

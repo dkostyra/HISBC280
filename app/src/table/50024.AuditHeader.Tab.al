@@ -535,6 +535,7 @@ table 50024 "HISAudit Header"
                                 SumWeightFactor += AuditLine."Weightning Factor";
                                 NoOfAuditLines += 1;
                             end;
+                            AuditLine.TestField(Rating);
                         until AuditLine.Next() = 0;
                         if (SumWeightFactor = 0) and (NoOfAuditLines <> 0) then
                             Rating := Round(SumPercent / NoOfAuditLines, 0.01)
