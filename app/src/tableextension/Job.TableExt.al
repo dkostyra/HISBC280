@@ -561,6 +561,7 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
+
         field(50095; HISReplicated; Boolean)
         {
             Caption = 'Replicated';
@@ -590,6 +591,34 @@ tableextension 50038 HISJob extends Job
             Caption = 'Partial Final Invoice Agreement';
             DataClassification = CustomerContent;
         }
+        // Start HIS Ticket#200186880
+        field(50102; "HISApplication Engineer"; Code[20])
+        {
+            Caption = 'Application Engineer';
+            DataClassification = CustomerContent;
+            TableRelation = Resource."No.";
+        }
+        field(50103; "HISApplication Engineer Name"; Text[100])
+        {
+            CalcFormula = lookup(Resource.Name where("No." = field("HISApplication Engineer")));
+            Caption = 'Application Engineer Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50104; "HISCAD Designer"; Code[20])
+        {
+            Caption = 'CAD Designer';
+            DataClassification = CustomerContent;
+            TableRelation = Resource."No.";
+        }
+        field(50105; "HISCAD Designer Name"; Text[100])
+        {
+            CalcFormula = lookup(Resource.Name where("No." = field("HISCAD Designer")));
+            Caption = 'CAD Designer Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        // Stop HIS Ticket#200186880
         // Start HIS Ticket#200177341
         field(50150; "HISImplementation type"; Option)
         {
