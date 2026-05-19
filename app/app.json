@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.5.3.20",
+  "version": "25.5.3.22",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -288,10 +288,6 @@
     {
       "from": 69480,
       "to": 69486
-    },
-    { 
-      "from": 60000,
-    "to": 60000
     },
     {
       "from": 71157,
