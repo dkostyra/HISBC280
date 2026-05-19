@@ -5,6 +5,8 @@
 // ---------------------------------------------------------------
 // 2026-01-20  AnMa    200177341   field "Implementation Type" added
 // 2026-02-19  AnMa    200179817   field "Klatt" added 
+// 2026-05-19  DaKo    200186880   fields "Application Engineer" + "CAD Designer" added
+// 2026-05-19  DaKo    200186880   fields "Application Engineer" + "CAD Designer" added
 pageextension 50037 HISJobCard extends "Job Card"
 {
     layout
@@ -244,6 +246,26 @@ pageextension 50037 HISJobCard extends "Job Card"
                     Visible = HLGFieldVisible;
                 }
                 field("HISPL IT Name"; Rec."HISPL IT Name")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISApplication Engineer"; Rec."HISApplication Engineer")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISApplication Engineer Name"; Rec."HISApplication Engineer Name")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISCAD Designer"; Rec."HISCAD Designer")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISCAD Designer Name"; Rec."HISCAD Designer Name")
                 {
                     ApplicationArea = All;
                     Visible = HLGFieldVisible;
