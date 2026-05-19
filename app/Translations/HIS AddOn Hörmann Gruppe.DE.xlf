@@ -11973,6 +11973,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 48466133 - Method 2183090307 - NamedType 2669716794" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set Status to finished?</source>
+          <target>Möchten Sie den Status auf Abgeschlossen setzen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType HISConfirmLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
           <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
           <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
@@ -24561,6 +24567,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
         </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Action 3545464831 - Method 1377591017 - NamedType 402576527" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 252783617">
+          <source>None or not all PSP Lines could be exported, because the Order No %1 is longer than 20.</source>
+          <target>Keine oder nicht alle PSP-Zeilen konnten exportiert werden, da die Bestellnummer %1 länger als 20 ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPNotExportedLabel</note>
+        </trans-unit>
         <trans-unit id="PageExtension 252783617 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
           <source>Reset Handyman Export Status</source>
           <target>Handyman Exportiert Status Zurücksetzen</target>
@@ -27129,6 +27141,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Method GetIndividualFieldCaption2 - NamedType IndividualFieldCaptionTxt</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 3287170979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Application Engineer</source>
+          <target>Application Engineer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISApplication Engineer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 1103048002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Application Engineer Name</source>
+          <target>Application Engineer Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISApplication Engineer Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 3983665999 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>AT FT</source>
           <target>AT FT</target>
@@ -27176,6 +27200,18 @@
           <target>Geschäftsbereich</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISBusiness Area - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 1158779019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>CAD Designer</source>
+          <target>CAD Designer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISCAD Designer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 2089393930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>CAD Designer Name</source>
+          <target>CAD Designer Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISCAD Designer Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 232521680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Commission Posted (SP)</source>
