@@ -65,6 +65,33 @@ page 50107 "HISAdvance Planning Entr Sub"
         }
     }
 
+    actions
+    {
+        area(Processing)
+        {
+            action(Navigate)
+            {
+                Caption = 'Search Entries', Comment = 'Posten suchen';
+                ApplicationArea = All;
+                Image = View;
+
+                trigger OnAction()
+                var
+                    Navigate: Page Navigate;
+                begin
+                    if (Rec."HISPosting Date" <> 0D) then
+                        Navigate.SetDoc(
+                            Rec."HISPosting Date",
+                            Rec."Advance Invoice No.")
+                    else
+                        Navigate.SetDoc(
+                            Rec."HISPurch. Inv. Posting Date",
+                            Rec."Advance Invoice No.");
+                    Navigate.Run();
+                end;
+            }
+        }
+    }
     procedure SetJobFilter(JobNoFilter: Text)
     begin
         if JobNoFilter <> '' then
