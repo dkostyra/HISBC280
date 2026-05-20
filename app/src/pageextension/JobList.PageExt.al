@@ -96,6 +96,7 @@ pageextension 50038 HISJobList extends "Job List"
             field("HISTime Liability (LCY)"; Rec."KVSPSATime Liability (LCY)") { ApplicationArea = All; }
             field("HISPayment Terms Code"; Rec."Payment Terms Code") { ApplicationArea = All; }
             field("HISOrder Date"; Rec."HISOrder Date") { ApplicationArea = All; }
+            field(HISOpeningDate; Rec.HISOpeningDate) { ApplicationArea = All; }
             field("HISShipping Date"; Rec."HISShipping Date") { ApplicationArea = All; }
             field("HISPlanned Ending Date"; Rec."HISPlanned Ending Date") { ApplicationArea = All; }
             field("HISPostings Allowed Until"; Rec."HISPostings Allowed Until") { ApplicationArea = All; }
