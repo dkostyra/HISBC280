@@ -1,35 +1,31 @@
 codeunit 50093 HISPSAZDECardPost
 {
-    // TODO Mit Project "version": "25.6.3388.23" aktivieren
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnAfterCode, '', false, false)]
-    local procedure AfterPost()
+    SingleInstance = true;
+
     var
         KVSPSAPostZDEHeader: Record "KVSPSAPost. ZDE-Header";
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnAfterCode, '', false, false)]
+    local procedure AfterPost()
     begin
         KVSPSAPostZDEHeader.Consistent := true;
     end;
 
-    // TODO Mit Project "version": "25.6.3388.23" aktivieren
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnBeforeCode, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnBeforeCode, '', false, false)]
     local procedure BeforePost()
     var
-        KVSPSAPostZDEHeader: Record "KVSPSAPost. ZDE-Header";
     begin
         KVSPSAPostZDEHeader.Consistent := false;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Cancel-Function", KVSPSAOnBeforeShowCanceledMsg, '', false, false)]
     local procedure AfterCancel()
-    var
-        KVSPSAPostZDEHeader: Record "KVSPSAPost. ZDE-Header";
     begin
         KVSPSAPostZDEHeader.Consistent := true;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Cancel-Function", KVSPSAOnBeforeCancelPostZDECard, '', false, false)]
     local procedure BeforeCancel()
-    var
-        KVSPSAPostZDEHeader: Record "KVSPSAPost. ZDE-Header";
     begin
         KVSPSAPostZDEHeader.Consistent := false;
     end;
