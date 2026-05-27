@@ -177,6 +177,12 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 begin
                     Rec.DrillDownShipToAddress();
                 end;
+
+                trigger OnValidate()
+                begin
+                    if rec.Type = Rec.Type::"Begin-Total" then
+                        CurrPage.Update(false);
+                end;
             }
         }
     }
