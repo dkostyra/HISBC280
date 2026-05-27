@@ -367,6 +367,29 @@ page 50106 HISJobLedgerAdvLedgerEntries
             }
         }
     }
+    actions
+    {
+        area(Processing)
+        {
+            action(Navigate)
+            {
+                Caption = 'Search Entries', Comment = 'Posten suchen';
+                ApplicationArea = All;
+                Image = Navigate;
+
+                trigger OnAction()
+                var
+                    Navigate: Page Navigate;
+                begin
+                    Navigate.SetDoc(
+                        Rec."Posting Date",
+                        Rec."Document No.");
+
+                    Navigate.Run();
+                end;
+            }
+        }
+    }
     protected var
         Dim1Visible: Boolean;
         Dim2Visible: Boolean;
