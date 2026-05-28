@@ -1,3 +1,10 @@
+
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-05-28  AnMa    200187122   Kreditorenartikelnummern aus Projekt werden nicht auf Einkaufsbestellung gedruckt
 codeunit 50068 HISExtCopyPSPManagement
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACopy PSP Management", KVSPSAOnAfterCopyPSPLineFieldsOnPSPCopy, '', false, false)]
@@ -53,7 +60,10 @@ codeunit 50068 HISExtCopyPSPManagement
             PurchHeader."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
             PurchHeader.Modify();
         end;
-        PurchaseLine."Vendor Item No." := JobBudgetLine."HISVendor Item No.";
+        // Start HIS Ticket#200187122
+        // PurchaseLine."Vendor Item No." := JobBudgetLine."HISVendor Item No.";
+        // Stop HIS Ticket#200187122
+
         PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."Starting Date");
         if JobBudgetLine."HISExpected Rcpt. Date" <> 0D then
             PurchaseLine.Validate("Expected Receipt Date", JobBudgetLine."HISExpected Rcpt. Date");
@@ -62,5 +72,10 @@ codeunit 50068 HISExtCopyPSPManagement
             PurchHeader.Validate("Shipment Method Code", JobBudgetLine.HISShipmentMethodCode);
             PurchHeader.Modify();
         end;
+        // Start HIS Ticket#200187122
+        if JobBudgetLine."HISVendor Item No." <> '' then
+            PurchaseLine."Vendor Item No." := JobBudgetLine."HISVendor Item No.";
+        PurchaseLine.Modify(false);
+        // Stop HIS Ticket#200187122
     end;
 }
