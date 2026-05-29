@@ -11203,6 +11203,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Entr Sub - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 930676624 - Action 3538210097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Search Entries</source>
+          <note from="Developer" annotates="general" priority="2">Posten suchen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Entr Sub - Action Navigate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1805710436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Planning Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14772,6 +14777,11 @@
           <source>Specifies which work type the resource applies to. Prices are updated based on this entry.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Work Type Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Action 3538210097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Search Entries</source>
+          <note from="Developer" annotates="general" priority="2">Posten suchen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Action Navigate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Ledger Addition Entries</source>
