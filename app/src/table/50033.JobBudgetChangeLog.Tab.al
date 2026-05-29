@@ -110,7 +110,10 @@ table 50033 "HISJob Budget Change Log"
                 JobBudEntry.Init();
                 JobBudEntry.Date := Today;
                 JobBudEntry."Job No." := JobPSPLine."Job No.";
-                JobBudEntry."Version No." := JobPSPLine."Version No.";
+                if StrLen(JobPSPLine."Version No.") = 1 then
+                    JobBudEntry."Version No." := CopyStr(StrSubstNo('00%1', JobPSPLine."Version No."), 1, MaxStrLen(JobBudEntry."Version No."))
+                else
+                    JobBudEntry."Version No." := JobPSPLine."Version No.";
                 JobBudEntry."Work Package Code" := JobPSPLine."No.";
                 JobBudEntry."Line No." := JobPSPLine."Line No.";
                 JobBudEntry."Starting Date" := JobPSPLine."Starting Date";
