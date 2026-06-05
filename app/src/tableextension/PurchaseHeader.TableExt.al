@@ -159,6 +159,8 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
                     end;
                     GlobalHISManagement.CheckMandatoryAuditPurchase(Rec);
                     HISFinishEntry := true;
+                    Rec.Modify();
+                    Commit();
                 end;
             end;
         }
