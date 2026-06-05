@@ -660,4 +660,10 @@ codeunit 50012 "HIS Events"
         end;
     end;
     // Stop HIS Ticket#200181063
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", OnAfterPurchOrderLineInsert, '', false, false)]
+    local Procedure HISOnAfterPurchOrderLineInsert(var PurchOrderLine: Record "Purchase Line"; var RequisitionLine: Record "Requisition Line"; var NextLineNo: Integer)
+    begin
+        PurchOrderLine.Validate("KVSPSABudget Line No.");
+    end;
 }
