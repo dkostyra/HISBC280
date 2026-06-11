@@ -7,6 +7,7 @@
 // 2026-02-26  AnMa    200180866   Feld "Approved On" -> Eingabe in "Von Summe" auf Zeilen bis nächste "Bis Summe" übertragen
 // 2026-04-13  AnMa    200179918   In Projekt Feld "Payment Terms Code" nicht vom Debitor übersteuern
 // 2026-04-09  AnMa    200181063   Feld HISOnHoldUserID in Kreditorenposten übertrage
+// 2026-06-09  AnMa    200186086   DC Document KFZ-Code in EK-Beleg und dort nicht ändern, wenn Arbeitspaket geändert wird.
 
 codeunit 50012 "HIS Events"
 {
@@ -666,4 +667,25 @@ codeunit 50012 "HIS Events"
     begin
         PurchOrderLine.Validate("KVSPSABudget Line No.");
     end;
+
+    // START HIS Ticket#200186086
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line",
+                     'OnAfterValidateEvent', 'KVSPSAWork Package Code', false, false)]
+    local procedure PurchLineOnAfterValidateWorkType(
+        var Rec: Record "Purchase Line";
+        var xRec: Record "Purchase Line")
+    begin
+        if Rec."Dimension Set ID" <> xRec."Dimension Set ID" then
+            Rec.CopyKFZDimension(Rec, xRec."Dimension Set ID");
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
+    local procedure PurchLineOnAfterModifyEvent(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    begin
+        if (Rec."Dimension Set ID" <> xRec."Dimension Set ID") and (Rec."KVSPSAWork Package Code" <> xRec."KVSPSAWork Package Code") then begin
+            Rec.CopyKFZDimension(Rec, xRec."Dimension Set ID");
+            Rec.Modify(false);
+        end
+    end;
+    // STOP HIS Ticket#200186086
 }
