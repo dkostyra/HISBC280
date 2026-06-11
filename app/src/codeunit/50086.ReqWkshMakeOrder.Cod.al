@@ -23,6 +23,8 @@ codeunit 50086 HISReqWkshMakeOrder
 
     local procedure TransferFieldsToPurchaseHeader(pReqLine: Record "Requisition Line"; var pPurchOrderLine: Record "Purchase Line"; var pPurchOrderHeader: Record "Purchase Header");
     begin
+        if (pPurchOrderLine."Variant Code" = '') and (pReqLine."Variant Code" <> '') then
+            pPurchOrderLine.Validate("Variant Code", pReqLine."Variant Code");
         pPurchOrderLine."HISCustomer Reference" := pReqLine."HISCustomer Reference";
         if (pPurchOrderHeader."HISCustomer Reference" = '') and (pReqLine."HISCustomer Reference" <> '') then begin
             pPurchOrderHeader."HISCustomer Reference" := pReqLine."HISCustomer Reference";
