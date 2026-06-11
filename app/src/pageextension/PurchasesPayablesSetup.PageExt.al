@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 09.06.2026  AnMa    200186187   Steuerung Benutzersperre DC Dokument
+
 pageextension 50086 HISPurchasesPayablesSetup extends "Purchases & Payables Setup"
 {
     layout
@@ -49,6 +56,9 @@ pageextension 50086 HISPurchasesPayablesSetup extends "Purchases & Payables Setu
                 field(HISSkipExpReceipDateValidation; Rec.HISSkipExpReceipDateValidation) { ApplicationArea = All; }
                 field("HISAlways continue Workflow"; Rec."HISAlways continue Workflow") { ApplicationArea = All; }
                 field("HISDC No Description Confirm."; Rec."HISDC No Description Confirm.") { ApplicationArea = All; }
+                // START HIS Ticket#200186187
+                field("HISDC Document User Lock"; Rec."HISDC Document User Lock") { ApplicationArea = All; }
+                // STOP HIS Ticket#200186187
                 field("HISaWF Status Restart"; Rec."HISaWF Status Restart") { ApplicationArea = All; }
                 field(HISValidateSalesPriceList; Rec.HISValidateSalesPriceList) { ApplicationArea = All; }
             }

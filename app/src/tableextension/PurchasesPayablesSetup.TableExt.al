@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 09.06.2026  AnMa    200186187   Steuerung Benutzersperre DC Dokument
 tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Setup"
 {
     fields
@@ -132,6 +138,14 @@ tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Set
             ToolTip = 'Not ask if Document Capture Description in Document is changed.';
             DataClassification = CustomerContent;
         }
+        // START HIS Ticket#200186187
+        field(50201; "HISDC Document User Lock"; Boolean)
+        {
+            Caption = 'DC Document User Lock', comment = 'DC Beleg Benutzersperre';
+            DataClassification = CustomerContent;
+        }
+        // STOP HIS Ticket#200186187
+
         field(50300; HISCrPurchQuoPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Quote Permission Set Role ID';
