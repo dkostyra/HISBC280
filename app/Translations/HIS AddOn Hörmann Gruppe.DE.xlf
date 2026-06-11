@@ -23037,6 +23037,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISZerberus Sanction Check Log - ReportLabel TitleCaption</note>
         </trans-unit>
+        <trans-unit id="Report 87884502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>TMP Set Purch. Price PSP Line</source>
+          <target>TMP EK-Preis in PSP setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report TMPSetPurchPrice PSPBudgetLine - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Query 3723527059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Budget Lines Per Effort Type</source>
           <target>Budgetzeilen per Aufwandstyp</target>
@@ -23306,6 +23312,24 @@
           <target>Artikel aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCatalogItemList - Action HISUpdateItem - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 964280210 - Action 2085929355 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4105952328">
+          <source>Edit Document</source>
+          <target>Erfassung</target>
+          <note from="Developer" annotates="general" priority="2">Beleg bearbeiten"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCDocumentListWithImage - Action HISEditDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 964280210 - Action 2085929355 - Method 1377591017 - NamedType 3959755605" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 964280210">
+          <source>The document is currently being edited by User %1.</source>
+          <target>Der Beleg wird zur Zeit von Benutzer %1 bearbeitet.</target>
+          <note from="Developer" annotates="general" priority="2">Beleg wird aktuell von User %1 bearbeitet.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCDocumentListWithImage - Action HISEditDocument - Method OnAction - NamedType CNF_EditDocumentOpen</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 964280210 - Action 711461118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4105952328">
+          <source>Finish Edit Document</source>
+          <target>Belegbearbeitung beenden</target>
+          <note from="Developer" annotates="general" priority="2">Beleg bearbeiten beenden"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCDocumentListWithImage - Action HISFinishEditDocument - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 964280210 - Control 2970649387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4105952328">
           <source>Vendor Name</source>
@@ -25958,6 +25982,12 @@
           <target>Artikelbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISBinContent - Field HISItem Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1441342051 - Field 1941029745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2539190021">
+          <source>Processed by UserID</source>
+          <target>Bearbeitung durch Benutzer-ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDC Document - Field HISProcessed by UserID - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2758573435 - Field 1076094735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2420789181">
           <source>Employee (Salary)</source>
@@ -31052,6 +31082,12 @@
           <target>Anlage Einkaufsreklamation Berechtigungssatzrollen-ID</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISCrPurchRetOPermRoleID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 968547476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>DC Document User Lock</source>
+          <target>DC Beleg Benutzersperre</target>
+          <note from="Developer" annotates="general" priority="2">DC Beleg Benutzersperre</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Document User Lock - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 2621251418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Not ask if Document Capture Description in Document is changed.</source>
