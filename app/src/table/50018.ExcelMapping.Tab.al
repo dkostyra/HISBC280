@@ -451,6 +451,11 @@ table 50018 "HISExcel Mapping"
             Caption = 'Indent';
             ToolTip = 'Einrückungsebene für hierarchische Darstellung der Mapping-Zeilen.';
         }
+        field(310; "XML Element Name"; Text[250])
+        {
+            Caption = 'XML Element Name';
+            ToolTip = 'XPath-Ausdruck oder Elementname für den XML-Import. Beispiel: /Order/Header/OrderNo oder einfach OrderNo. Bei verschachtelten Strukturen den vollständigen Pfad angeben.';
+        }
     }
 
     keys

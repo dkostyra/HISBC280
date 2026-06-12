@@ -230,6 +230,7 @@ page 50021 "HISExcel Mapping Subpage"
                 }
                 field("Destination Field Name"; Rec."Destination Field Name") { }
                 field("Import Deletion"; Rec."Import Deletion") { }
+                field("XML Element Name"; Rec."XML Element Name") { }
             }
         }
     }

@@ -15,6 +15,7 @@ report 50053 HISX2Excel
             trigger OnPreDataItem()
             var
                 csvHandler: Codeunit HISX2ExcelCSVHandler;
+                xmlHandler: Codeunit HISX2ExcelXMLHandler;
                 ImportReportNo: Integer;
             begin
                 RecIDCol := GetRecIDCol();
@@ -30,7 +31,10 @@ report 50053 HISX2Excel
                         else
                             csvHandler.ImportCSVWithBlob(ExMapHeader, TempExcelBuf);
                     end else
-                        ImportExcelFileToExcelBuffer();
+                        if ExMapHeader.XML then begin
+                            xmlHandler.ImportXMLToExcelBuffer(ExMapHeader, TempExcelBuf);
+                        end else
+                            ImportExcelFileToExcelBuffer();
                     if not ExMapHeader."Import Only" then begin
                         if not ExMapHeader."No Header Info" then begin
                             TempExcelBuf.Get(1, 2);
@@ -362,14 +366,18 @@ report 50053 HISX2Excel
     trigger OnPostReport()
     var
         csvHandler: Codeunit HISX2ExcelCSVHandler;
+        xmlHandler: Codeunit HISX2ExcelXMLHandler;
     begin
         if not IsImport then begin
             if ExMapHeader.CSV then
                 csvHandler.ExportCSVFromExcelBuffer(ExMapHeader, TempExcelBuf)
-            else begin
-                CreateAndFillExcelBuffer(TempExcelBuf);
-                DownloadAndOpenExcel(TempExcelBuf);
-            end;
+            else
+                if ExMapHeader.XML then
+                    xmlHandler.ExportXMLFromExcelBuffer(ExMapHeader, TempExcelBuf)
+                else begin
+                    CreateAndFillExcelBuffer(TempExcelBuf);
+                    DownloadAndOpenExcel(TempExcelBuf);
+                end;
         end else
             if ExMapHeader."Post-Processing Codeunit" <> 0 then
                 Codeunit.Run(ExMapHeader."Post-Processing Codeunit");
