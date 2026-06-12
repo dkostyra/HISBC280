@@ -234,6 +234,11 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'CSV Format';
             ToolTip = 'Set to true when you want to import or export CSV Files instad of Excel Files. No Sheet functionality.';
         }
+        field(48; XML; Boolean)
+        {
+            Caption = 'XML Format';
+            ToolTip = 'Set to true when you want to import XML files. Use "XML Element Name" on mapping lines to define the XPath per field.';
+        }
         field(45; Company; Text[50])
         {
             Caption = 'Company';
