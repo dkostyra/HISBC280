@@ -208,7 +208,7 @@ xmlport 50026 HISExportKWPCustLedgEntries
         exit(Format(pDate, 0, '<Closing><Day,2><Month,2><Year4>'));
     end;
 
-    local procedure TextFormat(pInput: Text[50]): Text[50]
+    local procedure TextFormat(pInput: Text[250]): Text[50]
     var
         GF: Label '"';
     begin
@@ -217,7 +217,7 @@ xmlport 50026 HISExportKWPCustLedgEntries
         else begin
             if StrLen(pInput) > 48 then
                 pInput := CopyStr(pInput, 1, 48);
-            exit(CopyStr(GF + pInput + GF, 1, MaxStrLen(pInput)));
+            exit(CopyStr(GF + pInput + GF, 1, 50));
         end;
     end;
 }
