@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-06-09  AnMa    200186086   procedure KFZ-Code setzen
+
 tableextension 50014 HISPurchaseLine extends "Purchase Line"
 {
     fields
@@ -365,4 +372,36 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
         FaPostingDimLoc.AssignFAPostingDim(Enum::"Gen. Journal Line FA Posting Type"::"Acquisition Cost", false, Rec."Dimension Set ID");
         DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
     end;
+
+    // START HIS Ticket#200186086
+    procedure CopyKFZDimension(var PurchLine: Record "Purchase Line"; OldDimSetID: Integer)
+    var
+        TempDimSetEntry: Record "Dimension Set Entry" temporary;
+        OldDimSetEntry: Record "Dimension Set Entry";
+        DimMgt: Codeunit DimensionManagement;
+    begin
+        OldDimSetEntry.SetRange("Dimension Set ID", OldDimSetID);
+        OldDimSetEntry.SetRange("Dimension Code", 'KFZ');
+
+        if not OldDimSetEntry.FindFirst() then
+            exit;
+
+        DimMgt.GetDimensionSet(TempDimSetEntry, Rec."Dimension Set ID");
+
+        TempDimSetEntry.SetRange("Dimension Code", 'KFZ');
+        if TempDimSetEntry.FindFirst() then
+            TempDimSetEntry.Delete();
+
+        TempDimSetEntry.Reset();
+
+        TempDimSetEntry.Init();
+        TempDimSetEntry."Dimension Code" := 'KFZ';
+        TempDimSetEntry."Dimension Value Code" := OldDimSetEntry."Dimension Value Code";
+        TempDimSetEntry."Dimension Value ID" := OldDimSetEntry."Dimension Value ID";
+        TempDimSetEntry.Insert();
+
+        Rec."Dimension Set ID" :=
+            DimMgt.GetDimensionSetID(TempDimSetEntry);
+    end;
+    // STOP HIS Ticket#200186086
 }
