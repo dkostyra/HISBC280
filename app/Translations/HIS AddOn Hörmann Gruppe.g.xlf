@@ -4233,6 +4233,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field View Formula - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2243984676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XPath-Ausdruck oder Elementname für den XML-Import. Beispiel: /Order/Header/OrderNo oder einfach OrderNo. Bei verschachtelten Strukturen den vollständigen Pfad angeben.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field XML Element Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2243984676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML Element Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field XML Element Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Mapping Header</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4582,6 +4592,16 @@
           <source>View Formula</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field View Formula - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1591033283 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set to true when you want to import XML files. Use "XML Element Name" on mapping lines to define the XPath per field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1591033283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML Format</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4270088414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export KWP</source>
@@ -10807,6 +10827,11 @@
           <source>Please specify csv delimiter in Field Delimiter</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelCSVHandler - Method ImportCSVWithBlob - NamedType lblDelimiterError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1668452282 - Method 521882412 - NamedType 449937094" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML-Datei konnte nicht geladen werden: %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelXMLHandler - Method ImportXMLToExcelBuffer - NamedType ErrXMLLoad</note>
         </trans-unit>
         <trans-unit id="Codeunit 1040453429 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
           <source>No approval account was found.  This is required for the activated vacation approval.</source>
