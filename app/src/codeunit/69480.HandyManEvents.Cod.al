@@ -25,6 +25,9 @@ codeunit 69480 "HISHandyman Events"
 
         HtmlContent := BuildAddressHtml(pPostalArea, pPostalCode, pCountry, pAddress1, pAddress2, pStreetNo, pAddressName);
 
+        /* Korrekter Code, aber funktioniert nicht weil Handyman das Event falsch aufruft
+        /* -> Ergebnis aktuell: die Lieferadresse wird immer für jede Zeile übergeben und somit
+        /*    auch immer neu angelegt
         KVSKBASalesDocumentText.SetRange("Document Type", pSalesLine."Document Type");
         KVSKBASalesDocumentText.SetRange("Document No.", pSalesLine."Document No.");
         KVSKBASalesDocumentText.SetRange("Document Line No.", pSalesLine."Line No.");
@@ -48,6 +51,19 @@ codeunit 69480 "HISHandyman Events"
             NextLineNo := KVSKBASalesDocumentText."Line No." + 10000
         else
             NextLineNo := 10000;
+        */
+
+        // TMP bis Korrektur Handyman
+        // Wenn eine Vortextzeile vorhanden, dann Funktion verlessen
+        NextLineNo := 10000;
+        KVSKBASalesDocumentText.SetRange("Document Type", pSalesLine."Document Type");
+        KVSKBASalesDocumentText.SetRange("Document No.", pSalesLine."Document No.");
+        KVSKBASalesDocumentText.SetRange("Document Line No.", pSalesLine."Line No.");
+        KVSKBASalesDocumentText.SetRange(Position, KVSKBASalesDocumentText.Position::"Previous Text");
+        KVSKBASalesDocumentText.SetRange("Line No.", NextLineNo);
+        if not KVSKBASalesDocumentText.IsEmpty() then
+            exit;
+        // End TMP
 
         Clear(KVSKBASalesDocumentTextNew);
 
