@@ -156,8 +156,13 @@ table 50018 "HISExcel Mapping"
             var
                 Field: Record "Field";
             begin
-                if Field.Get("Source Table No.", "Source Field No.") then
+                if Field.Get("Source Table No.", "Source Field No.") then begin
                     Headline := Field."Field Caption";
+                    if "XML Element Name" = '' then
+                        "XML Element Name" := CopyStr(
+                            DelChr(Field."Field Caption", '=', ' /-()[]'),
+                            1, MaxStrLen("XML Element Name"));
+                end;
                 if "Field Type" = "Field Type"::Input then begin
                     "Destination Table No." := "Source Table No.";
                     "Destination Field No." := "Source Field No.";
@@ -454,7 +459,7 @@ table 50018 "HISExcel Mapping"
         field(310; "XML Element Name"; Text[250])
         {
             Caption = 'XML Element Name';
-            ToolTip = 'XPath-Ausdruck oder Elementname für den XML-Import. Beispiel: /Order/Header/OrderNo oder einfach OrderNo. Bei verschachtelten Strukturen den vollständigen Pfad angeben.';
+            ToolTip = 'Elementname fuer den XML-Export/-Import. Beispiele:\- Einfaches Element: "Belegart"\- Attribut: "@type" (liest das Attribut type="..." des Record-Elements)\- Namespace-ignorierend: einfach den lokalen Namen ohne Praefix eintragen, z.B. "Belegart" statt "ns:Belegart" - der Namespace wird automatisch ignoriert.\- Optional Root/Record-Namen definieren: "Belege/Beleg" (nur eine solche Zeile pro Mapping noetig).';
         }
     }
 
@@ -471,20 +476,23 @@ table 50018 "HISExcel Mapping"
     var
         Field: Record "Field";
         ExcelMappingLine: Record "HISExcel Mapping";
-        FieldList: Page "Fields Lookup";
+        FieldList: Page "HISFields Lookup";
     begin
-        if "Related to Position" <> 0 then begin
-            ExcelMappingLine.Get("Report No.", "Related to Position");
-            if ExcelMappingLine."Source Table No." <> 0 then begin
-                Field.SetRange(TableNo, ExcelMappingLine."Source Table No.");
-                FieldList.LookupMode(true);
-                FieldList.SetTableView(Field);
-                if FieldList.RunModal() = Action::LookupOK then begin
-                    FieldList.GetRecord(Field);
-                    exit(Field."No.")
-                end else
-                    exit(0);
-            end;
+        if "Related to Position" = 0 then
+            exit(0);
+        if not ExcelMappingLine.Get("Report No.", "Related to Position") then
+            exit(0);
+        if ExcelMappingLine."Source Table No." = 0 then
+            exit(0);
+        Field.SetRange(TableNo, ExcelMappingLine."Source Table No.");
+        Field.SetRange(Class, Field.Class::Normal);
+        Field.SetRange(ObsoleteState, Field.ObsoleteState::No);
+        FieldList.LookupMode(true);
+        FieldList.SetTableView(Field);
+        if FieldList.RunModal() = Action::LookupOK then begin
+            FieldList.GetRecord(Field);
+            exit(Field."No.");
         end;
+        exit(0);
     end;
 }

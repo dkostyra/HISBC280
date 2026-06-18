@@ -32,6 +32,8 @@ report 50053 HISX2Excel
                             csvHandler.ImportCSVWithBlob(ExMapHeader, TempExcelBuf);
                     end else
                         if ExMapHeader.XML then begin
+                            if not ExMapHeader."No Header Info" and (ExMapHeader."First Data Row" = 0) then
+                                ExMapHeader."First Data Row" := 1;
                             xmlHandler.ImportXMLToExcelBuffer(ExMapHeader, TempExcelBuf);
                         end else
                             ImportExcelFileToExcelBuffer();
@@ -252,11 +254,12 @@ report 50053 HISX2Excel
                                     Row += 1;
                                     MainRow := Row;
                                 end;
-                            EnterCellMapped(Row, NextColumn, FieldRefText);
+                if not ExMapHeader.XML then
+                                EnterCellMapped(Row, NextColumn, FieldRefText);
                             WriteKeys(Row, RecRef.RecordId);
                             f.Update(1, Row);
                             f.Update(2, NextColumn);
-                            if ExMapHeader."Detail Table No." <> 0 then begin
+                            if (ExMapHeader."Detail Table No." <> 0) and (not ExMapHeader.XML) then begin
                                 Row += 1;
                                 if InsertMappedDetails(NextColumn, Row, false, FieldRefText, ExMapHeader."Detail Table No.", MainRow) then
                                     Row += 1;
@@ -373,7 +376,7 @@ report 50053 HISX2Excel
                 csvHandler.ExportCSVFromExcelBuffer(ExMapHeader, TempExcelBuf)
             else
                 if ExMapHeader.XML then
-                    xmlHandler.ExportXMLFromExcelBuffer(ExMapHeader, TempExcelBuf)
+                    xmlHandler.ExportXMLFromExcelBuffer(ExMapHeader, TempExcelBuf, ParameterValue, ParameterValue2)
                 else begin
                     CreateAndFillExcelBuffer(TempExcelBuf);
                     DownloadAndOpenExcel(TempExcelBuf);
@@ -2002,7 +2005,7 @@ report 50053 HISX2Excel
         bDetailsWritten := false;
         if ExMap.FindSet() then begin
             repeat
-                if (ExMap."Source Table No." = pSourceTable) then begin  //
+                if (ExMap."Source Table No." = pSourceTable) and (ExMap."Source Field No." <> 0) then begin  //
                     SwitchLanguage := false;
                     if (ExMap."Source Table No." = ExMapHeader."Main Table No.") and
                        ((ExMap."Source Field No." = ExMapHeader."Main Field No.") or

@@ -4234,7 +4234,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field View Formula - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2243984676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>XPath-Ausdruck oder Elementname für den XML-Import. Beispiel: /Order/Header/OrderNo oder einfach OrderNo. Bei verschachtelten Strukturen den vollständigen Pfad angeben.</source>
+          <source>Elementname fuer den XML-Export/-Import. Beispiele:\- Einfaches Element: "Belegart"\- Attribut: "@type" (liest das Attribut type="..." des Record-Elements)\- Namespace-ignorierend: einfach den lokalen Namen ohne Praefix eintragen, z.B. "Belegart" statt "ns:Belegart" - der Namespace wird automatisch ignoriert.\- Optional Root/Record-Namen definieren: "Belege/Beleg" (nur eine solche Zeile pro Mapping noetig).</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field XML Element Name - Property ToolTip</note>
         </trans-unit>
@@ -4258,10 +4258,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadDefinitionFromFile - NamedType ConfirmQst</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3292881778 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Mapping Lines will be replaced. Do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadXMLDefinitionFromFile - NamedType ConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3292881778 - NamedType 3558324453" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No record elements found in XML file.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadXMLDefinitionFromFile - NamedType ErrNoRecordLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3292881778 - NamedType 449937094" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML file could not be loaded.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadXMLDefinitionFromFile - NamedType ErrXMLLoad</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Method 617914005 - NamedType 1143439836" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Excel Import/Export Definition found for page %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method RunExcelDefinition - NamedType ErrNoMappingFoundLabel</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 4244920748 - NamedType 2003892702" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WHERE(%1=CONST(</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method SetDetailViewFormula - NamedType WhereConstLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 4244920748 - NamedType 4146704769" size-unit="char" translate="yes" xml:space="preserve">
+          <source>,%1=CONST(</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method SetDetailViewFormula - NamedType ConstLbl</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 3133801257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Only available for Exports</source>
@@ -4594,7 +4619,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field View Formula - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1591033283 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set to true when you want to import XML files. Use "XML Element Name" on mapping lines to define the XPath per field.</source>
+          <source>Set to true when you want to import or export XML files. Use "XML Element Name" on mapping lines to define the XPath per field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML - Property ToolTip</note>
         </trans-unit>
@@ -4602,6 +4627,51 @@
           <source>XML Format</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3522412494 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Encoding fuer die XML-Ausgabe. Standard: UTF-8. Beeinflusst nur den XML-Export, nicht Excel/CSV.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Encoding - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3522412494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML Encoding</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Encoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3522412494 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UTF-8,UTF-16,ISO-8859-1,Windows-1252</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Encoding - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 682955118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional: Praefix fuer den Namespace. Leer = Default-Namespace (xmlns=...). Mit Praefix z.B. "ns" ergibt xmlns:ns="...".</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Namespace Prefix - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 682955118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML Namespace Prefix</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Namespace Prefix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3921377491 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional: Namespace-URI fuer das Root-Element. Beispiel: http://example.com/sales. Wird als xmlns-Attribut in das Root-Element eingefuegt.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Namespace URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3921377491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML Namespace URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Namespace URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 494153966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional: URL oder Pfad zur XSL/CSS-Stylesheet-Datei. Wird als Processing Instruction in die XML-Ausgabe eingefuegt. Beispiel: style.xsl oder https://server/style.xsl</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Stylesheet URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 494153966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XML Stylesheet URL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field XML Stylesheet URL - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4270088414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export KWP</source>
@@ -10833,6 +10903,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelXMLHandler - Method ImportXMLToExcelBuffer - NamedType ErrXMLLoad</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1668452282 - Method 521882412 - NamedType 1494476619" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Keine Mapping-Zeilen mit XML Element Name gefunden.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelXMLHandler - Method ImportXMLToExcelBuffer - NamedType ErrNoXMLElementLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1040453429 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
           <source>No approval account was found.  This is required for the activated vacation approval.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12893,6 +12968,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action ReadHeadlines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 1446084906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reads element and attribute names from the first record of an XML file and creates mapping lines automatically.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action ReadXMLDefinition - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 1446084906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read Definition from XML File</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action ReadXMLDefinition - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3955040463 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12983,6 +13068,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Subpage - Control Related to Field No. 7 - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 342875074 - Control 3010254578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Related Table Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Subpage - Control RelatedTableName - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 342875074 - Action 925405069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Decrease Position</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13022,6 +13112,16 @@
           <source>Development</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISFields - Property AdditionalSearchTerms</note>
+        </trans-unit>
+        <trans-unit id="Page 1033175635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fields</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISFields Lookup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1033175635 - Control 166597695 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISFields Lookup - Control FieldName - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1101452345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>GroupAccounts</source>
