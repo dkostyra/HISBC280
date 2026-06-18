@@ -237,7 +237,41 @@ table 50017 "HISExcel Mapping Header"
         field(48; XML; Boolean)
         {
             Caption = 'XML Format';
-            ToolTip = 'Set to true when you want to import XML files. Use "XML Element Name" on mapping lines to define the XPath per field.';
+            ToolTip = 'Set to true when you want to import or export XML files. Use "XML Element Name" on mapping lines to define the XPath per field.';
+
+            trigger OnValidate()
+            begin
+                if XML then begin
+                    "No Header Info" := true;
+                    if "First Data Row" = 0 then
+                        "First Data Row" := 1;
+                    if "XML Stylesheet URL" = '' then
+                        "XML Stylesheet URL" := DelChr(Description, '=', ' ') + '.xsl';
+                end;
+            end;
+        }
+        field(49; "XML Stylesheet URL"; Text[250])
+        {
+            Caption = 'XML Stylesheet URL';
+            ToolTip = 'Optional: URL oder Pfad zur XSL/CSS-Stylesheet-Datei. Wird als Processing Instruction in die XML-Ausgabe eingefuegt. Beispiel: style.xsl oder https://server/style.xsl';
+        }
+        field(51; "XML Namespace URL"; Text[250])
+        {
+            Caption = 'XML Namespace URL';
+            ToolTip = 'Optional: Namespace-URI fuer das Root-Element. Beispiel: http://example.com/sales. Wird als xmlns-Attribut in das Root-Element eingefuegt.';
+        }
+        field(52; "XML Namespace Prefix"; Text[20])
+        {
+            Caption = 'XML Namespace Prefix';
+            ToolTip = 'Optional: Praefix fuer den Namespace. Leer = Default-Namespace (xmlns=...). Mit Praefix z.B. "ns" ergibt xmlns:ns="...".';
+        }
+        field(53; "XML Encoding"; Option)
+        {
+            Caption = 'XML Encoding';
+            InitValue = "UTF-8";
+            OptionCaption = 'UTF-8,UTF-16,ISO-8859-1,Windows-1252';
+            OptionMembers = "UTF-8","UTF-16","ISO-8859-1","Windows-1252";
+            ToolTip = 'Encoding fuer die XML-Ausgabe. Standard: UTF-8. Beeinflusst nur den XML-Export, nicht Excel/CSV.';
         }
         field(45; Company; Text[50])
         {
@@ -336,6 +370,227 @@ table 50017 "HISExcel Mapping Header"
     begin
         ExcelMapping.SetRange("Report No.", "Nr.");
         ExcelMapping.DeleteAll();
+    end;
+
+    internal procedure ReadXMLDefinitionFromFile()
+    var
+        ExMapLine: Record "HISExcel Mapping";
+        XmlDoc: XmlDocument;
+        RootElement: XmlElement;
+        RecordNode: XmlNode;
+        RecordElement: XmlElement;
+        XmlAttr: XmlAttribute;
+        XmlNodeList: XmlNodeList;
+        FileInStream: InStream;
+        Filename: Text;
+        RecordElementName: Text;
+        AllObj: Record AllObjWithCaption;
+        pos: Integer;
+        i: Integer;
+        ConfirmQst: Label 'All Mapping Lines will be replaced. Do you want to continue?';
+        ErrNoRecordLbl: Label 'No record elements found in XML file.';
+        ErrXMLLoad: Label 'XML file could not be loaded.';
+    begin
+        ExMapLine.SetRange("Report No.", Rec."Nr.");
+        if not ExMapLine.IsEmpty then
+            if not Confirm(ConfirmQst, true) then
+                exit;
+        ExMapLine.DeleteAll();
+
+        if not UploadIntoStream('XML-Datei auswaehlen', '', 'XML-Dateien (*.xml)|*.xml', Filename, FileInStream) then
+            exit;
+        if not XmlDocument.ReadFrom(FileInStream, XmlDoc) then
+            Error(ErrXMLLoad);
+
+        // Record-Elementname bestimmen (analog Export/Import)
+        AllObj.SetRange("Object Type", AllObj."Object Type"::Table);
+        AllObj.SetRange("Object ID", Rec."Main Table No.");
+        if AllObj.FindFirst() then
+            RecordElementName := DelChr(AllObj."Object Name", '=', ' /\:*?"<>|&;,()[]{}#@!+=%^~`''')
+        else
+            RecordElementName := DelChr(Rec.Description, '=', ' ');
+
+        // Ersten Record-Knoten suchen
+        XmlDoc.GetRoot(RootElement);
+        if not RootElement.SelectNodes(RecordElementName, XmlNodeList) then
+            if not RootElement.AsXmlNode().SelectNodes('*', XmlNodeList) then
+                Error(ErrNoRecordLbl);
+        if XmlNodeList.Count = 0 then
+            Error(ErrNoRecordLbl);
+
+        XmlNodeList.Get(1, RecordNode);
+        RecordElement := RecordNode.AsXmlElement();
+
+        pos := 0;
+
+        // Attribute des Record-Elements als Mapping-Zeilen
+        for i := 1 to RecordElement.Attributes().Count do begin
+            RecordElement.Attributes().Get(i, XmlAttr);
+            pos += 1;
+            ExMapLine.Init();
+            ExMapLine."Report No." := Rec."Nr.";
+            ExMapLine.Position := pos;
+            ExMapLine."XML Element Name" := CopyStr('@' + XmlAttr.Name(), 1, MaxStrLen(ExMapLine."XML Element Name"));
+            ExMapLine.Headline := CopyStr(
+                RecordElement.Name() + '.' + XmlAttr.Name(),
+                1, MaxStrLen(ExMapLine.Headline));
+            if Rec."Main Table No." <> 0 then
+                ExMapLine.Validate("Source Table No.", Rec."Main Table No.");
+            ExMapLine.Insert();
+        end;
+
+        // Kindelemente des Record-Elements als Mapping-Zeilen (rekursiv)
+        // Container-Zeile selbst wird NICHT angelegt, nur die Blattfelder mit Präfix
+        CreateMappingLinesFromElement(RecordElement, 0, pos);
+    end;
+
+    local procedure CreateMappingLinesFromElement(ParentElement: XmlElement; ParentPosition: Integer; var pos: Integer)
+    var
+        ExMapLine: Record "HISExcel Mapping";
+        XmlNodeList: XmlNodeList;
+        ChildNode: XmlNode;
+        ChildElement: XmlElement;
+        GrandChildList: XmlNodeList;
+        ContainerPos: Integer;
+        AddedNames: List of [Text];
+        ElementName: Text;
+        i: Integer;
+    begin
+        ParentElement.AsXmlNode().SelectNodes('*', XmlNodeList);
+        for i := 1 to XmlNodeList.Count do begin
+            XmlNodeList.Get(i, ChildNode);
+            if ChildNode.IsXmlElement() then begin
+                ChildElement := ChildNode.AsXmlElement();
+                ElementName := ChildElement.Name();
+                ChildElement.AsXmlNode().SelectNodes('*', GrandChildList);
+                if GrandChildList.Count > 0 then begin
+                    // Container-Element: Zeile anlegen fuer Related to Position der Kinder
+                    // Headline leer lassen - Container ist kein Datenfeld
+                    if not AddedNames.Contains(ElementName) then begin
+                        AddedNames.Add(ElementName);
+                        pos += 1;
+                        ContainerPos := pos;
+                        ExMapLine.Init();
+                        ExMapLine."Report No." := Rec."Nr.";
+                        ExMapLine.Position := ContainerPos;
+                        ExMapLine."Related to Position" := ParentPosition;
+                        ExMapLine.Indent := GetIndentFromPosition(ParentPosition);
+                        ExMapLine."XML Element Name" := CopyStr(ElementName, 1, MaxStrLen(ExMapLine."XML Element Name"));
+                        ExMapLine.Headline := '';
+                        if Rec."Detail Table No." <> 0 then begin
+                            ExMapLine.Validate("Source Table No.", Rec."Detail Table No.");
+                            // View Formula aus gemeinsamem Primaerschluessel ableiten
+                            SetDetailViewFormula(ExMapLine);
+                        end;
+                        ExMapLine.Insert();
+                        CreateMappingLinesFromElement(ChildElement, ContainerPos, pos);
+                    end;
+                end else begin
+                    // Blatt-Element
+                    if not AddedNames.Contains(ElementName) then begin
+                        AddedNames.Add(ElementName);
+                        pos += 1;
+                        ExMapLine.Init();
+                        ExMapLine."Report No." := Rec."Nr.";
+                        ExMapLine.Position := pos;
+                        ExMapLine."Related to Position" := ParentPosition;
+                        ExMapLine.Indent := GetIndentFromPosition(ParentPosition);
+                        ExMapLine."XML Element Name" := CopyStr(ElementName, 1, MaxStrLen(ExMapLine."XML Element Name"));
+                        ExMapLine.Headline := CopyStr(
+                            ParentElement.Name() + '.' + ElementName,
+                            1, MaxStrLen(ExMapLine.Headline));
+                        if ParentPosition <> 0 then begin
+                            if Rec."Detail Table No." <> 0 then
+                                ExMapLine.Validate("Source Table No.", Rec."Detail Table No.");
+                        end else
+                            if Rec."Main Table No." <> 0 then
+                                ExMapLine.Validate("Source Table No.", Rec."Main Table No.");
+                        ExMapLine.Insert();
+                    end;
+                end;
+            end;
+        end;
+    end;
+
+    local procedure SetDetailViewFormula(var ExMapLine: Record "HISExcel Mapping")
+    var
+        MainKeyRef: KeyRef;
+        DetailKeyRef: KeyRef;
+        MainRecRef: RecordRef;
+        DetailRecRef: RecordRef;
+        MainFieldRef: FieldRef;
+        DetailFieldRef: FieldRef;
+        WhereConstLbl: Label 'WHERE(%1=CONST(';
+        ConstLbl: Label ',%1=CONST(';
+        ViewFormula: Text[250];
+        RelatedFieldIdx: Integer;
+        m: Integer;
+        d: Integer;
+    begin
+        // Primaerschluessel beider Tabellen lesen
+        MainRecRef.Open(Rec."Main Table No.");
+        DetailRecRef.Open(ExMapLine."Source Table No.");
+        MainKeyRef := MainRecRef.KeyIndex(1);
+        DetailKeyRef := DetailRecRef.KeyIndex(1);
+        ViewFormula := '';
+        RelatedFieldIdx := 1;
+
+        // Detail-PK-Felder die auch im Main-PK vorkommen -> Related to Field No.
+        for d := 1 to DetailKeyRef.FieldCount do begin
+            DetailFieldRef := DetailKeyRef.FieldIndex(d);
+            for m := 1 to MainKeyRef.FieldCount do begin
+                MainFieldRef := MainKeyRef.FieldIndex(m);
+                if DetailFieldRef.Name = MainFieldRef.Name then begin
+                    // Gemeinsames Feld gefunden
+                    case RelatedFieldIdx of
+                        1: begin
+                            ExMapLine."Related to Field No." := DetailFieldRef.Number;
+                            ViewFormula := CopyStr(
+                                StrSubstNo(WhereConstLbl, DetailFieldRef.Name) + '%1)',
+                                1, MaxStrLen(ViewFormula));
+                        end;
+                        2: begin
+                            ExMapLine."Related to Field No. 2" := DetailFieldRef.Number;
+                            ViewFormula := CopyStr(
+                                ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%2)',
+                                1, MaxStrLen(ViewFormula));
+                        end;
+                        3: begin
+                            ExMapLine."Related to Field No. 3" := DetailFieldRef.Number;
+                            ViewFormula := CopyStr(
+                                ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%3)',
+                                1, MaxStrLen(ViewFormula));
+                        end;
+                        4: begin
+                            ExMapLine."Related to Field No. 4" := DetailFieldRef.Number;
+                            ViewFormula := CopyStr(
+                                ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%4)',
+                                1, MaxStrLen(ViewFormula));
+                        end;
+                    end;
+                    RelatedFieldIdx += 1;
+                end;
+            end;
+        end;
+
+        if ViewFormula <> '' then begin
+            ExMapLine."View Formula" := CopyStr(ViewFormula + ')', 1, MaxStrLen(ExMapLine."View Formula"));
+            ExMapLine."Related to Table No." := ExMapLine."Source Table No.";
+        end;
+
+        MainRecRef.Close();
+        DetailRecRef.Close();
+    end;
+
+    local procedure GetIndentFromPosition(ParentPosition: Integer): Integer
+    var
+        ExMapLine: Record "HISExcel Mapping";
+    begin
+        if ParentPosition = 0 then
+            exit(0);
+        if ExMapLine.Get(Rec."Nr.", ParentPosition) then
+            exit(ExMapLine.Indent + 1);
+        exit(1);
     end;
 
     internal procedure ReadDefinitionFromFile()

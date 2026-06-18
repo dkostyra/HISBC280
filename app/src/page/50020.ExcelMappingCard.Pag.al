@@ -107,9 +107,9 @@ page 50020 "HISExcel Mapping Card"
             {
                 field("Parameter Field No."; Rec."Parameter Field No.")
                 {
-                    DrillDownPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
                     Lookup = true;
-                    LookupPageId = "Fields Lookup";
+                    LookupPageId = "HISFields Lookup";
 
                     trigger OnValidate()
                     begin
@@ -147,9 +147,9 @@ page 50020 "HISExcel Mapping Card"
                 }
                 field("Parameter Field No. 2"; Rec."Parameter Field No. 2")
                 {
-                    DrillDownPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
                     Lookup = true;
-                    LookupPageId = "Fields Lookup";
+                    LookupPageId = "HISFields Lookup";
 
                     trigger OnValidate()
                     begin
@@ -220,15 +220,19 @@ page 50020 "HISExcel Mapping Card"
                 field("File Encoding"; Rec."File Encoding") { }
                 field("Decimal separator"; Rec."Decimal separator") { }
                 field(XML; Rec.XML) { }
+                field("XML Stylesheet URL"; Rec."XML Stylesheet URL") { }
+                field("XML Namespace URL"; Rec."XML Namespace URL") { }
+                field("XML Namespace Prefix"; Rec."XML Namespace Prefix") { }
+                field("XML Encoding"; Rec."XML Encoding") { }
             }
             group("Main Fields")
             {
                 Caption = 'Haupttabelle Bezugsfelder';
                 field("Main Field No."; Rec."Main Field No.")
                 {
-                    DrillDownPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
                     Lookup = true;
-                    LookupPageId = "Fields Lookup";
+                    LookupPageId = "HISFields Lookup";
                     ToolTip = '%1 for Line View Filter';
 
                     trigger OnValidate()
@@ -238,9 +242,9 @@ page 50020 "HISExcel Mapping Card"
                 }
                 field("Main Field 2 No."; Rec."Main Field 2 No.")
                 {
-                    DrillDownPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
                     Lookup = true;
-                    LookupPageId = "Fields Lookup";
+                    LookupPageId = "HISFields Lookup";
                     ToolTip = '%2 for Line View Filter';
 
                     trigger OnValidate()
@@ -250,9 +254,9 @@ page 50020 "HISExcel Mapping Card"
                 }
                 field("Main Field 3 No."; Rec."Main Field 3 No.")
                 {
-                    DrillDownPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
                     Lookup = true;
-                    LookupPageId = "Fields Lookup";
+                    LookupPageId = "HISFields Lookup";
                     ToolTip = '%3 for Line View Filter';
 
                     trigger OnValidate()
@@ -262,8 +266,8 @@ page 50020 "HISExcel Mapping Card"
                 }
                 field("Main Field 4 No."; Rec."Main Field 4 No.")
                 {
-                    DrillDownPageId = "Fields Lookup";
-                    LookupPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
+                    LookupPageId = "HISFields Lookup";
                     ToolTip = '%4 for Line View Filter';
                 }
                 field("Main Field 5 No."; Rec."Main Field 5 No.") { }
@@ -271,9 +275,9 @@ page 50020 "HISExcel Mapping Card"
                 field("Main Field 7 No."; Rec."Main Field 7 No.") { }
                 field("Date Filter Field No."; Rec."Date Filter Field No.")
                 {
-                    DrillDownPageId = "Fields Lookup";
+                    DrillDownPageId = "HISFields Lookup";
                     Lookup = true;
-                    LookupPageId = "Fields Lookup";
+                    LookupPageId = "HISFields Lookup";
 
                     trigger OnValidate()
                     begin
@@ -364,6 +368,17 @@ page 50020 "HISExcel Mapping Card"
                     Rec.ReadDefinitionFromFile();
                 end;
             }
+            action(ReadXMLDefinition)
+            {
+                Caption = 'Read Definition from XML File';
+                Image = XMLFile;
+                ToolTip = 'Reads element and attribute names from the first record of an XML file and creates mapping lines automatically.';
+                trigger OnAction()
+                begin
+                    Rec.ReadXMLDefinitionFromFile();
+                    CurrPage.Update();
+                end;
+            }
             group(Edit)
             {
                 Caption = 'Edit';
@@ -392,6 +407,7 @@ page 50020 "HISExcel Mapping Card"
                             if Objects.FindFirst() then begin
                                 Fields.SetRange(TableNo, Objects."Object ID");
                                 Fields.SetRange(Class, Fields.Class::Normal);
+                                Fields.SetRange(ObsoleteState, Fields.ObsoleteState::No);
                                 if Fields.FindSet() then
                                     repeat
                                         ExistingExcelMappingLine.Reset();
