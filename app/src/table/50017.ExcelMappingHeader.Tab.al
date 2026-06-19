@@ -349,6 +349,11 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Decimal separator';
             ToolTip = 'Defines the Decimal Separator which will be converted to the local decimal format.';
         }
+        field(90; "Debug Mode"; Boolean)
+        {
+            Caption = 'Debug Mode';
+            ToolTip = 'If enabled, the Excel Buffer content is displayed before import/export for review. You can confirm or cancel the operation.';
+        }
         field(100; "Page ID"; Integer)
         {
             Caption = 'Call from Page ID';

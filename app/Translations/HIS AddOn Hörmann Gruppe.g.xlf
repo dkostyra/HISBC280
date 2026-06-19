@@ -4338,6 +4338,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Date Filter Field No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3714772726 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If enabled, the Excel Buffer content is displayed before import/export for review. You can confirm or cancel the operation.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Debug Mode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3714772726 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Debug Mode</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Debug Mode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 4041647586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Defines the Decimal Separator which will be converted to the local decimal format.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12822,6 +12832,11 @@
           <source>Error Log Forecast Batch</source>
           <note from="Developer" annotates="general" priority="2">Fehlerprotokoll Prognosestapel</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISErrorLogForecastBatch - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3457023121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel Buffer Preview</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Buffer Preview - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Mapping Card</source>

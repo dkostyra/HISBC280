@@ -224,6 +224,7 @@ page 50020 "HISExcel Mapping Card"
                 field("XML Namespace URL"; Rec."XML Namespace URL") { }
                 field("XML Namespace Prefix"; Rec."XML Namespace Prefix") { }
                 field("XML Encoding"; Rec."XML Encoding") { }
+                field("Debug Mode"; Rec."Debug Mode") { }
             }
             group("Main Fields")
             {
