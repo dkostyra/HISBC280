@@ -37,6 +37,11 @@ report 50053 HISX2Excel
                             xmlHandler.ImportXMLToExcelBuffer(ExMapHeader, TempExcelBuf);
                         end else
                             ImportExcelFileToExcelBuffer();
+                    if ExMapHeader."Debug Mode" then
+                        if not ShowExcelBufferPreview() then begin
+                            TempExcelBuf.CloseBook();
+                            CurrReport.Break();
+                        end;
                     if not ExMapHeader."Import Only" then begin
                         if not ExMapHeader."No Header Info" then begin
                             TempExcelBuf.Get(1, 2);
@@ -372,6 +377,9 @@ report 50053 HISX2Excel
         xmlHandler: Codeunit HISX2ExcelXMLHandler;
     begin
         if not IsImport then begin
+            if ExMapHeader."Debug Mode" then
+                if not ShowExcelBufferPreview() then
+                    exit;
             if ExMapHeader.CSV then
                 csvHandler.ExportCSVFromExcelBuffer(ExMapHeader, TempExcelBuf)
             else
@@ -2508,6 +2516,15 @@ report 50053 HISX2Excel
     begin
         lColumn := RecIDCol;
         EnterCell(pRow, lColumn, Format(pRecID), false, false, false, 0, '');
+    end;
+
+    local procedure ShowExcelBufferPreview(): Boolean
+    var
+        ExcelBufferPreview: Page "HISExcel Buffer Preview";
+    begin
+        ExcelBufferPreview.SetExcelBuffer(TempExcelBuf);
+        ExcelBufferPreview.LookupMode(true);
+        exit(ExcelBufferPreview.RunModal() = Action::LookupOK);
     end;
 
     local procedure ConvertDec(CurrValAsText: Text; Separator: Text[1]) ConvertedString: Text
