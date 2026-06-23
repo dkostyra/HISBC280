@@ -22,7 +22,7 @@ report 50017 "HISGet JQ Errors"
                     irJQEntry.ChangeCompany(Company.Name);
                     irJQCat.ChangeCompany(Company.Name);
                     irJQEntry.SetRange("Recurring Job", true);
-                    if irJQEntry.FindSet() then
+                    if irJQEntry.FindSet(false) then
                         repeat
                             if irJQEntry."Job Queue Category Code" <> '' then
                                 if irJQCat.Get(irJQEntry."Job Queue Category Code") then
