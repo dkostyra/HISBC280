@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-06-23  AnMa    200189127   Zuweisung des Inventars auf Räume
+
 page 50028 "HISEquipment Entry SubPage"
 {
     ApplicationArea = All;
@@ -60,6 +67,12 @@ page 50028 "HISEquipment Entry SubPage"
                         CurrPage.Update();
                     end;
                 }
+                //START HIS Ticket#200189127
+                field("Location Code"; Rec."Location Code")
+                {
+                    Visible = false;
+                }
+                //STOP HIS Ticket#200189127
                 field("Promised Test Date"; Rec."Promised Test Date") { }
                 field("Internal Test"; Rec."Internal Test") { }
                 field("Test Description"; Rec."Test Description")

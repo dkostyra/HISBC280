@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-06-23  AnMa    200189127   Zuweisung des Inventars auf Räume
 page 50027 "HISEquipment Card"
 {
     ApplicationArea = All;
@@ -851,6 +857,54 @@ page 50027 "HISEquipment Card"
                                     EquipmentCheckEntry.ModifyAll(Open, false);
                         end;
                     }
+
+                    //START HIS Ticket#200189127
+                    action(HandoverToRoom)
+                    {
+                        Caption = 'Handover to room', comment = 'Übergabe an Raum';
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Image = ReturnShipment;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
+
+                        trigger OnAction()
+                        var
+                            EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                            Location: Record HISEquipmentLocation;
+                            Resource: Record Resource;
+                            LocationList: Page HISEquipmentLocationList;
+                        begin
+                            if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
+                                Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);
+                            LocationList.LookupMode(true);
+                            if LocationList.RunModal() = Action::LookupOK then begin
+                                LocationList.GetRecord(Location);
+                                Location.CalcFields("Responsible Name", "Whse. Clerk Name");
+                                EquipmentCheckEntry.Init();
+                                EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
+                                EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Handover;
+                                EquipmentCheckEntry."Entry Date" := Today;
+                                EquipmentCheckEntry.Date := Today;
+                                EquipmentCheckEntry."User ID" := UserId;
+                                EquipmentCheckEntry."Handover to Resource No." := Location."Whse. Clerk No.";
+                                EquipmentCheckEntry."Handover to Resouce Name" := Location."Whse. Clerk Name";
+                                EquipmentCheckEntry."Location Code" := Location.Code;
+                                EquipmentCheckEntry.Insert();
+                                Rec.Status_old := 0;
+                                Rec.Status := Rec.Status::Ready;
+                                Rec."Block Reason" := Rec."Block Reason"::" ";
+                                Rec."Location Code" := Location.Code;
+                                Rec.Responsible := Location."Whse. Clerk No.";
+                                if Resource.Get(Rec.Responsible) then
+                                    Rec."Responsible Name" := Resource.Name
+                                else
+                                    Rec."Responsible Name" := '';
+                                Rec."Responsible from" := WorkDate();
+                                Rec."Responsible to" := 0D;
+                                Rec.Modify();
+                            end;
+                        end;
+                    }
+                    //STOP HIS Ticket#200189127
                 }
                 action(ExcelExportImport)
                 {
@@ -978,6 +1032,9 @@ page 50027 "HISEquipment Card"
                 actionref(Disposal_Promoted; Disposal) { }
                 actionref(ReturnToLocation_Promoted; ReturnToLocation) { }
                 actionref(ReturnToOwner_Promoted; ReturnToOwner) { }
+                //START HIS Ticket#200189127
+                actionref(HandoverToRoom_Promoted; HandoverToRoom) { }
+                //STOP HIS Ticket#200189127
             }
             group(Category_Report)
             {
