@@ -272,6 +272,11 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
                 end;
             end;
         }
+        field(50018; HISaWFRejectStatus; enum HISaWFRejectStatus)
+        {
+            Caption = 'aWF Reject Status';
+            DataClassification = CustomerContent;
+        }
         field(50060; "HISShip-to Customer No."; Code[20])
         {
             Caption = 'Ship-to Customer No.';
