@@ -173,7 +173,7 @@ codeunit 50162 HISPurchaseOrderEventSub
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                         TempDocHeaderBuffer."Doc No. Caption", TempDocHdgBuffer.FormatBoldWhiteSmoke(),
-                        DocHeader."No." + '/' + DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '')
+                        DocHeader."No." + ' / ' + DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '')
         else
             // STOP HIS Ticket#200189021 
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
