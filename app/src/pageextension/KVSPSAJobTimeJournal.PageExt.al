@@ -26,6 +26,18 @@ pageextension 50179 HISKVSPSAJobTimeJournal extends "KVSPSAJob-Time Journal"
                     DatevJobTimeImport.Run();
                 end;
             }
+            action(HISExcelExportImport)
+            {
+                ApplicationArea = All;
+                Caption = 'Excel Export/Import';
+                Image = Excel;
+                trigger OnAction()
+                var
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
+                begin
+                    ExcelMappingHeader.RunExcelDefinition(Page::"KVSPSAJob-Time Journal");
+                end;
+            }
         }
     }
 }
