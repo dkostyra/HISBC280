@@ -9,6 +9,19 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
                 FillEffortType();
             end;
         }
+        // Ticket#200189116 — gesperrte Artikel bei Einkaufsbeleg erstellen im PSP
+        modify("Variant Code")
+        {
+            trigger OnAfterValidate()
+            var
+                ItemVariant: record "Item Variant";
+            begin
+                if rec."Variant Code" = '' then
+                    exit;
+                if ItemVariant.Get(rec."Variant Code") then
+                    ItemVariant.TestField(Blocked, false);
+            end;
+        }
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
