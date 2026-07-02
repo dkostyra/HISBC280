@@ -20,6 +20,10 @@ codeunit 50169 "HISExport Job To Handyman"
             XmlDocument.ReadFrom(XMLVersionLbl + '<OrderList/>', DocProj);
             DocProj.GetRoot(RootNode);
             if Job.Get(JobPSPLine."Job No.") then begin
+
+                ShipToAddress.Reset();
+                ShipToAddress.Get(Job."Sell-to Customer No.", JobPSPLine."HISInstallation Site");
+
                 XmlMgmt.AddElement(RootNode, 'Order', '', '', OrderNode);
                 XmlMgmt.AddElement(OrderNode, 'OrderNo', JobPSPLine."Job No." + ' - ' + JobPSPLine."HISInstallation Site", '', TempNode);
                 XmlMgmt.AddElement(OrderNode, 'OrderHead', '', '', OrderHeadNode);
@@ -43,7 +47,15 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 if HandymanSetup."Planner Active" then
                     XmlMgmt.AddElement(OrderHeadNode, 'ShowInCalendar', '1', '', TempNode);
+                if ShipToAddress.Code <> '' then begin
 
+                    XmlMgmt.AddElement(OrderHeadNode, 'InstallationID', Format(ShipToAddress.Code), '', TempNode);
+                    XmlMgmt.AddElement(OrderHeadNode, 'InstallationList', '', '', InstallationListNode);
+                    XmlMgmt.AddElement(InstallationListNode, 'Installation', '', '', InstallationNode);
+                    XmlMgmt.AddElement(InstallationNode, 'InstallationID', Format(ShipToAddress.Code), '', InstallationNode);
+                    XmlMgmt.AddElement(InstallationNode, 'Site', '1', '', InstallationNode);
+
+                end;
                 XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
                 HandymanOrderTypeMapping.SetRange("Project Type", Job."KVSPSAJob Type");
                 HandymanOrderTypeMapping.SetFilter("Handyman Category ID", '<>%1', '');
@@ -92,8 +104,8 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 XmlMgmt.AddElement(OrderHeadNode, 'KB_ValueList', '', '', KB_ValueListNode);
 
-                ShipToAddress.Reset();
-                ShipToAddress.Get(Job."Sell-to Customer No.", JobPSPLine."HISInstallation Site");
+                //ShipToAddress.Reset();
+                //ShipToAddress.Get(Job."Sell-to Customer No.", JobPSPLine."HISInstallation Site");
 
                 XmlMgmt.AddElement(OrderHeadNode, 'Location', '', '', LocationNode);
                 XmlMgmt.AddElement(LocationNode, 'Address1', CopyStr(Format(ShipToAddress.Address), 1, 40), '', TempNode);
@@ -265,5 +277,8 @@ codeunit 50169 "HISExport Job To Handyman"
         Telephone1: Text[20];
         ParticipantList: XmlElement;
         ProjectExportedLbl: Label 'Project exported!', comment = 'de-DE=Projekt exportiert!';
+        InstallationListNode: XmlElement;
+        InstallationNode: XmlElement;
+
 }
 
