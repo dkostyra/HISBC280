@@ -44,7 +44,8 @@ report 50015 "TMPSetPurchPrice PSPBudgetLine"
                                     PriceListLine.SetFilter("Starting Date", '<=%1|%2', Today, 0D);
                                     PriceListLine.SetFilter("Ending Date", '>=%1|%2', Today, 0D);
                                     if PriceListLine.FindLast() then begin
-                                        KVSPSAJobBudgetLine.Validate("Work Type Code", PriceListLine."Work Type Code");
+                                        if KVSPSAJobBudgetLine."Work Type Code" = '' then
+                                            KVSPSAJobBudgetLine.Validate("Work Type Code", PriceListLine."Work Type Code");
                                         KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", PriceListLine."Direct Unit Cost");
                                         KVSPSAJobBudgetLine.Modify(true);
                                     end;
