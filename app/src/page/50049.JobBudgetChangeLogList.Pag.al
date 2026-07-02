@@ -14,7 +14,7 @@ page 50049 "HISJob Budget Change Log List"
             repeater(RepeaterCtrl)
             {
                 field("Entry No."; Rec."Entry No.") { Editable = false; }
-                field("Date"; Rec.Date) { Editable = false; }
+                field("Date"; Rec.Date) { Editable = true; }
                 field("Job No."; Rec."Job No.") { Editable = false; }
                 field("Version No."; Rec."Version No.") { Editable = true; }
                 field("Work Package Code"; Rec."Work Package Code") { Editable = true; }
