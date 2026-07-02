@@ -1,10 +1,10 @@
 enum 50057 HISaWFRejectStatus
 {
     Extensible = true;
-    
+
     value(0; " ")
     {
-        Caption = ' ';
+        Caption = ' ', Locked = true;
     }
     value(1; "in progress")
     {
