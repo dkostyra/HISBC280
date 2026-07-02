@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------
 // 2026-02-25  AnMa    200179237   Insert Text Line "Blanked Order No."
 // 2026-02-23  AnMa    200189021   Anpassung EB-Kopf    
+// 2026-07-02  AnMa    200189371   Übernahme Kundenreferenz in EB-Kopf 
 
 codeunit 50162 HISPurchaseOrderEventSub
 {
@@ -170,11 +171,17 @@ codeunit 50162 HISPurchaseOrderEventSub
             Clear(Vendor);
 
         // START HIS Ticket#200189021
-        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                         TempDocHeaderBuffer."Doc No. Caption", TempDocHdgBuffer.FormatBoldWhiteSmoke(),
-                        DocHeader."No." + ' / ' + DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '')
-        else
+                        DocHeader."No." + ' / ' + DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '');
+            // START HIS Ticket#200189371
+            if (DocHeader."HISCustomer Reference" <> '') then
+                MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                            Copystr(DocHeader.FieldCaption("HISCustomer Reference"), 1, 100), TempDocHdgBuffer.FormatBoldWhiteSmoke(),
+                            DocHeader."HISCustomer Reference", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '')
+            // STOP HIS Ticket#200189371
+        end else
             // STOP HIS Ticket#200189021 
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                 TempDocHeaderBuffer."Doc No. Caption", TempDocHdgBuffer.FormatBoldWhiteSmoke(),
