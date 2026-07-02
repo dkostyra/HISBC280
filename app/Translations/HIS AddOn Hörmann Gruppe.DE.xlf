@@ -14955,6 +14955,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Return - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2001824408 - Action 124205067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handover to room</source>
+          <target>Übergabe an Raum</target>
+          <note from="Developer" annotates="general" priority="2">Übergabe an Raum</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action HandoverToRoom - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2001824408 - Action 989204136 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Return to Location</source>
           <target>Rückgabe an Lager</target>
@@ -24699,6 +24705,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobShipmentList - Action HISPrintShipment - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3090341767 - Action 1724817880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1955945574">
+          <source>Excel Export/Import</source>
+          <target>Excel Export/Import</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobTimeJournal - Action HISExcelExportImport - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3090341767 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1955945574">
           <source>KWP Import</source>
           <target>KWP Import</target>
@@ -30795,6 +30807,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - Field HISaWF Work Package Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 707232330 - Field 2399635363 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
+          <source>aWF Reject Status</source>
+          <target>aWF Ablehnungsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - Field HISaWFRejectStatus - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 707232330 - Field 2562707634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Bar Code</source>
           <target>Barcode</target>
@@ -32642,6 +32660,25 @@
           <target>Verkauf</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditTypeArea - EnumValue Sales - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2399635363 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <target> </target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISaWFRejectStatus - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2399635363 - EnumValue 3504474182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>in Bearbeitung</source>
+          <target>in Bearbeitung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISaWFRejectStatus - EnumValue in progress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2399635363 - EnumValue 670341594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>abgelehnt</source>
+          <target>abgelehnt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISaWFRejectStatus - EnumValue rejected - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 112464716 - EnumValue 419800318 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>First Weekday</source>
