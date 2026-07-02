@@ -91,7 +91,7 @@ codeunit 50168 HISHandymanMgt
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
-                if (InboundOrderHeader.OrderType = '10') and (InbOrderMaterialLine.Phase <> '') then
+                if (InboundOrderHeader.OrderType = '10') and (InbOrderMaterialLine.Phase <> '') then  // Besser MaterialID <>'' statt Phase <> ''
                     CreateJobJournalLineForBudgetLine(InbOrderMaterialLine, InboundOrderHeader, Job)
                 else
                     CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanAddinSettings.MiscellaniousItemsNumber);
