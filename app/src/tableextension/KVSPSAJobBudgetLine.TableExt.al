@@ -18,7 +18,7 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             begin
                 if rec."Variant Code" = '' then
                     exit;
-                if ItemVariant.Get(rec."Variant Code") then
+                if ItemVariant.Get(rec."Variant Code", rec."No.") then
                     ItemVariant.TestField(Blocked, false);
             end;
         }
