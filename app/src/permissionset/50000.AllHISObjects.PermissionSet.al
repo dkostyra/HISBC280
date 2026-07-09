@@ -388,6 +388,8 @@ permissionset 50000 HISAllHISObjects
         codeunit HISVendorFilter = X,
         codeunit "HISWorkflow Nofification Mgt." = X,
         codeunit HISX2ExcelCSVHandler = X,
+        codeunit HISXRechnungBundleBuffer = X,
+        codeunit HISXRechnungBundleEventSub = X,
         codeunit HISZDEReleaseManagement = X,
         codeunit HISZerberusSanctionCheckMgt = X,
         page HISAddContactsToMailingGroup = X,
