@@ -91,8 +91,9 @@ codeunit 50012 "HIS Events"
             SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry, '', false, false)]
-    local procedure KVSPSAAdvancePaymentPlanMgt_KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry(var JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnAfterDialogCloseOnCreateInvoiceFromJobPaymentPlanningEntry, '', false, false)]
+    //local procedure KVSPSAAdvancePaymentPlanMgt_KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry(var JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
+    local procedure KVSPSAOnAfterDialogCloseOnCreateInvoiceFromJobPaymentPlanningEntry(var JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var TempSalesHeaderCreated: Record "Sales Header" temporary; var TempSalesHeaderReopen: Record "Sales Header" temporary)
     var
         SalesLine: Record "Sales Line";
     begin
@@ -102,15 +103,15 @@ codeunit 50012 "HIS Events"
                 if SalesLine.FindSet() then
                     repeat
                         if JobPaymentPlanningEntry."HISCustomer Reference No." <> '' then
-                            if (SalesHeader."Your Reference" = '') then
-                                SalesHeader."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+                            if (TempSalesHeaderCreated."Your Reference" = '') then
+                                TempSalesHeaderCreated."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
 
                         if (JobPaymentPlanningEntry."Invoice Date (Planned)" <> 0D) then begin
-                            SalesHeader."KVSPSAEfficiency Period" := Format(JobPaymentPlanningEntry."Invoice Date (Planned)");
-                            SalesHeader.Validate("Posting Date", JobPaymentPlanningEntry."Invoice Date (Planned)");
+                            TempSalesHeaderCreated."KVSPSAEfficiency Period" := Format(JobPaymentPlanningEntry."Invoice Date (Planned)");
+                            TempSalesHeaderCreated.Validate("Posting Date", JobPaymentPlanningEntry."Invoice Date (Planned)");
                         end;
-                        SalesHeader.Validate("Document Date", Today());
-                        SalesHeader.Modify(false);
+                        TempSalesHeaderCreated.Validate("Document Date", Today());
+                        TempSalesHeaderCreated.Modify(false);
 
                         SalesLine.SetHideValidationDialog(true);
                         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";

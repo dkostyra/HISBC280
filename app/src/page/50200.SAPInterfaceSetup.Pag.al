@@ -70,7 +70,7 @@ page 50200 "HISSAP Interface Setup"
             {
                 Caption = 'County Code Mapping';
                 Image = MapSetup;
-                RunObject = page KVSPSATVACalendarSetup;
+                RunObject = page KVSPSATVCalendarSetup;                 //KVSPSATVACalendarSetup;
             }
             action(SanctionDataProtocol)
             {

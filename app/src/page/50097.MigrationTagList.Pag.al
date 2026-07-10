@@ -1,5 +1,6 @@
 page 50097 HISMigrationTagList
 {
+    /*
     ApplicationArea = All;
     Caption = 'MigrationTagList';
     InsertAllowed = false;
@@ -123,4 +124,5 @@ page 50097 HISMigrationTagList
             actionref(Update_UpgradeTags; UpdateUpgradeTags) { }
         }
     }
+    */
 }

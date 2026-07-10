@@ -1,6 +1,7 @@
 codeunit 50159 HISUpgradeStep2
 
 {
+    /*
     trigger OnRun()
 
     begin
@@ -344,7 +345,7 @@ codeunit 50159 HISUpgradeStep2
 
     local procedure TestActivateContinia(): Boolean
     var
-        ContiniaSetup: Record "CDC Continia Company Setup";
+        ContiniaSetup: Record "CTS-CBF Company Setup";
     begin
         exit(ContiniaSetup.IsEmpty);
     end;
@@ -656,4 +657,5 @@ codeunit 50159 HISUpgradeStep2
         AllProfile."Role Center ID" := RoleCenterID;
         AllProfile.Modify();
     end;
+    */
 }

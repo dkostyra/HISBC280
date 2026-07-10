@@ -282,7 +282,6 @@ permissionset 50000 HISAllHISObjects
         codeunit HISExtSalesHeader = X,
         codeunit HISExtSalesLine = X,
         codeunit HISForecastCalcNewForecast = X,
-        codeunit HISForecastCalculations = X,
         codeunit HISGenConsistencyChecks = X,
         codeunit HISGeneralFunctionsPSA = X,
         codeunit HISGLAccountCategoryMgt = X,

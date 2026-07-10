@@ -1,5 +1,6 @@
 page 50013 HISJobCockpit
 {
+    /*
     ApplicationArea = All;
     Caption = 'Job Controling';
     PageType = List;
@@ -1981,4 +1982,5 @@ page 50013 HISJobCockpit
                     i += 1;
             until GLIntegration.Next() = 0;
     end;
+    */
 }

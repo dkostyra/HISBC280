@@ -71,15 +71,13 @@ codeunit 50504 "HISMigrate Record Links"
         FldRef := RecRef.Field(2000000000);
         FldRef.SetRange(OldSystemId);
 
-        if RecRef.FindFirst() then begin
+        if RecRef.FindFirst() then
             if RecordLink.Get(TempRecordLink."Link ID") then begin
                 RecordLink."Record ID" := RecRef.RecordId;
                 RecordLink.Modify();
                 RecRef.Close();
                 exit(true);
             end;
-        end;
-
         RecRef.Close();
         exit(false);
     end;

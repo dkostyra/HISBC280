@@ -5,7 +5,7 @@ codeunit 50093 HISPSAZDECardPost
     var
         KVSPSAPostZDEHeader: Record "KVSPSAPost. ZDE-Header";
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnAfterCode, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnAfterPostZDELine, '', false, false)]
     local procedure AfterPost()
     begin
         KVSPSAPostZDEHeader.Consistent := true;

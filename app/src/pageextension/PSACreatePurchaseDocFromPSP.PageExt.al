@@ -9,11 +9,13 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
 {
     layout
     {
+        /*
         modify(ShipToJobAdressCtrl)
         {
             Description = 'KVS/HIS: Visible FALSE';
             Visible = false;
         }
+        */
         modify(PurchaseByVendor)
         {
             Description = 'KVS Enabled, visible, Editable FALSE, hide value true';

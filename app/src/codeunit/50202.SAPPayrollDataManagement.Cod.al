@@ -156,7 +156,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
 
     internal procedure FillPayrollDataBufferForCEM(ContiniaUserID: Code[50]; DocumentType: Option Mileage,Expense,"Per Diem"; DocumentDate: Date; No: Code[20]; Amount: Decimal; DocumentNo: Code[20])
     var
-        ContiniaUserSetup: Record "CDC Continia User Setup";
+        ContiniaUserSetup: Record "CTS-CBF Continia User Setup";
         CEMPostingSetup: Record "CEM Posting Setup";
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         TVSetupVol1T: Record TempVisionSetupVol1TVX;
@@ -179,7 +179,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
 
     internal procedure FillPayrollDataBufferForCEMPerDiem(ContiniaUserID: Code[50]; PerDiem: Record "CEM Per Diem")
     var
-        ContiniaUserSetup: Record "CDC Continia User Setup";
+        ContiniaUserSetup: Record "CTS-CBF Continia User Setup";
         PerDiemDetail: Record "CEM Per Diem Detail";
         PerDiemPostingGroup: Record "CEM Per Diem Posting Group v.2";
         CEMPostingSetup: Record "CEM Posting Setup";
@@ -260,7 +260,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 until GenJournalLine.Next() = 0;
     end;
 
-    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; DocumentDate: Date; Amount: Decimal; PayType: Code[20])
+    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CTS-CBF Continia User Setup"; DocumentDate: Date; Amount: Decimal; PayType: Code[20])
     var
         PayrollExpBuffer: Record HISSAPPayrollDataExpBuffer;
         LineNo: Integer;
