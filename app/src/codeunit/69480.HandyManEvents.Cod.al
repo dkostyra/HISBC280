@@ -14,9 +14,9 @@ codeunit 69480 "HISHandyman Events"
         KVSKBASalesDocumentText: Record KVSKBASalesDocumentText;
         KVSKBASalesDocumentTextNew: Record KVSKBASalesDocumentText;
         BlobOutStream: OutStream;
-        BlobInStream: InStream;
+        //BlobInStream: InStream;
         HtmlContent: Text;
-        ExistingHtmlContent: Text;
+        //ExistingHtmlContent: Text;
         NextLineNo: Integer;
 
     begin

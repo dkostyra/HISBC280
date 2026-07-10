@@ -1,5 +1,6 @@
 report 50019 "HISJob Control 2 Excel"
 {
+    /*
     ApplicationArea = All;
     Caption = 'Job Control 2 Excel';
     ProcessingOnly = true;
@@ -1046,4 +1047,5 @@ report 50019 "HISJob Control 2 Excel"
                     i += 1;
             until GLIntegration.Next() = 0;
     end;
+    */
 }

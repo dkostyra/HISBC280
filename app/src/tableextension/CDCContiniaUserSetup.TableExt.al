@@ -1,4 +1,4 @@
-tableextension 50096 HISCDCContiniaUserSetup extends "CDC Continia User Setup"
+tableextension 50096 HISCDCContiniaUserSetup extends "CTS-CBF Continia User Setup"
 {
     fields
     {
