@@ -68,24 +68,6 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 }
                 fieldelement(AccountNo; GenJournalLine."Account No.")
                 {
-                    // Start HIS Ticket#200189351
-                    trigger OnAfterAssignField()
-                    begin
-                        if GenJournalLine."Account Type" = GenJournalLine."Account Type"::"G/L Account" then
-                            if CopyStr(GenJournalLine."Shortcut Dimension 2 Code", 1, 1) = '2' then
-                                // Vorgegebenes Mapping von Konten bei Projekten, die mit 2 beginnen
-                                case GenJournalLine."Account No." of
-                                    '6496', '6530', '6595', '6600', '6663':
-                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5964');
-                                    '6661':
-                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5963');
-                                    '6664':
-                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5962');
-                                    '6650', '6665':
-                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5960');
-                                end;
-                    end;
-                    // Stop HIS Ticket#200189351
                 }
                 fieldelement(Description; GenJournalLine.Description) { }
                 textelement(costcentercode)
@@ -108,6 +90,24 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 fieldelement(CostObject; GenJournalLine."Shortcut Dimension 2 Code")
                 {
                     FieldValidate = Yes;
+                    // Start HIS Ticket#200189351
+                    trigger OnAfterAssignField()
+                    begin
+                        if GenJournalLine."Account Type" = GenJournalLine."Account Type"::"G/L Account" then
+                            if CopyStr(GenJournalLine."Shortcut Dimension 2 Code", 1, 1) = '2' then
+                                // Vorgegebenes Mapping von Konten bei Projekten, die mit 2 beginnen
+                                case GenJournalLine."Account No." of
+                                    '6496', '6530', '6595', '6600', '6663':
+                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5964');
+                                    '6661':
+                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5963');
+                                    '6664':
+                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5962');
+                                    '6650', '6665':
+                                        GenJournalLine.Validate(GenJournalLine."Account No.", '5960');
+                                end;
+                    end;
+                    // Stop HIS Ticket#200189351
                 }
                 textelement(emptyline4)
                 {
