@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-04-09  200181063  AnMa    neues Feld "On Hold (UserID)"
+// 2026-07-23  200191274  AnMa    Feld HISRemainingPmtDiscPossible war doppelt  
 pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
 {
     layout
@@ -69,10 +70,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         addbefore("VAT Bus. Posting Group")
         {
             field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group") { ApplicationArea = All; }
-        }
-        addafter("Pmt. Discount Date")
-        {
-            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible) { ApplicationArea = All; }
         }
         addafter("Foreign Trade")
         {

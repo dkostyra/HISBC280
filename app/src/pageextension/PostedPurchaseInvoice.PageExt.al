@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-09  200181063  AnMa    neues Feld "On Hold (UserID)"
+// 2026-07-23  200191274  AnMa    Erfassung von Rechnungen mit Skonto -> Feld eingefügt
 pageextension 50055 HISPostedPurchaseInvoice extends "Posted Purchase Invoice"
 {
     layout
@@ -72,6 +79,16 @@ pageextension 50055 HISPostedPurchaseInvoice extends "Posted Purchase Invoice"
                 ApplicationArea = All;
                 Editable = false;
             }
+            // Start HIS Ticket#200191274
+            field(HISOnHoldUserID; Rec.HISOnHoldUserID)
+            {
+                ApplicationArea = All;
+            }
+            field(HISRemainingPmtDiscPossible; Rec.HISRemainingPmtDiscPossible)
+            {
+                ApplicationArea = All;
+            }
+            // Stop HIS Ticket#200191274
         }
         addafter("Creditor No.")
         {
