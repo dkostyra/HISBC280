@@ -179,6 +179,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISJob Queue Log" = RIMD,
         table "HISGroupAccount" = X,
         tabledata "HISGroupAccount" = RIMD,
+        table HISJobTimeLedgExistLog = X,
+        tabledata HISJobTimeLedgExistLog = RIMD,
         // TMP Korrektur Storno EK-Lieferung
         table "HISItem Ledger Entry Corr." = X,
         tabledata "HISItem Ledger Entry Corr." = RIMD,
