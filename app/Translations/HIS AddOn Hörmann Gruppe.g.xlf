@@ -7403,6 +7403,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJobReportingSetup - Field Surcharge % Material - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3374281231 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Time Ledger Existence Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 609019165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Event Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Job No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 562854045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Time Ledger Entry Exists</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Job Time Ledger Entry Exists - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 2704330142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal Batch Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Journal Batch Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 3684440170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal Template Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Journal Template Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 3032596473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Logged At</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Logged At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 2321756885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Time Ledger Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Time Ledger Entry No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>K-NAV Import PSP</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14938,6 +14988,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLossReasons - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2367596473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Time Ledger Existence Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the entry number of the log entry.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 609019165 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which event of Job Jnl.-Post Line was raised.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Event Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 1908272084 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the related job number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Job No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 562854045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the Job Time Ledger Entry still existed at the time the event was raised.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Job Time Ledger Entry Exists - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 2704330142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the journal batch name of the job journal line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Journal Batch Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 3684440170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the journal template name of the job journal line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Journal Template Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the line number of the job journal line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 3032596473 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date and time the event was raised.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Logged At - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2367596473 - Control 2321756885 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the related Job Time Ledger Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobTimeLedgExistLogList - Control Time Ledger Entry No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3665135395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>K-NAV PSP Import Sheet</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21103,11 +21203,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Action HISNewAudit - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3967116276 - Control 1007127017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
-          <source>Workflow Tasks</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISTodoGrpExpandedViewSubf - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3967116276 - Control 2124445686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
           <source>Workflow Notes</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21117,6 +21212,11 @@
           <source>Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISWorkflow - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3967116276 - Control 1007127017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
+          <source>Workflow Tasks</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISTodoGrpExpandedViewSubf - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 845855880 - Control 2146942464 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1558565962">
           <source>Buy-from Vendor Name</source>
@@ -25568,6 +25668,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurch.Inv.Header - Field HISDocument Archived - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1237504908 - Field 2593364724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
+          <source>On Hold (UserID)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurch.Inv.Header - Field HISOnHoldUserID - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1237504908 - Field 2266227125 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
           <source>Order No. Calculated</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25582,6 +25687,11 @@
           <source>Origin E-Mail Subject</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurch.Inv.Header - Field HISOrigin E-Mail Subject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1237504908 - Field 162354953 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1592379974">
+          <source>Remaining Pmt. Disc. Possible</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurch.Inv.Header - Field HISRemainingPmtDiscPossible - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1259823539 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Guarantee Statement No.</source>
@@ -27742,6 +27852,51 @@
           <source>Print with Prices</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobShipmentPrintingType - EnumValue PrintWithPrices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Time Ledger Log Event</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 3218728480 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnAfterApplyUsageLink</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnAfterApplyUsageLink - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 71828411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnAfterRunCode</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnAfterRunCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 2303678699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnBeforeApplyUsageLink</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnBeforeApplyUsageLink - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 3140856375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnBeforeCode</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnBeforeCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 1864929446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnBeforeCreateJobRegister</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnBeforeCreateJobRegister - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 2560620762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnBeforeJobLedgEntryInsert</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnBeforeJobLedgEntryInsert - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 2635620089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnCreateJobLedgEntryOnBeforeAssignQtyCostPrice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnCreateJobLedgEntryOnBeforeAssignQtyCostPrice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3973768886 - EnumValue 2075838032 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OnCreateJobLedgerEntryOnAfterAssignLedgerEntryTypeAndNo</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobTimeLedgLogEvent - EnumValue OnCreateJobLedgerEntryOnAfterAssignLedgerEntryTypeAndNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3507152815 - EnumValue 2819219526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>English</source>
