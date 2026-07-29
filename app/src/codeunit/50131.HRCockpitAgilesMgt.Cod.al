@@ -6,14 +6,6 @@ codeunit 50131 HISHRCockpitAgilesMgt
         if HRCockpit.IsTemporary then
             exit;
         UpsertAwfEmployee(HRCockpit);
-        codeunit 50131 HISHRCockpitAgilesMgt
-{
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertData, '', false, false)]
-    local procedure UpdateAwfEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
-    begin
-        if HRCockpit.IsTemporary then
-            exit;
-        UpsertAwfEmployee(HRCockpit);
     end;
 
     local procedure UpsertAwfEmployee(var HRCockpit: Record "KVSPSAHR Cockpit")
