@@ -3,8 +3,7 @@
 // ---------------------------------------------------------------
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
-// 2026-07-31  AnMa    200189875   Neues Feld gewünschtes Wareneingangsdatum
-
+// 2026-07-31  AnMa    200189875   Neues Feld "Gewünschtes Wareneingangsdatum"
 tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 {
     fields
