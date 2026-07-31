@@ -394,6 +394,7 @@ permissionset 50000 HISAllHISObjects
         codeunit HISXRechnungBundleEventSub = X,
         codeunit HISZDEReleaseManagement = X,
         codeunit HISZerberusSanctionCheckMgt = X,
+        codeunit HISJobTimeLedgExistLogSub = X,
         page HISAddContactsToMailingGroup = X,
         page HISAdditionRates = X,
         page HISAdditions = X,
