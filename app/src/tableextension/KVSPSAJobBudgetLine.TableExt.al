@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-07-31  AnMa    200189875   Neues Feld gewünschtes Wareneingangsdatum
+
 tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 {
     fields
@@ -163,6 +170,13 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             Editable = false;
             FieldClass = FlowField;
         }
+        // Start HIS Ticket#200189875 
+        field(50023; "HISRequested Receipt Date"; Date)
+        {
+            Caption = 'Requested Receipt Date';
+            DataClassification = CustomerContent;
+        }
+        // Stop HIS Ticket#200189875 
         field(50030; "HISCauser of Demand"; Code[50])
         {
             Caption = 'Causer of Demand Code';

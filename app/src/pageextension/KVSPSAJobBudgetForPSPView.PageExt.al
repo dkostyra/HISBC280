@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-07-31  AnMa    200189875   Neues Feld "Requested Receipt Date"
 pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPView
 {
     layout
@@ -34,6 +40,7 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
             }
             field("HISVendor Item No."; Rec."HISVendor Item No.") { ApplicationArea = All; }
             field("HISExpected Rcpt. Date"; Rec."HISExpected Rcpt. Date") { ApplicationArea = All; }
+            field("HISRequested Receipt Date"; Rec."HISRequested Receipt Date") { ApplicationArea = All; }
         }
         addafter(QtyinPurchaseOrderBase)
         {
