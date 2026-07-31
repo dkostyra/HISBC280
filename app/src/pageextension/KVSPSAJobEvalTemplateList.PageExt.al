@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-07-30  AnMa    200192065  BCQS2 Fehler Projektbewertungen
+
 pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Template List"
 {
 
@@ -639,6 +646,10 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
         JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
         i, j, k : Integer;
     begin
+        // Start HIS Ticket#200192065
+        Clear(ColumnTextDisplayed);
+        // Stop HIS Ticket#200192065
+
         EvalTemplate.Reset();
         EvalTemplate.SetRange("Evaluation Book Code", GlobalEvalTemplateCode);
         EvalTemplate.SetRange("HISShow in Job Evaluation", true);
@@ -652,6 +663,11 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
                 JobEvalTemplLine.SetRange("Evaluation Book Code", GlobalEvalTemplateCode);
                 JobEvalTemplLine.SetRange("Row No.", EvalTemplate."Row No.");
                 for k := 1 to 4 do begin
+                    // Start HIS Ticket#200192065
+                    if j > ArrayLen(ColumnTextDisplayed, 2) then
+                        exit;
+                    // Stop HIS Ticket#200192065
+
                     if k = 1 then
                         if JobEvalTemplLine.FindFirst() then
                             ColumnValuesDisplayed[i, j] := JobEvalTemplLine."Input Amount"
@@ -673,7 +689,10 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
                         else
                             ColumnValuesDisplayed[i, j] := 0;
 
-                    if i = 10 then begin
+                    // Start HIS Ticket#200192065
+                    //if i = 10 then begin
+                    if i = ArrayLen(ColumnTextDisplayed, 1) then begin
+                        // Stop HIS Ticket#200192065
                         i := 1;
                         j := j + 1;
                     end else
@@ -698,6 +717,10 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
         JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
         i, j, k : Integer;
     begin
+        // Start HIS Ticket#200192065
+        Clear(ColumnTextDisplayed);
+        // Stop HIS Ticket#200192065
+
         EvalTemplate.SetRange("Evaluation Book Code", GlobalEvalTemplateCode);
         EvalTemplate.SetRange("HISShow in Job Evaluation", true);
 
@@ -706,6 +729,11 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
             j := 1;
             repeat
                 for k := 1 to 4 do begin
+                    // Start HIS Ticket#200192065
+                    if j > ArrayLen(ColumnTextDisplayed, 2) then
+                        exit;
+                    // Stop HIS Ticket#200192065
+
                     if k = 1 then
                         ColumnTextDisplayed[i, j] := CopyStr(JobEvalTemplLine.FieldCaption("Input Amount") + ' ' + EvalTemplate.Description, 1, 79);
                     if k = 2 then
@@ -715,11 +743,14 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
                     if k = 4 then
                         ColumnTextDisplayed[i, j] := CopyStr(JobEvalTemplLine.FieldCaption("Amount Posted Previous") + ' ' + EvalTemplate.Description, 1, 79);
 
-                    if i = 10 then begin
+                    // Start HIS Ticket#200192065
+                    //if i = 10 then begin
+                    if i = ArrayLen(ColumnTextDisplayed, 1) then begin
+                        // Stop HIS Ticket#200192065
                         i := 1;
-                        j := j + 1;
+                        j += 1;
                     end else
-                        i := i + 1;
+                        i += 1;
                 end;
             until EvalTemplate.Next() = 0;
         end;
