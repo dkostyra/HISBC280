@@ -8,7 +8,7 @@
 //                                 raised for a job journal line that
 //                                 has a related Job Time Ledger Entry.
 
-page 69485 HISJobTimeLedgExistLogList
+page 50178 HISJobTimeLedgExistLogList
 {
     ApplicationArea = All;
     Caption = 'Job Time Ledger Existence Log';

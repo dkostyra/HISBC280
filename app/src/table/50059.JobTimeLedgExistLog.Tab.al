@@ -8,7 +8,7 @@
 //                                 raised for a job journal line that
 //                                 has a related Job Time Ledger Entry.
 
-table 69485 HISJobTimeLedgExistLog
+table 50059 HISJobTimeLedgExistLog
 {
     Caption = 'Job Time Ledger Existence Log';
     DataClassification = SystemMetadata;
@@ -52,6 +52,11 @@ table 69485 HISJobTimeLedgExistLog
         field(9; "Line No."; Integer)
         {
             Caption = 'Line No.';
+        }
+        field(10; "Resource No."; Code[20])
+        {
+            Caption = 'Resource No.';
+            TableRelation = Resource."No.";
         }
     }
 

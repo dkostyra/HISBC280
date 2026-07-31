@@ -8,7 +8,7 @@
 //                                 raised for a job journal line that
 //                                 has a related Job Time Ledger Entry.
 
-codeunit 69486 HISJobTimeLedgExistLogSub
+codeunit 50181 HISJobTimeLedgExistLogSub
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Jnl.-Post Line", 'OnBeforeCode', '', false, false)]
     local procedure LogOnBeforeCode(var JobJournalLine: Record "Job Journal Line")
