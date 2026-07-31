@@ -64,9 +64,16 @@ codeunit 50068 HISExtCopyPSPManagement
         // PurchaseLine."Vendor Item No." := JobBudgetLine."HISVendor Item No.";
         // Stop HIS Ticket#200187122
 
-        PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."Starting Date");
+        // Start HIS Ticket#200189875 
+        if JobBudgetLine."HISRequested Receipt Date" <> 0D then
+            PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."HISRequested Receipt Date")
+        else
+            // Stop HIS Ticket#200189875 
+            PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."Starting Date");
+
         if JobBudgetLine."HISExpected Rcpt. Date" <> 0D then
             PurchaseLine.Validate("Expected Receipt Date", JobBudgetLine."HISExpected Rcpt. Date");
+
         PurchaseLine."HISCauser of Demand" := JobBudgetLine."HISCauser of Demand";
         if JobBudgetLine.HISShipmentMethodCode <> '' then begin
             PurchHeader.Validate("Shipment Method Code", JobBudgetLine.HISShipmentMethodCode);
