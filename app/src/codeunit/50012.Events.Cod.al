@@ -669,23 +669,26 @@ codeunit 50012 "HIS Events"
     end;
 
     // START HIS Ticket#200186086
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line",
-                     'OnAfterValidateEvent', 'KVSPSAWork Package Code', false, false)]
-    local procedure PurchLineOnAfterValidateWorkType(
-        var Rec: Record "Purchase Line";
-        var xRec: Record "Purchase Line")
-    begin
-        if Rec."Dimension Set ID" <> xRec."Dimension Set ID" then
-            Rec.CopyKFZDimension(Rec, xRec."Dimension Set ID");
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
     local procedure PurchLineOnAfterModifyEvent(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    var
+        CDCDocumentValue: Record "CDC Document Value";
+        CDCDocument: Record "CDC Document";
     begin
-        if (Rec."Dimension Set ID" <> xRec."Dimension Set ID") and (Rec."KVSPSAWork Package Code" <> xRec."KVSPSAWork Package Code") then begin
-            Rec.CopyKFZDimension(Rec, xRec."Dimension Set ID");
-            Rec.Modify(false);
-        end
+        if (Rec."Document Type" <> Rec."Document Type"::Invoice) then
+            exit;
+
+        // KFZCode aus DocumentCapture holen, wenn nicht gefüllt
+        CDCDocument.setrange("Related Document No.", Rec."Document No.");
+        if (CDCDocument.FindFirst()) then begin
+            CDCDocumentValue.Setrange("Document No.", CDCDocument."No.");
+            CDCDocumentValue.Setrange(Code, 'KFZ-CODE');
+            if CDCDocumentValue.FindFirst() then
+                if CDCDocumentValue."Value (Text)" <> '' then begin
+                    Rec.SetPurchLineKFZDimension(Rec, Copystr(CDCDocumentValue."Value (Text)", 1, 20));
+                    Rec.Modify(false);
+                end;
+        end;
     end;
     // STOP HIS Ticket#200186086
 }
