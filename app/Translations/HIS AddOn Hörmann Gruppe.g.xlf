@@ -7448,6 +7448,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Logged At - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3374281231 - Field 3961767479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobTimeLedgExistLog - Field Resource No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3374281231 - Field 2321756885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time Ledger Entry No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24347,6 +24352,11 @@
           <source>Purchase By Vendor</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISPurchase By Vendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1328885046 - Field 3281627518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
+          <source>Requested Receipt Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISRequested Receipt Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1328885046 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
           <source>Ship-to Customer Address</source>
