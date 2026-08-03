@@ -7,5 +7,11 @@ tableextension 50095 HISKVSKBASalesOrderType extends KVSKBASalesOrderType
             Caption = 'Handyman Order Type';
             DataClassification = CustomerContent;
         }
+        field(50001; HISKVSPSAJobType; Code[10])
+        {
+            Caption = 'Job Type';
+            DataClassification = CustomerContent;
+            TableRelation = "KVSPSAJob Type";
+        }
     }
 }
