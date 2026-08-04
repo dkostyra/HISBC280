@@ -54,7 +54,7 @@ codeunit 50169 "HISExport Job To Handyman"
                     XmlMgmt.AddElement(InstallationListNode, 'Installation', '', '', InstallationNode);
                     XmlMgmt.AddElement(InstallationNode, 'InstallationID', Format(ShipToAddress.Code), '', TempNode);
                     XmlMgmt.AddElement(InstallationNode, 'Site', '1', '', TempNode);
-                    XmlMgmt.AddElement(InstallationNode, 'Name', Format(ShipToAddress.Name), '', TempNode);
+                    XmlMgmt.AddElement(InstallationNode, 'Name', 'Standort', '', TempNode);  // war Format(ShipToAddress.Name) statt 'Standort' Ticket#200185997
 
                 end;
                 XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
