@@ -150,15 +150,17 @@ codeunit 50148 HISSalesInvoiceEventSub
         // Calc Total for Payment Terms
         DocumentHeader.CalcFields("KVSADVPrint Closing Invoice");
         if DocumentHeader."KVSADVPrint Closing Invoice" then
-            if CollectAdvCustLedgerEntriesClosingInv(TempCustLedgerEntry, DocumentHeader, AdvTotal, AdvTotalInclVAT) then
-                KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvTotalInclVAT;
+            if HISMasterDocSingleInstMgt.GetShowAdvance() then
+                if CollectAdvCustLedgerEntriesClosingInv(TempCustLedgerEntry, DocumentHeader, AdvTotal, AdvTotalInclVAT) then
+                    KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvTotalInclVAT;
 
         // print modified Payment Terms
         HISMasterDocReportMgt.AddPaymentTermsExtended(KVSKBADocumentHeaderBuffer, PaymentTerms, IsHandled2, DocumentHeader."Payment Terms Code", DocumentHeader."Language Code", DocumentHeader."Due Date", DocumentHeader."Pmt. Discount Date", KVSKBAMasterDoc);
 
         //SkipVATSpecVerification := true; // uncomment to force VAT Spec
         if DocumentHeader."KVSADVPrint Closing Invoice" then
-            UpdateVATSpec(TempCustLedgerEntry, DocumentHeader, TempVATAmountLine);
+            if HISMasterDocSingleInstMgt.GetShowAdvance() then
+                UpdateVATSpec(TempCustLedgerEntry, DocumentHeader, TempVATAmountLine);
     end;
 
 
