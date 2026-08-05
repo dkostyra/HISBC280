@@ -27,6 +27,7 @@ codeunit 50101 HISExtSalesLine
     local procedure RestoreBinCodesOnAfterRecreateSalesLines(var SalesHeader: Record "Sales Header"; ChangedFieldName: Text[100])
     var
         SalesLine: Record "Sales Line";
+        Item: Record Item;
         BinContent: Record "Bin Content";
     begin
         if TempSalesLineBinCode.IsEmpty() then
@@ -36,22 +37,31 @@ codeunit 50101 HISExtSalesLine
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         if SalesLine.FindSet(true) then
             repeat
-                if TempSalesLineBinCode.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.") then
-                    if (SalesHeader."Location Code" = '') and (SalesLine."Location Code" = '') then begin
-                        SalesLine."Location Code" := TempSalesLineBinCode."Location Code";
+                if TempSalesLineBinCode.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.") then begin
+                    SalesLine."Location Code" := TempSalesLineBinCode."Location Code";
+                    if Item.Get(SalesLine."No.") then
+                        if Item.Type = Item.Type::Inventory then
+                            SalesLine."Bin Code" := TempSalesLineBinCode."Bin Code"
+                        else
+                            SalesLine."Bin Code" := '';
+                    SalesLine.Modify();
+                end;
+            /*
+            if (SalesHeader."Location Code" = '') and (SalesLine."Location Code" = '') then begin
+                SalesLine."Location Code" := TempSalesLineBinCode."Location Code";
+                SalesLine."Bin Code" := TempSalesLineBinCode."Bin Code";
+                SalesLine.Modify();
+            end else
+                if TempSalesLineBinCode."Location Code" = SalesLine."Location Code" then
+                    if (TempSalesLineBinCode."Bin Code" <> '') and
+                       (SalesLine."Bin Code" = '') and
+                       (not BinContent.Get(SalesLine."Location Code", TempSalesLineBinCode."Bin Code", SalesLine."No.", SalesLine."Variant Code", SalesLine."Unit of Measure Code") or
+                       not BinContent.Default)
+                    then begin
                         SalesLine."Bin Code" := TempSalesLineBinCode."Bin Code";
                         SalesLine.Modify();
-                    end else
-                        if TempSalesLineBinCode."Location Code" = SalesLine."Location Code" then
-                            if (TempSalesLineBinCode."Bin Code" <> '') and
-                               (SalesLine."Bin Code" = '') and
-                               (not BinContent.Get(SalesLine."Location Code", TempSalesLineBinCode."Bin Code", SalesLine."No.", SalesLine."Variant Code", SalesLine."Unit of Measure Code") or
-                               not BinContent.Default)
-                            then begin
-                                SalesLine."Bin Code" := TempSalesLineBinCode."Bin Code";
-                                SalesLine.Modify();
-                            end;
-
+                    end;
+*/
             until SalesLine.Next() = 0;
     end;
 
