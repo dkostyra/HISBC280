@@ -19,10 +19,39 @@ page 50013 HISJobCockpit
 
                     trigger OnValidate()
                     begin
-                        if UseDateFilter then
-                            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today)
-                        else
-                            Rec.SetFilter("Posting Date Filter", '%1..%2', Rec."Starting Date", Rec."Ending Date");
+                        if UseDateFilter then begin
+                            DateFilterFrom := CalcDate('<-1M>', Today);
+                            DateFilterTo := Today;
+                            Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+                        end else begin
+                            DateFilterFrom := 0D;
+                            DateFilterTo := 0D;
+                            Rec.SetFilter("Posting Date Filter", '%1..%2', GetEffectiveStartingDate(Rec), GetEffectiveEndingDate(Rec));
+                        end;
+                        SetAddFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field(DateFilterFrom; DateFilterFrom)
+                {
+                    Caption = 'Date Filter From';
+                    Editable = UseDateFilter;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+                        SetAddFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field(DateFilterTo; DateFilterTo)
+                {
+                    Caption = 'Date Filter To';
+                    Editable = UseDateFilter;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
                         SetAddFilter();
                         CurrPage.Update();
                     end;
@@ -1363,8 +1392,11 @@ page 50013 HISJobCockpit
         Rec.KVSPSASetSecurityFilterOnRespCenter();
         Rec.SetFilter(Status, '<>%1', Enum::"Job Status"::Completed);
         Rec.SetRange(HISLost, false);
-        if UseDateFilter then
-            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today);
+        if UseDateFilter then begin
+            DateFilterFrom := CalcDate('<-1M>', Today);
+            DateFilterTo := Today;
+            Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+        end;
     end;
 
     trigger OnAfterGetRecord()
@@ -1373,11 +1405,10 @@ page 50013 HISJobCockpit
     begin
         JobReportingSetup.Get();
         if not UseDateFilter then
-            Rec.SetFilter("Posting Date Filter", '%1..%2', Rec."Starting Date", Rec."Ending Date")
+            Rec.SetFilter("Posting Date Filter", '%1..%2', GetEffectiveStartingDate(Rec), GetEffectiveEndingDate(Rec))
         else
-            Rec.SetFilter("Posting Date Filter", Rec.GetFilter("Posting Date Filter"));
-        if Rec.GetRangeMax("Posting Date Filter") = 0D then
-            Rec.SetFilter("Posting Date Filter", Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3))));
+            Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+
         SetAddFilter();
         Rec.KVSPSACalcIndicators();
 
@@ -1500,6 +1531,8 @@ page 50013 HISJobCockpit
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
         UseDateFilter: Boolean;
+        DateFilterFrom: Date;
+        DateFilterTo: Date;
         ActualBonusValueLCY: Decimal;
         ActualCostsLCY: Decimal;
         ActualOrderValueLCY: Decimal;
@@ -1942,18 +1975,27 @@ page 50013 HISJobCockpit
         exit(ActivationAmtLoc);
     end;
 
+    local procedure GetEffectiveStartingDate(JobPar: Record Job): Date
+    begin
+        if JobPar."Starting Date" <> 0D then
+            exit(JobPar."Starting Date");
+        exit(DMY2Date(01, 01, Date2DMY(WorkDate(), 3)));
+    end;
+
+    local procedure GetEffectiveEndingDate(JobPar: Record Job): Date
+    begin
+        if JobPar."Ending Date" <> 0D then
+            exit(JobPar."Ending Date");
+        exit(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
+    end;
+
     local procedure SetAddFilter()
     begin
         if not UseDateFilter then
-            DateFilter := Rec.GetFilter("Starting Date")
+            DateFilter := Format(GetEffectiveStartingDate(Rec)) + '..' + Format(GetEffectiveEndingDate(Rec))
         else
             DateFilter := Rec.GetFilter("Posting Date Filter");
-        if Rec.GetRangeMax("Posting Date Filter") = 0D then
-            DateFilter := Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
-        if Rec.GetRangeMax("Posting Date Filter") <> 0D then
-            DateFilterWoStartingDate := '..' + Format(Rec.GetRangeMax("Posting Date Filter"))
-        else
-            DateFilterWoStartingDate := '';
+        DateFilterWoStartingDate := '..' + Format(GetEffectiveEndingDate(Rec));
     end;
 
     local procedure SetGLIntegration(pJobNo: Code[20])
