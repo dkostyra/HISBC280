@@ -1,7 +1,7 @@
 codeunit 50501 HISAdditionManagement
 {
-    Permissions = tabledata "KVSPSA Job Budget Entry" = rm,
-    tabledata "HISJobLedgerEntryAdd" = rim;
+    Permissions = tabledata HISJobLedgerEntryAdd = rim,
+tabledata "KVSPSA Job Budget Entry" = rm;
 
     var
         GlobalGeneralLedgerSetup: Record "General Ledger Setup";
@@ -11,6 +11,9 @@ codeunit 50501 HISAdditionManagement
         CompanyNotHandledErr: Label 'Writing into other companies is not implemented. Please check, if necessary.';
         MultipleRatesFoundErr: Label 'Multiple addition rates have been found with Filter: %1.';
         UnsupportedFieldNotSupportedErr: Label '%1 %2 must not be used, this is not usable with the addition calculations.';
+
+    var
+        GlobalResponsibilityCenterJobNo: Code[20]; // neu
 
     internal procedure InsertJobSpecificRates(JobNo: Code[20])
     var
@@ -92,7 +95,13 @@ codeunit 50501 HISAdditionManagement
     local procedure GetRespFromJob(JobNo: Code[20])
     var
         Job: Record Job;
+
     begin
+        // Fix Problem 3a — FindAdditionRate teuer im Hot Path
+        if JobNo = GlobalResponsibilityCenterJobNo then
+            exit;
+        GlobalResponsibilityCenterJobNo := JobNo;
+        // End Fix Problem 3a
         if JobNo = '' then begin
             GlobalResponsibilityCenterCode := '';
             exit;
@@ -158,7 +167,15 @@ codeunit 50501 HISAdditionManagement
 
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
-        CalculateAdditionsInPSAJobPSPLine(Rec);
+        // Fix Problem 2 — Kein Guard bei OnBeforeModify
+        if (Rec."Job No." <> xRec."Job No.") or
+            (Rec."No." <> xRec."No.") or
+            (Rec."Starting Date" <> xRec."Starting Date") or
+            (Rec."Total Cost (LCY)" <> xRec."Total Cost (LCY)") or
+            (Rec.GetGeneralProductPostingGroup() <> xRec.GetGeneralProductPostingGroup())
+        then
+            // End Fix Problem 2
+            CalculateAdditionsInPSAJobPSPLine(Rec);
         JobStatusBudgetModifCheck.CheckUserPermissionBeforeModificationPSPLine(Rec, xRec);
     end;
 
@@ -223,7 +240,6 @@ codeunit 50501 HISAdditionManagement
     var
         AdditionRate: Record HISAdditionRate;
         AdditionFound: Boolean;
-        Quantity: Integer;
     begin
         if AdditionCode = '' then
             exit(0);
@@ -268,12 +284,10 @@ codeunit 50501 HISAdditionManagement
                     AdditionRate.SetRange(ResponsibilityCenter, '');
             end;
         end;
-        Quantity := AdditionRate.Count;
-        if Quantity = 0 then
+        if not AdditionRate.FindFirst() then
             exit(0);
-        if Quantity > 1 then
+        if AdditionRate.Next() <> 0 then
             Error(MultipleRatesFoundErr, AdditionRate.GetFilters);
-        AdditionRate.FindFirst();
         exit(AdditionRate.AdditionPercentage);
     end;
 
@@ -362,7 +376,7 @@ codeunit 50501 HISAdditionManagement
         if PSAJobBudgetEntryLoc.FindSet(false) then
             repeat
                 CalculateAdditionsInPSAJobBudgetEntry(PSAJobBudgetEntryLoc);
-                PSAJobBudgetEntryLoc.Modify(false);
+            //PSAJobBudgetEntryLoc.Modify(false);  // Fix problem 1 Doppelte Berechnung
             until PSAJobBudgetEntryLoc.Next() = 0;
     end;
 
