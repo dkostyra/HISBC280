@@ -14168,6 +14168,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobCockpit - NamedType C_PSA_NoActivePSPErr</note>
         </trans-unit>
+        <trans-unit id="Page 995449488 - Control 3630533894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date Filter From</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobCockpit - Control DateFilterFrom - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 995449488 - Control 1193491993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date Filter To</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobCockpit - Control DateFilterTo - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 995449488 - Control 529666497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Date Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>
