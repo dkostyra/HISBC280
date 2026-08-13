@@ -12,6 +12,19 @@ pageextension 50207 HISKVSPSAJobDocumentsFB extends "KVSPSAJob Documents FB"
             {
                 ApplicationArea = All;
             }
+            field(HISNoOfPostedSalesInvLines; Rec.HISNoOfPostedSalesInvLines)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+
+                trigger OnDrillDown()
+                var
+                    SalesInvLine: Record "Sales Invoice Line";
+                begin
+                    SalesInvLine.SetRange("Job No.", Rec."No.");
+                    Page.Run(526, SalesInvLine);
+                end;
+            }
         }
         addafter(PurchOrderNumber)
         {
@@ -28,19 +41,6 @@ pageextension 50207 HISKVSPSAJobDocumentsFB extends "KVSPSAJob Documents FB"
                     PurchLine.SetRange("Document Type", PurchLine."Document Type"::Order);
                     PurchLine.SetRange("Job No.", Rec."No.");
                     Page.Run(Page::HISPurchOrderLinesHLG, PurchLine);
-                end;
-            }
-            field(HISNoOfPostedSalesInvLines; Rec.HISNoOfPostedSalesInvLines)
-            {
-                ApplicationArea = All;
-                DrillDown = true;
-
-                trigger OnDrillDown()
-                var
-                    SalesInvLine: Record "Sales Invoice Line";
-                begin
-                    SalesInvLine.SetRange("Job No.", Rec."No.");
-                    Page.Run(526, SalesInvLine);
                 end;
             }
         }
