@@ -27861,6 +27861,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedSalesQuotes - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 4229984697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of Posted Sales Inv. Lines</source>
+          <target>Anzahl geb. Verkaufsrechnungszeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfPostedSalesInvLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 3029965455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of Purch. Order Lines</source>
+          <target>Anzahl Bestellzeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfPurchOrderLines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 180175362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Offer Date</source>
           <target>Angebotsdatum</target>

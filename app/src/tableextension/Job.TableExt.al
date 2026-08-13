@@ -566,7 +566,7 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Replicated';
             DataClassification = CustomerContent;
-            Editable = false;
+            Editable = true;
         }
         field(50096; HISOpeningDate; Date)
         {
@@ -741,6 +741,21 @@ tableextension 50038 HISJob extends Job
             CalcFormula = count("Sales Header Archive" where("Document Type" = const(Order),
                                                                  "KVSPSAJob No." = field("No.")));
             Caption = 'No. of archived Sales Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50532; HISNoOfPurchOrderLines; Integer)
+        {
+            CalcFormula = count("Purchase Line" where("Document Type" = const(Order),
+                                                       "Job No." = field("No.")));
+            Caption = 'No. of Purch. Order Lines';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50533; HISNoOfPostedSalesInvLines; Integer)
+        {
+            CalcFormula = count("Sales Invoice Line" where("Job No." = field("No.")));
+            Caption = 'No. of Posted Sales Inv. Lines';
             Editable = false;
             FieldClass = FlowField;
         }
