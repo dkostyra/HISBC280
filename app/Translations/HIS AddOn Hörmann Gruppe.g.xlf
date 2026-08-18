@@ -27263,6 +27263,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditJobDateReference - EnumValue Postings Allowed Until - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3069294193 - EnumValue 600393270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prepayment Closing Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditJobDateReference - EnumValue Prepayment Closing Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 3069294193 - EnumValue 460889064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Starting Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
