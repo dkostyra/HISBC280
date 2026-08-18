@@ -42,6 +42,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CurrTransactionNo: Code[20];
         TransactionBlockArr: array[2] of Code[20];
         StartDateTime: DateTime;
+        PendingXmlDocument: XmlDocument;
+        PendingResponseTempBlob: Codeunit "Temp Blob";
         C_InterfaceSetupError: Label 'The SAP interface setup is not correct.';
 
     internal procedure CheckCustomerOnAfterFinishModify(var CustVar: Record Customer)
@@ -790,6 +792,10 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         end else begin
             SanctionDataProtocol."API Check Status" := SanctionDataProtocol."API Check Status"::Success;
             SanctionDataProtocol."API Error Message" := '';
+            if SAPInterfaceSetup."Save Response in Database" then begin
+                SaveRequestToDatabase(SanctionDataProtocol, PendingXmlDocument);
+                SaveResponseFromTempBlob(SanctionDataProtocol);
+            end;
             SanctionDataProtocol.Modify();
         end;
         // Start HIS Ticket#200174764
@@ -826,17 +832,17 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CurrXmlDocument.WriteTo(RequestXmlText);
         SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
 
-        if SAPInterfaceSetup."Save Response in Database" then
-            SaveRequestToDatabase(SanctionDataProtocol, CurrXmlDocument);
-
         SOAPWebServiceRequestMgt.Send(false, 300000);
         SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
 
         TempXMLBuffer.DeleteAll();
         TempXMLBuffer.LoadFromStream(ResponseInStream);
 
-        if SAPInterfaceSetup."Save Response in Database" then
-            SaveResponseToDatabase(SanctionDataProtocol, ResponseInStream);
+        if SAPInterfaceSetup."Save Response in Database" then begin
+            PendingXmlDocument := CurrXmlDocument;
+            PendingResponseTempBlob.CreateOutStream(ResponseOutStream);
+            CopyStream(ResponseOutStream, ResponseInStream);
+        end;
     end;
 
     local procedure SkipSanctionCheckForSuspectRecord(var DataProtocolVar: Record "HISSanction Data Protocol"): Boolean
@@ -921,7 +927,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     begin
         SanctionDataProtocol."Sanction Check Request".CreateOutStream(RequestOutStream);
         CurrXmlDocument.WriteTo(RequestOutStream);
-        SanctionDataProtocol.Modify();
     end;
 
     local procedure SaveResponseToDatabase(var SanctionDataProtocol: Record "HISSanction Data Protocol"; var ResponseInStream: InStream)
@@ -930,7 +935,16 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     begin
         SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);
         CopyStream(ResponseOutStream, ResponseInStream);
-        SanctionDataProtocol.Modify();
+    end;
+
+    local procedure SaveResponseFromTempBlob(var SanctionDataProtocol: Record "HISSanction Data Protocol")
+    var
+        ResponseInStream: InStream;
+        ResponseOutStream: OutStream;
+    begin
+        PendingResponseTempBlob.CreateInStream(ResponseInStream);
+        SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);
+        CopyStream(ResponseOutStream, ResponseInStream);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetCustBlockedWhenMaintenanceComplete, '', false, false)]
