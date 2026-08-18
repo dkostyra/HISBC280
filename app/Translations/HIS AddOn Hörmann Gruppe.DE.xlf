@@ -26007,6 +26007,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrder - Control HISPalletallocation - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3566364778 - Method 2760833682 - NamedType 4229057173" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3566364778">
+          <source>Outstanding Quantity must be 0 in line %1</source>
+          <target>Offene Menge muss 0 sein in Zeile %1</target>
+          <note from="Developer" annotates="general" priority="2">Offene Menge muss 0 in Zeile sein.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType ErrOutstandingQty</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3566364778 - Method 2760833682 - NamedType 2202875734" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3566364778">
+          <source>The line (%1) must be fully shipped and invoiced.</source>
+          <target>Die Zeile (%1) muss komplett geliefert und fakturiert sein.</target>
+          <note from="Developer" annotates="general" priority="2">Die Zeile (%1) muss komplett geliefert und fakturiert sein.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType ErrQtyShipInv</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3566364778 - Method 2760833682 - NamedType 354276660" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3566364778">
+          <source>Do you want to reactivate the current cancelled line?</source>
+          <target>Möchten Sie die aktuelle, stornierte Zeile reaktivieren?</target>
+          <note from="Developer" annotates="general" priority="2">Möchten Sie die aktuelle, stornierte Zeile reaktivieren?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType CnfCopyLine</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3566364778 - Action 3234383424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>Reactivate the cancelled Quantity of the current sales line.</source>
+          <target>Reaktiviert die stornierte Menge der aktuellen Verkaufszeile.</target>
+          <note from="Developer" annotates="general" priority="2">Reaktiviert die stornierte Menge der aktuellen Verkaufszeile.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Action HISReactivateCancelledQuantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3566364778 - Action 3234383424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>Reactivate Cancelled Quantity</source>
+          <target>Stornierte Menge reaktivieren</target>
+          <note from="Developer" annotates="general" priority="2">Stornierte Menge reaktivieren</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Action HISReactivateCancelledQuantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 4014226378 - Control 1961926995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1636789000">
           <source>Do not print Shipping Address</source>
           <target>Lieferadresse nicht drucken</target>
