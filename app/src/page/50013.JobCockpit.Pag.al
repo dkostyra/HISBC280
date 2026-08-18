@@ -5,6 +5,9 @@ page 50013 HISJobCockpit
     PageType = List;
     SourceTable = Job;
     UsageCategory = Lists;
+    InsertAllowed = false;
+    DeleteAllowed = false;
+
 
     layout
     {
