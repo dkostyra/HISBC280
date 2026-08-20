@@ -17,9 +17,14 @@ codeunit 50060 HISExtGenJnlPostLine
             CVLedgEntryBuf."Remaining Pmt. Disc. Possible" := GenJnlLine."HISRemainingPmt Disc. Possible";
     end;
     */
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeInitGenJnlLineAmountFieldsFromTotalPurchLine, '', false, false)]
+    local procedure "Purch.-Post_OnBeforeInitGenJnlLineAmountFieldsFromTotalPurchLine"(var GenJnlLine: Record "Gen. Journal Line"; var PurchHeader: Record "Purchase Header"; var TotalPurchLine2: Record "Purchase Line"; var TotalPurchLineLCY2: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+        GenJnlLine."HISRemainingPmt Disc. Possible" := PurchHeader.HISRemainingPmtDiscPossible;
+    end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Vendor Ledger Entry", 'OnAfterCopyVendLedgerEntryFromGenJnlLine', '', false, false)]
-    local procedure VendorLedgerEntryOnAfterCopyFromGenJnlLine(var VendorLedgerEntry: Record "Vendor Ledger Entry"; GenJournalLine: Record "Gen. Journal Line")
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Line", OnBeforeVendLedgEntryInsert, '', false, false)]
+    local procedure "Gen. Jnl.-Post Line_OnBeforeVendLedgEntryInsert"(var VendorLedgerEntry: Record "Vendor Ledger Entry"; var GenJournalLine: Record "Gen. Journal Line"; GLRegister: Record "G/L Register")
     var
         CustomRemainingPmtDisc: Decimal;
     begin
@@ -40,7 +45,7 @@ codeunit 50060 HISExtGenJnlPostLine
 
     local procedure ApplyStandardSign(NewAmount: Decimal; StandardAmount: Decimal): Decimal
     begin
-        if StandardAmount < 0 then
+        if StandardAmount <= 0 then
             exit(-Abs(NewAmount));
 
         exit(Abs(NewAmount));
