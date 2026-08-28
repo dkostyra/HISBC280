@@ -126,6 +126,23 @@ tableextension 50038 HISJob extends Job
                     end;
                 end;
             end;
+
+            trigger OnAfterValidate()
+            var
+                JobPSPLine: Record KVSPSAJobPSPLine;
+                ConfirmMgt: Codeunit "Confirm Management";
+                ConfirmLabel: Label 'Do you want to update Work Status of all empty PSP-Lines to Open?';
+            begin
+                if (xRec.Status in [xRec.Status::Planning, xRec.Status::Quote]) and (Rec.Status = Rec.Status::Open) then begin
+                    JobPSPLine.SetRange("Job No.", Rec."No.");
+                    JobPSPLine.SetRange("Version No.", Rec."KVSPSAActive Version No.");
+                    JobPSPLine.SetRange(Type, JobPSPLine.Type::"Work Package");
+                    JobPSPLine.SetRange("Work Status", JobPSPLine."Work Status"::" ");
+                    //if not JobPSPLine.IsEmpty then
+                    if ConfirmMgt.GetResponseOrDefault(ConfirmLabel, true) then
+                        UpdatePSPLineWorkStatusOpen(JobPSPLine);
+                end;
+            end;
         }
         modify("Person Responsible")
         {
@@ -759,6 +776,22 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
+        // Start HIS Ticket#200188890
+        field(50534; HISNoOfTransferOrders; Integer)
+        {
+            CalcFormula = count("Transfer Header" where("Shortcut Dimension 2 Code" = field("No.")));
+            Caption = 'No. of Transfer Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50535; HISNoOfTransferOrderArchives; Integer)
+        {
+            CalcFormula = count(HISTransferOrderArchiveHeader where("Shortcut Dimension 2 Code" = field("No.")));
+            Caption = 'No. of Transfer Order Archives';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        // Stop HIS Ticket#200188890
         field(50600; "HISJob Posting in Quote"; Boolean)
         {
             Caption = 'Job Posting in Status Quote';
@@ -1060,5 +1093,16 @@ tableextension 50038 HISJob extends Job
                         exit(enum::"HISInfoSecurity requirement"::"very high");
                 End;
         end;
+    end;
+
+    local procedure UpdatePSPLineWorkStatusOpen(var JobPSPLine: Record KVSPSAJobPSPLine);
+    begin
+        //JobPSPLine.LockTable(true, true);
+        if JobPSPLine.Findset(true) then
+            repeat
+                JobPSPLine.Validate("Work Status", JobPSPLine."Work Status"::open);
+                JobPSPLine.Modify(true);
+            until JobPSPLine.Next() = 0;
+
     end;
 }

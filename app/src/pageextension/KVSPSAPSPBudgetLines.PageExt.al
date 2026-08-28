@@ -34,6 +34,47 @@ pageextension 50202 HISKVSPSAPSPBudgetLines extends "KVSPSAPSP Budget Lines"
             field(HISUsageTotalCostWithOhL1LCY; Rec.HISUsageTotalCostWithOhL1LCY) { ApplicationArea = All; }
             field(HISUsageTotalCostWithOhL2LCY; Rec.HISUsageTotalCostWithOhL2LCY) { ApplicationArea = All; }
             field("HISSupplement Number"; Rec."HISSupplement Number") { ApplicationArea = All; }
+            // Ticket#200188890 Start
+            field(HISTransferOrderNo; Rec.HISTransferOrderNo)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+                Visible = false;
+
+                trigger OnDrillDown()
+                var
+                    TransferHeader: Record "Transfer Header";
+                    TransferOrderPage: Page "Transfer Order";
+                begin
+                    Rec.CalcFields(HISTransferOrderNo);
+                    if Rec.HISTransferOrderNo = '' then
+                        exit;
+                    TransferHeader.Get(Rec.HISTransferOrderNo);
+                    TransferOrderPage.SetRecord(TransferHeader);
+                    TransferOrderPage.Run();
+                end;
+            }
+            field(HISTransferOrderArchNo; Rec.HISTransferOrderArchNo)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+                Visible = false;
+
+                trigger OnDrillDown()
+                var
+                    TransferHeaderArch: Record HISTransferOrderArchiveHeader;
+                    TransferOrderArchPage: Page HISTransferOrderArchiveCard;
+                begin
+                    Rec.CalcFields(HISTransferOrderArchNo);
+                    if Rec.HISTransferOrderArchNo = '' then
+                        exit;
+                    TransferHeaderArch.Get(Rec.HISTransferOrderArchNo);
+                    TransferHeaderArch.Setfilter("No.", Rec.HISTransferOrderArchNo);
+                    TransferOrderArchPage.SetRecord(TransferHeaderArch);
+                    TransferOrderArchPage.Run();
+                end;
+            }
+            // Ticket#200188890 End
         }
     }
 }

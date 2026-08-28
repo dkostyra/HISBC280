@@ -410,6 +410,12 @@ codeunit 50012 "HIS Events"
     local procedure "TransferOrder-Post Shipment_OnAfterInsertTransShptLine"(var TransShptLine: Record "Transfer Shipment Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; TransShptHeader: Record "Transfer Shipment Header")
     begin
         TransShptLine."HISPosition No." := TransLine."HISPosition No.";
+        TransShptLine."KVSPSAJob No." := TransLine."KVSPSAJob No.";
+        TransShptLine."KVSPSAWork Package Code" := TransLine."KVSPSAWork Package Code";
+        TransShptLine."KVSPSABudget Line No." := TransLine."KVSPSABudget Line No.";
+        TransShptLine."KVSPSATask Code" := TransLine."KVSPSATask Code";
+        TransShptLine."KVSPSAStep Code" := TransLine."KVSPSAStep Code";
+        TransShptLine."KVSPSAPhase Code" := TransLine."KVSPSAPhase Code";
         TransShptLine.Modify(false);
     end;
 
@@ -479,10 +485,40 @@ codeunit 50012 "HIS Events"
         CheckTransferLinesForErrorNotices(TransferHeader);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterCreateItemJnlLine, '', false, false)]
+    local procedure OnAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
+    var
+        BudgetLine: Record "KVSPSA Job Budget Line";
+    begin
+        BudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
+        BudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
+        BudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
+        BudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
+        BudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
+        BudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
+        if BudgetLine.FindLast() then
+            ItemJournalLine."KVSPSATo-Do No." := BudgetLine."To-Do No.";
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeTransferOrderPostReceipt, '', false, false)]
     local procedure CheckErrorNoticesBeforePostReceipt(var TransferHeader: Record "Transfer Header")
     begin
         CheckTransferLinesForErrorNotices(TransferHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforePostItemJournalLine, '', false, false)]
+    local procedure OnBeforePostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean; TransLine: Record "Transfer Line"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
+    var
+        BudgetLine: Record "KVSPSA Job Budget Line";
+    begin
+        BudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
+        BudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
+        BudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
+        BudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
+        BudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
+        BudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
+        if BudgetLine.FindLast() then
+            ItemJournalLine."KVSPSATo-Do No." := BudgetLine."To-Do No.";
     end;
 
     local procedure CheckTransferLinesForErrorNotices(TransferHeader: Record "Transfer Header")
@@ -691,4 +727,21 @@ codeunit 50012 "HIS Events"
         end;
     end;
     // STOP HIS Ticket#200186086
+
+
+    [EventSubscriber(ObjectType::Report, Report::KVSPSACreateTransferDocFromPSP, KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine, '', false, false)]
+    local procedure KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine(var TransferLine: Record "Transfer Line"; var JobBudgetLine: Record "KVSPSA Job Budget Line")
+    var
+        TransHeader: Record "Transfer Header";
+        Job: Record Job;
+    begin
+        if not TransHeader.Get(TransferLine."Document No.") then
+            exit;
+        if TransHeader."Shortcut Dimension 2 Code" <> '' then
+            exit;
+        if not Job.Get(JobBudgetLine."Job No.") then
+            exit;
+        TransHeader.Validate("Shortcut Dimension 2 Code", Job."Global Dimension 2 Code");
+    end;
+
 }

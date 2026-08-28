@@ -90,6 +90,37 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
                     CurrPage.Update(false);
                 end;
             }
+            // Ticket#200188890 Start
+
+            action(HISArchiveTransferOrder)
+            {
+                ApplicationArea = All;
+                Caption = 'Archive Transfer Order';
+                Image = Archive;
+                ToolTip = 'Manually archives the current transfer order.';
+
+                trigger OnAction()
+                var
+                    ArchiveTransferOrder: Codeunit HISArchiveTransferOrder;
+                    ConfirmMsg: Label 'Do you want to archive transfer order %1?';
+                begin
+                    if not Confirm(StrSubstNo(ConfirmMsg, Rec."No."), true) then
+                        exit;
+                    ArchiveTransferOrder.ArchiveTransferOrder(Rec);
+                    Message('Transfer order %1 has been archived.', Rec."No.");
+                end;
+            }
+
+            action(HISTransferOrderArchive)
+            {
+                ApplicationArea = All;
+                Caption = 'Transfer Order Archive';
+                Image = Archive;
+                RunObject = page HISTransferOrderArchiveList;
+                RunPageLink = "No." = field("No.");
+                ToolTip = 'Shows archived versions of this transfer order.';
+            }
+            // Ticket#200188890 End
 
             group(HISDocumentTextGrp)
             {
@@ -158,5 +189,16 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
             {
             }
         }
+        // Ticket#200188890 Start
+        addlast(Category_Report)
+        {
+            actionref(HISArchiveTransferOrderRef; HISArchiveTransferOrder)
+            {
+            }
+            actionref(HISTransferOrderArchiveRef; HISTransferOrderArchive)
+            {
+            }
+        }
+        // Ticket#200188890 End
     }
 }
