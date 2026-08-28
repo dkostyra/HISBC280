@@ -44,5 +44,40 @@ pageextension 50207 HISKVSPSAJobDocumentsFB extends "KVSPSAJob Documents FB"
                 end;
             }
         }
+        // Ticket#200188890 Start
+        addlast(content)
+        {
+            group(HISTransferOrdersGroup)
+            {
+                Caption = 'Transfer Orders';
+                field(HISNoOfTransferOrders; Rec.HISNoOfTransferOrders)
+                {
+                    ApplicationArea = All;
+                    DrillDown = true;
+
+                    trigger OnDrillDown()
+                    var
+                        TransferHeader: Record "Transfer Header";
+                    begin
+                        TransferHeader.SetRange("Shortcut Dimension 2 Code", Rec."No.");
+                        Page.Run(Page::"Transfer Orders", TransferHeader);
+                    end;
+                }
+                field(HISNoOfTransferOrderArchives; Rec.HISNoOfTransferOrderArchives)
+                {
+                    ApplicationArea = All;
+                    DrillDown = true;
+
+                    trigger OnDrillDown()
+                    var
+                        ArchiveHeader: Record HISTransferOrderArchiveHeader;
+                    begin
+                        ArchiveHeader.SetRange("Shortcut Dimension 2 Code", Rec."No.");
+                        Page.Run(Page::HISTransferOrderArchiveList, ArchiveHeader);
+                    end;
+                }
+            }
+        }
+        // Ticket#200188890 End
     }
 }

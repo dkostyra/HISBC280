@@ -107,6 +107,45 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
                 ApplicationArea = All;
                 Visible = false;
             }
+            // Ticket#200188890 Start
+            field(HISTransferOrderNo; Rec.HISTransferOrderNo)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+
+                trigger OnDrillDown()
+                var
+                    TransferHeader: Record "Transfer Header";
+                    TransferOrderPage: Page "Transfer Order";
+                begin
+                    Rec.CalcFields(HISTransferOrderNo);
+                    if Rec.HISTransferOrderNo = '' then
+                        exit;
+                    TransferHeader.Get(Rec.HISTransferOrderNo);
+                    TransferOrderPage.SetRecord(TransferHeader);
+                    TransferOrderPage.Run();
+                end;
+            }
+            field(HISTransferOrderArchNo; Rec.HISTransferOrderArchNo)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+
+                trigger OnDrillDown()
+                var
+                    TransferHeaderArch: Record HISTransferOrderArchiveHeader;
+                    TransferOrderArchList: Page HISTransferOrderArchiveList;
+                begin
+                    Rec.CalcFields(HISTransferOrderArchNo);
+                    if Rec.HISTransferOrderArchNo = '' then
+                        exit;
+                    TransferHeaderArch.Setrange("No.", Rec.HISTransferOrderArchNo);
+                    if TransferHeaderArch.Findlast() then
+                        TransferOrderArchList.SetRecord(TransferHeaderArch);
+                    TransferOrderArchList.Run();
+                end;
+            }
+            // Ticket#200188890 End
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 ApplicationArea = All;

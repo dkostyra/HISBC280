@@ -568,6 +568,30 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             Editable = false;
             FieldClass = FlowField;
         }
+        // Start HIS Ticket#200188890
+#pragma warning disable AL0615
+        field(50618; HISTransferOrderNo; Code[20])
+        {
+            CalcFormula = max("Transfer Line"."Document No." where(
+                "KVSPSAJob No." = field("Job No."),
+                "KVSPSABudget Line No." = field("Line No.")));
+            Caption = 'Transfer Order No. (UAUF-Nr.)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+#pragma warning restore AL0615
+#pragma warning disable AL0615
+        field(50619; HISTransferOrderArchNo; Code[20])
+        {
+            CalcFormula = max(HISTransferOrderArchiveLine."Document No." where(
+                "KVSPSAJobNo" = field("Job No."),
+                "KVSPSABudgetLineNo" = field("Line No.")));
+            Caption = 'Transfer Order Archive No. (UAUF-Nr.)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+#pragma warning restore AL0615
+        // Stop HIS Ticket#200188890
     }
 
     var
