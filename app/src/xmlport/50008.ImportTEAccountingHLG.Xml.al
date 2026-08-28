@@ -62,10 +62,11 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         end;
                     end;
                 }
-                fieldelement(CostObject; GenJournalLine."Shortcut Dimension 2 Code")
+                /*fieldelement(CostObject; GenJournalLine."Shortcut Dimension 2 Code")
                 {
                     FieldValidate = Yes;
                 }
+                */
                 fieldelement(AccountNo; GenJournalLine."Account No.")
                 {
                 }
