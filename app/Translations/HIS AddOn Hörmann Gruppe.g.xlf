@@ -9348,6 +9348,436 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Field Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 519535502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order Archive Header</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3607458727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archived By</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Archived By - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1187818990 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archived Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Archived Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3294270728 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assigned User ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Assigned User ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship-to Customer Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field HISShipping Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field HISWorkStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2307065988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In-Transit Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field In-Transit Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 4005139219 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Receipt No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Last Receipt No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3350551815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Shipment No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Last Shipment No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 358029708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Receipt Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Receipt Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 4112852368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Shipment Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 4045368290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Agent Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Shipping Agent Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2730811709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Agent Service Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Shipping Agent Service Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1913523417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Shipping Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1577567912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortcut Dimension 1 Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Shortcut Dimension 1 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1003760969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortcut Dimension 2 Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Shortcut Dimension 2 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open,Released</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1277114954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2343213752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Address 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Address 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 953831401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 520660911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2972337268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2729005590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from County</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from County - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3755656249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3692351575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Name 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Name 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 2582901159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Post Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-from Post Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1917146997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1582495123 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Address 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Address 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1730839582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to City</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to City - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 324034516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1860394327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1033824321 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to County</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to County - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3242223630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 460356348 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Name 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Name 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 476768916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Post Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Transfer-to Post Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 3562769272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Trsf.-from Country/Region Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Trsf.-from Country/Region Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 926423283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Trsf.-to Country/Region Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Trsf.-to Country/Region Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 519535502 - Field 1684721775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Version No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveHeader - Field Version No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order Archive Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3892673905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error/Notice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field HISError/Notice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field HISKVSPSATo-Do No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2103867336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field HISPosition No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship-to Address Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field HISShip-to Address Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2307065988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In-Transit Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field In-Transit Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 81814578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field KVSPSABudgetLineNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 393013382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field KVSPSAJobNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3094944122 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Phase Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field KVSPSAPhaseCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1898003165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field KVSPSAStepCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 4150390912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Task Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field KVSPSATaskCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1996379342 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field KVSPSAWorkPackageCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 806193894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. per Unit of Measure</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. per Unit of Measure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2606285823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Received</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. Received - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 710552291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Received (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. Received (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2961539267 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Shipped</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. Shipped - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2071150911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. Shipped (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. Shipped (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 714568894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Receive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. to Receive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2773485362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Receive (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. to Receive (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1128541325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. to Ship - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3856960729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Qty. to Ship (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3179217921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Quantity (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 358029708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Receipt Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Receipt Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 4112852368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Shipment Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 4045368290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Agent Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Shipping Agent Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2730811709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Agent Service Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Shipping Agent Service Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1913523417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Shipping Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1577567912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortcut Dimension 1 Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Shortcut Dimension 1 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1003760969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortcut Dimension 2 Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Shortcut Dimension 2 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 520660911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Transfer-from Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 324034516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Transfer-to Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1920046521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Unit of Measure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 2385270358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Unit of Measure Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 3450651614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311608405 - Field 1684721775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Version No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransferOrderArchiveLine - Field Version No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2693783241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>User Responsibility</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9757,6 +10187,11 @@
           <source>No planned hours (with regard of absence entries (%2 hours)) are defined for %1. Do you want to record times nevertheless?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. ZDE-Header - NamedType C_KVS_NoCapaEntryAvailConfirm</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2897482338 - Method 900490545 - NamedType 2120011765" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP-Line already exists: %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtCopyPSPManagement - Method KVSPSAOnAfterCopiedPSPLineOnPSPCopy - NamedType ErrLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 1801924524 - NamedType 3318326890" size-unit="char" translate="yes" xml:space="preserve">
           <source>AWF employee name</source>
@@ -15943,6 +16378,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTime Check Stages Subform - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 555130291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order Archive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveCard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 555130291 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveCard - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 555130291 - Control 3471137671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveCard - Control Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 555130291 - Control 538715564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveCard - Control Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 555130291 - Control 733468735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-from</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveCard - Control TransferFrom - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 555130291 - Control 3196411724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer-to</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveCard - Control TransferTo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3666855873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order Archive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 87189105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order Archive Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderArchiveSubform - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4063632883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Order Line Comment Factbox</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20633,6 +21108,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISModifiedByName - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1908589051 - Control 2745669365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 106309053">
+          <source>Transfer Orders</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobDocumentsFB - Control HISTransferOrdersGroup - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 725502991 - Action 1405337935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3397354827">
           <source>Job-Template</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21708,6 +22188,16 @@
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
         </trans-unit>
+        <trans-unit id="PageExtension 725064272 - Action 154474647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
+          <source>Shows archived versions of this transfer order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransfer Orders - Action HISTransferOrderArchive - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 725064272 - Action 154474647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
+          <source>Transfer Order Archive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransfer Orders - Action HISTransferOrderArchive - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 725064272 - Control 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
           <source>Shipping Contact</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21763,6 +22253,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISShipToCustomerNo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 1909852207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Manually archives the current transfer order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISArchiveTransferOrder - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 1909852207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Archive Transfer Order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISArchiveTransferOrder - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 1909852207 - Method 1377591017 - NamedType 2294662597" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1902814169">
+          <source>Do you want to archive transfer order %1?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISArchiveTransferOrder - Method OnAction - NamedType ConfirmMsg</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1902814169 - Action 1065619071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Beginning Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21782,6 +22287,16 @@
           <source>Do Position Numbering</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISHisSetPosNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 154474647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Shows archived versions of this transfer order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISTransferOrderArchive - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 154474647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Transfer Order Archive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISTransferOrderArchive - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1902814169 - Action 1984645864 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Creates transfer lines based on job budget lines with exported to handyman PSP lines.</source>
@@ -22478,15 +22993,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeTVX - Field HISJob Title - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2724392729 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Description 2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field Description 2 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2724392729 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Common Item No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISDescription 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 4105348492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISTo-Do No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2165007174 - Field 2833180364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 265035428">
           <source>G/L Account Name</source>
@@ -23253,6 +23773,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfPurchOrderLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 2617495810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of Transfer Order Archives</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfTransferOrderArchives - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 4085740400 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of Transfer Orders</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfTransferOrders - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 180175362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Offer Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23462,6 +23992,11 @@
           <source>%1 is not allowed to be before %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISWarranty End Date - Method OnValidate - NamedType CheckWarrantyDate1Err</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Change 513339096 - Method 3059879501 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
+          <source>Do you want to update Work Status of all empty PSP-Lines to Open?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Change Status - Method OnAfterValidate - NamedType ConfirmLabel</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Change 513339096 - Method 3279464882 - NamedType 3318155356" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
           <source>You have, regarding to field %1 in user setup, no allowance to change the job status.</source>
@@ -24447,6 +24982,16 @@
           <source>Supplement Number</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISSupplement Number - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1328885046 - Field 4291201242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
+          <source>Transfer Order Archive No. (UAUF-Nr.)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISTransferOrderArchNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1328885046 - Field 3995528914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
+          <source>Transfer Order No. (UAUF-Nr.)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISTransferOrderNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1328885046 - Field 3673760252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
           <source>Usage Administration Overhead (LCY)</source>
