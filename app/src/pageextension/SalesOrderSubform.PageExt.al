@@ -33,7 +33,6 @@ pageextension 50024 HISSalesOrderSubform extends "Sales Order Subform"
                 Caption = 'Reactivate Cancelled Quantity', comment = 'Stornierte Menge reaktivieren';
                 Image = ReOpen;
                 ToolTip = 'Reactivate the cancelled Quantity of the current sales line.', comment = 'Reaktiviert die stornierte Menge der aktuellen Verkaufszeile.';
-
                 trigger OnAction()
                 begin
                     CurrPage.SaveRecord();
@@ -45,13 +44,14 @@ pageextension 50024 HISSalesOrderSubform extends "Sales Order Subform"
             }
         }
     }
-
     local procedure ReactivateCancelledQuantity()
     var
         NewSalesLine: Record "Sales Line";
+        JobLedgEntryQty: Decimal;
         ErrOutstandingQty: Label 'Outstanding Quantity must be 0 in line %1', Comment = 'Offene Menge muss 0 in Zeile sein.';
         ErrQtyShipInv: Label 'The line (%1) must be fully shipped and invoiced.', Comment = 'Die Zeile (%1) muss komplett geliefert und fakturiert sein.';
         CnfCopyLine: Label 'Do you want to reactivate the current cancelled line?', Comment = 'Möchten Sie die aktuelle, stornierte Zeile reaktivieren?';
+        ErrNoQtyToReactivate: Label 'No quantity available to reactivate, Item %1, Job %2, To-Do No. %3', Comment = 'Keine Menge zur Reaktivierung vorhanden, Aritkel %1, Projekt %2, Aufgabennr. %3';
     begin
         if Rec."Outstanding Quantity" <> 0 then
             Error(ErrOutstandingQty, Rec."Line No.");
@@ -62,12 +62,20 @@ pageextension 50024 HISSalesOrderSubform extends "Sales Order Subform"
         if (Rec.Type = Rec.Type::" ") or (Rec."No." = '') or (Rec.Quantity = 0) then
             exit;
 
+        JobLedgEntryQty := CalcJQtyobLedgerEntry(Rec);
+
+        if (Rec.Quantity - JobLedgEntryQty = 0) then
+            Error(ErrNoQtyToReactivate, Rec."No.", Rec."Job No.", Rec."KVSPSATo-Do No.");
+
         if not Confirm(CnfCopyLine, false) then
             exit;
 
         NewSalesLine := Rec;
 
         NewSalesLine."Line No." := GetNewLineNo(Rec);
+
+        NewSalesLine.Quantity := Rec.Quantity - JobLedgEntryQty;
+        NewSalesLine."Quantity (Base)" := NewSalesLine.Quantity * NewsalesLine."Qty. per Unit of Measure";
 
         NewSalesLine."Quantity Shipped" := 0;
         NewSalesLine."Qty. Shipped (Base)" := 0;
@@ -167,5 +175,22 @@ pageextension 50024 HISSalesOrderSubform extends "Sales Order Subform"
 
                 NewTextLine.Insert(true);
             until OldTextLine.Next() = 0;
+    end;
+
+    local procedure CalcJQtyobLedgerEntry(Rec: record "Sales Line") JoBEbtrxQty: Decimal
+    var
+        JobLedgerEntry: Record "Job Ledger Entry";
+    begin
+        JoBEbtrxQty := 0;
+
+        JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
+        JobLedgerEntry.SetRange(Type, Rec.Type);
+        JobLedgerEntry.SetRange("No.", Rec."No.");
+        JobLedgerEntry.SetRange("Job No.", Rec."Job No.");
+        JobLedgerEntry.SetRange("KVSPSATo-Do No.19", Rec."KVSPSATo-Do No.");
+        if JobLedgerEntry.FindSet() then
+            repeat
+                JoBEbtrxQty := JoBEbtrxQty + JobLedgerEntry.Quantity;
+            until JobLedgerEntry.Next() = 0;
     end;
 }
