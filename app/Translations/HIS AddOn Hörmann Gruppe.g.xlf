@@ -22153,11 +22153,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrder - Control HISPalletallocation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3566364778 - Method 2760833682 - NamedType 4229057173" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3566364778">
-          <source>Outstanding Quantity must be 0 in line %1</source>
-          <note from="Developer" annotates="general" priority="2">Offene Menge muss 0 in Zeile sein.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType ErrOutstandingQty</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3566364778 - Method 2760833682 - NamedType 2202875734" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3566364778">
           <source>The line (%1) must be fully shipped and invoiced.</source>
           <note from="Developer" annotates="general" priority="2">Die Zeile (%1) muss komplett geliefert und fakturiert sein.</note>
@@ -22167,6 +22162,11 @@
           <source>Do you want to reactivate the current cancelled line?</source>
           <note from="Developer" annotates="general" priority="2">Möchten Sie die aktuelle, stornierte Zeile reaktivieren?</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType CnfCopyLine</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3566364778 - Method 2760833682 - NamedType 2657284679" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3566364778">
+          <source>No quantity available to reactivate, Item %1, Job %2, To-Do No. %3</source>
+          <note from="Developer" annotates="general" priority="2">Keine Menge zur Reaktivierung vorhanden, Aritkel %1, Projekt %2, Aufgabennr. %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType ErrNoQtyToReactivate</note>
         </trans-unit>
         <trans-unit id="PageExtension 3566364778 - Action 3234383424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Reactivate the cancelled Quantity of the current sales line.</source>
@@ -22993,15 +22993,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeTVX - Field HISJob Title - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field Description 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2724392729 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Common Item No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2724392729 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Description 2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISDescription 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2724392729 - Field 4105348492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>To-Do No.</source>
