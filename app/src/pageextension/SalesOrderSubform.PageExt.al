@@ -23,38 +23,40 @@ pageextension 50024 HISSalesOrderSubform extends "Sales Order Subform"
             }
         }
     }
-    actions
+    /*
+actions
+{
+addlast(Processing)
+{
+    action(HISReactivateCancelledQuantity)
     {
-        addlast(Processing)
-        {
-            action(HISReactivateCancelledQuantity)
-            {
-                ApplicationArea = All;
-                Caption = 'Reactivate Cancelled Quantity', comment = 'Stornierte Menge reaktivieren';
-                Image = ReOpen;
-                ToolTip = 'Reactivate the cancelled Quantity of the current sales line.', comment = 'Reaktiviert die stornierte Menge der aktuellen Verkaufszeile.';
-                trigger OnAction()
-                begin
-                    CurrPage.SaveRecord();
+        ApplicationArea = All;
+        Caption = 'Reactivate Cancelled Quantity', comment = 'Stornierte Menge reaktivieren';
+        Image = ReOpen;
+        ToolTip = 'Reactivate the cancelled Quantity of the current sales line.', comment = 'Reaktiviert die stornierte Menge der aktuellen Verkaufszeile.';
+        trigger OnAction()
+        begin
+            CurrPage.SaveRecord();
 
-                    ReactivateCancelledQuantity();
+            ReactivateCancelledQuantity();
 
-                    CurrPage.Update(false);
-                end;
-            }
-        }
+            CurrPage.Update(false);
+        end;
     }
+}
+}
+    */
     local procedure ReactivateCancelledQuantity()
     var
         NewSalesLine: Record "Sales Line";
         JobLedgEntryQty: Decimal;
-        ErrOutstandingQty: Label 'Outstanding Quantity must be 0 in line %1', Comment = 'Offene Menge muss 0 in Zeile sein.';
+        //ErrOutstandingQty: Label 'Outstanding Quantity must be 0 in line %1', Comment = 'Offene Menge muss 0 in Zeile sein.';
         ErrQtyShipInv: Label 'The line (%1) must be fully shipped and invoiced.', Comment = 'Die Zeile (%1) muss komplett geliefert und fakturiert sein.';
         CnfCopyLine: Label 'Do you want to reactivate the current cancelled line?', Comment = 'Möchten Sie die aktuelle, stornierte Zeile reaktivieren?';
         ErrNoQtyToReactivate: Label 'No quantity available to reactivate, Item %1, Job %2, To-Do No. %3', Comment = 'Keine Menge zur Reaktivierung vorhanden, Aritkel %1, Projekt %2, Aufgabennr. %3';
     begin
-        if Rec."Outstanding Quantity" <> 0 then
-            Error(ErrOutstandingQty, Rec."Line No.");
+        //if Rec."Outstanding Quantity" <> 0 then
+        //    Error(ErrOutstandingQty, Rec."Line No.");
 
         if Rec."Quantity Invoiced" <> Rec."Quantity Shipped" then
             Error(ErrQtyShipInv, Rec."Line No.");
@@ -184,13 +186,24 @@ pageextension 50024 HISSalesOrderSubform extends "Sales Order Subform"
         JoBEbtrxQty := 0;
 
         JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
+        case
+            Rec.Type of
+            Rec.Type::"G/L Account":
+                JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::"G/L Account");
+            Rec.Type::"Item":
+                JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Item);
+            Rec.Type::Resource:
+                JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Resource);
+        end;
         JobLedgerEntry.SetRange(Type, Rec.Type);
         JobLedgerEntry.SetRange("No.", Rec."No.");
         JobLedgerEntry.SetRange("Job No.", Rec."Job No.");
         JobLedgerEntry.SetRange("KVSPSATo-Do No.19", Rec."KVSPSATo-Do No.");
+        JobLedgerEntry.SetFilter(Quantity, '>%1', 0);
+
         if JobLedgerEntry.FindSet() then
             repeat
-                JoBEbtrxQty := JoBEbtrxQty + JobLedgerEntry.Quantity;
+                JoBEbtrxQty := JoBEbtrxQty + Abs(JobLedgerEntry.Quantity);
             until JobLedgerEntry.Next() = 0;
     end;
 }
