@@ -419,6 +419,19 @@ codeunit 50012 "HIS Events"
         TransShptLine.Modify(false);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnAfterInsertTransRcptLine, '', false, false)]
+    local procedure OnAfterInsertTransRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; TransferReceiptHeader: Record "Transfer Receipt Header")
+    begin
+        TransRcptLine."HISPosition No." := TransLine."HISPosition No.";
+        TransRcptLine."KVSPSAJob No." := TransLine."KVSPSAJob No.";
+        TransRcptLine."KVSPSAWork Package Code" := TransLine."KVSPSAWork Package Code";
+        TransRcptLine."KVSPSABudget Line No." := TransLine."KVSPSABudget Line No.";
+        TransRcptLine."KVSPSATask Code" := TransLine."KVSPSATask Code";
+        TransRcptLine."KVSPSAStep Code" := TransLine."KVSPSAStep Code";
+        TransRcptLine."KVSPSAPhase Code" := TransLine."KVSPSAPhase Code";
+        TransRcptLine.Modify(false);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransferOrderPostShipment, '', false, false)]
     local procedure "TransferOrder-Post Shipment_OnAfterTransferOrderPostShipment"(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
     var
