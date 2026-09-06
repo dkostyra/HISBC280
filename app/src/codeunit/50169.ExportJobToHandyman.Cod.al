@@ -47,16 +47,16 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 if HandymanSetup."Planner Active" then
                     XmlMgmt.AddElement(OrderHeadNode, 'ShowInCalendar', '1', '', TempNode);
-                if ShipToAddress.Code <> '' then begin
+                //if ShipToAddress.Code <> '' then begin
 
-                    XmlMgmt.AddElement(OrderHeadNode, 'InstallationID', Format(ShipToAddress.Code), '', TempNode);
-                    XmlMgmt.AddElement(OrderHeadNode, 'InstallationList', '', '', InstallationListNode);
-                    XmlMgmt.AddElement(InstallationListNode, 'Installation', '', '', InstallationNode);
-                    XmlMgmt.AddElement(InstallationNode, 'InstallationID', Format(ShipToAddress.Code), '', TempNode);
-                    XmlMgmt.AddElement(InstallationNode, 'Site', '1', '', TempNode);
-                    XmlMgmt.AddElement(InstallationNode, 'Name', 'Standort', '', TempNode);  // war Format(ShipToAddress.Name) statt 'Standort' Ticket#200185997
+                //XmlMgmt.AddElement(OrderHeadNode, 'InstallationID', Format(ShipToAddress.Code), '', TempNode);
+                //XmlMgmt.AddElement(OrderHeadNode, 'InstallationList', '', '', InstallationListNode);
+                //XmlMgmt.AddElement(InstallationListNode, 'Installation', '', '', InstallationNode);
+                //XmlMgmt.AddElement(InstallationNode, 'InstallationID', Format(ShipToAddress.Code), '', TempNode);
+                //XmlMgmt.AddElement(InstallationNode, 'Site', '1', '', TempNode);
+                //XmlMgmt.AddElement(InstallationNode, 'Name', 'Standort', '', TempNode);  // war Format(ShipToAddress.Name) statt 'Standort' Ticket#200185997
 
-                end;
+                //end;
                 XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
                 HandymanOrderTypeMapping.SetRange("Project Type", Job."KVSPSAJob Type");
                 HandymanOrderTypeMapping.SetFilter("Handyman Category ID", '<>%1', '');
