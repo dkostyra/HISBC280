@@ -7,7 +7,7 @@ tableextension 50030 HISExtItemLedgerEntry extends "Item Ledger entry"
             Caption = 'Common Item No.';
             DataClassification = CustomerContent;
         }
-        field(50001; "HISDescription 2"; Text[100])
+        field(50001; "Description 2"; Text[100])
         {
             Caption = 'Description 2';
             DataClassification = CustomerContent;
