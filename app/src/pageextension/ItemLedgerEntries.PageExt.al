@@ -4,7 +4,7 @@ pageextension 50174 HISItemLedgerEntries extends "Item Ledger Entries"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."HISDescription 2") { ApplicationArea = All; }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Item No.")
         {

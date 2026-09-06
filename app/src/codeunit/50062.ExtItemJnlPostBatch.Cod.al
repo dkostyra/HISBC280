@@ -47,8 +47,8 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
         if Item.get(NewItemLedgEntry."Item No.") then begin
             if (NewItemLedgEntry.Description = '') then
                 NewItemLedgEntry.Description := Item.Description;
-            if (NewItemLedgEntry."HISDescription 2" = '') and (Item."Description 2" <> '') then
-                NewItemLedgEntry."HISDescription 2" := Item."Description 2";
+            if (NewItemLedgEntry."Description 2" = '') and (Item."Description 2" <> '') then
+                NewItemLedgEntry."Description 2" := Item."Description 2";
             if Item."Common Item No." <> '' then
                 NewItemLedgEntry."HISCommon Item No." := Item."Common Item No.";
         end;
