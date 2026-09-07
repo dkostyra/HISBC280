@@ -12,13 +12,29 @@
 codeunit 50012 "HIS Events"
 {
     Permissions =
+        tabledata "aWF - Time of Absence" = R,
         tabledata HISPostJobShipmentPalletLine = RIM,
         tabledata "Issued Reminder Line" = M,
-        tabledata KVSKBAPostedSalesDocumentText = RIM,
-        tabledata "Transfer Shipment Line" = M,
         tabledata "Job Ledger Entry" = M,
-        tabledata "aWF - Time of Absence" = R,
-        tabledata "KVSADVAdvanceJobLedgerEntry" = M;
+        tabledata KVSADVAdvanceJobLedgerEntry = M,
+        tabledata KVSKBAPostedSalesDocumentText = RIM,
+        tabledata "Transfer Shipment Line" = M;
+
+    local procedure CheckTransferLinesForErrorNotices(TransferHeader: Record "Transfer Header")
+    var
+        TransferLine: Record "Transfer Line";
+        LineCount: Integer;
+        ConfirmPostWithErrorsQst: Label 'There are %1 transfer lines with notices/errors in the order %2.\\Do you want to continue posting?';
+    begin
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.SetFilter("HISError/Notice", '<>%1', '');
+
+        if not TransferLine.IsEmpty() then begin
+            LineCount := TransferLine.Count();
+            if not Confirm(ConfirmPostWithErrorsQst, false, LineCount, TransferHeader."No.") then
+                Error('');
+        end;
+    end;
 
     local procedure GetLastAbsenceReplacement(var NewTimeOfAbsenceVar: Record "aWF - Time of Absence")
     var
@@ -63,6 +79,18 @@ codeunit 50012 "HIS Events"
         Filter2Var := GetTimeAccNoFilter(GrTimePlan."TA No. Absent Day 2");
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeTransferOrderPostReceipt, '', false, false)]
+    local procedure CheckErrorNoticesBeforePostReceipt(var TransferHeader: Record "Transfer Header")
+    begin
+        CheckTransferLinesForErrorNotices(TransferHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
+    local procedure CheckErrorNoticesBeforePostShipment(var TransferHeader: Record "Transfer Header")
+    begin
+        CheckTransferLinesForErrorNotices(TransferHeader);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocWithHeader, '', false, false)]
     local procedure "Copy Document Mgt._OnCopySalesDocWithHeader"(FromDocType: Option; FromDocNo: Code[20]; var ToSalesHeader: Record "Sales Header"; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer; var FromSalesHeader: Record "Sales Header")
     begin
@@ -80,6 +108,21 @@ codeunit 50012 "HIS Events"
         ToSalesHeader."HISFinish Entry" := false;
         ToSalesHeader."HISUnpDocument to archive ECM" := false;
     end;
+    // Stop HIS Ticket#200180866
+
+    // Start HIS Ticket#200181178
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Cust. Entry-Edit", OnAfterLogFieldChanged, '', false, false)]
+    local procedure "Cust. Entry-Edit_OnAfterLogFieldChanged"(CurrCustLedgerEntry: Record "Cust. Ledger Entry"; NewCustLedgerEntry: Record "Cust. Ledger Entry"; var Changed: Boolean)
+    var
+        UserSetup: Record "User Setup";
+        ErrChangeNotAllowed: Label 'You are not allowed to change field %1', Comment = 'Sie dürfen Feld %1 nichtändern';
+    begin
+        if (CurrCustLedgerEntry."Due Date" <> NewCustLedgerEntry."Due Date") then begin
+            UserSetup.Get(UserId);
+            if UserSetup.HISNoChangeCustLedEntryDueDate then
+                Error(ErrChangeNotAllowed, CurrCustLedgerEntry.FieldCaption("Due Date"));
+        end;
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesLine, '', false, false)]
     local procedure HISAdvPaymentPlanFieldsToSalesLine(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesLine: Record "Sales Line")
@@ -89,6 +132,13 @@ codeunit 50012 "HIS Events"
         SalesLine."Description 2" := CopyStr(JobPaymentPlanningEntry."HISDescription 2", 1, MaxStrLen(SalesLine."Description 2"));
         if JobPaymentPlanningEntry."HISDate of Invoice" <> 0D then
             SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
+    end;
+    // Stop HIS Ticket#200181063
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", OnAfterPurchOrderLineInsert, '', false, false)]
+    local procedure HISOnAfterPurchOrderLineInsert(var PurchOrderLine: Record "Purchase Line"; var RequisitionLine: Record "Requisition Line"; var NextLineNo: Integer)
+    begin
+        PurchOrderLine.Validate("KVSPSABudget Line No.");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry, '', false, false)]
@@ -120,13 +170,29 @@ codeunit 50012 "HIS Events"
                     until SalesLine.Next() = 0;
             until JobPaymentPlanningEntry.Next() = 0;
     end;
+    // STOP HIS Ticket#200186086
+
+    [EventSubscriber(ObjectType::Report, Report::KVSPSACreateTransferDocFromPSP, KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine, '', false, false)]
+    local procedure KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine(var TransferLine: Record "Transfer Line"; var JobBudgetLine: Record "KVSPSA Job Budget Line")
+    var
+        Job: Record Job;
+        TransHeader: Record "Transfer Header";
+    begin
+        if not TransHeader.Get(TransferLine."Document No.") then
+            exit;
+        if TransHeader."Shortcut Dimension 2 Code" <> '' then
+            exit;
+        if not Job.Get(JobBudgetLine."Job No.") then
+            exit;
+        TransHeader.Validate("Shortcut Dimension 2 Code", Job."Global Dimension 2 Code");
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesHeader, '', false, false)]
     local procedure KVSPSAOnBeforeModifySalesHeader(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
     var
         CustRef: Record "HISCustomer Reference";
-        SalesSetup: Record "Sales & Receivables Setup";
         Job: Record Job;
+        SalesSetup: Record "Sales & Receivables Setup";
         UserSetup: Record "User Setup";
     begin
         SalesSetup.Get();
@@ -142,17 +208,15 @@ codeunit 50012 "HIS Events"
         end;
         case SalesSetup."HISSalesperson Assignment" of
             Enum::HISSalespersonAssign::Job:
-                if Job.get(JobPaymentPlanningEntry."Job No.") then
+                if Job.Get(JobPaymentPlanningEntry."Job No.") then
                     SalesHeader."Salesperson Code" := Job."KVSPSASalesperson Code";
             Enum::HISSalespersonAssign::"Payment Plan":
                 if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then
-                    if UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID") then
+                    if UserSetup.Get(JobPaymentPlanningEntry."HISMilestone UserID") then
                         if UserSetup."Salespers./Purch. Code" <> '' then
                             SalesHeader."Salesperson Code" := UserSetup."Salespers./Purch. Code";
-
         end;
     end;
-
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
     local procedure "KVSPSATime Sheet Line-Post_KVSPSAOnAfterCheckTimeSheetLine"(var TimeSheetLine: Record "Time Sheet Line")
@@ -165,17 +229,173 @@ codeunit 50012 "HIS Events"
                 Error(Err_WorkPackageNotAllowed, TimeSheetLine."KVSPSAWork Package Code", TimeSheetLine.TableCaption);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterModifyEvent, '', false, false)]
-    local procedure OnAfterModifyJob(var Rec: Record Job; xRec: Record Job; RunTrigger: Boolean)
+    // Start HIS Ticket#200173512
+    [EventSubscriber(ObjectType::Table, Database::KVSADVAdvanceJobLedgerEntry, OnAfterModifyEvent, '', false, false)]
+    local procedure OnAfterAdvJobLedgEntryModfiy(var Rec: Record KVSADVAdvanceJobLedgerEntry; xRec: Record KVSADVAdvanceJobLedgerEntry; RunTrigger: Boolean)
+    var
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchHeader: Record "Purchase Header";
+        PurchArch: Record "Purchase Header Archive";
+        OrderNo: Code[20];
+        AdvChainDescr: Text;
     begin
-        if (Rec."Sell-to Customer No." <> xRec."Sell-to Customer No.") then
-            if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then
-                Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
+        OrderNo := '';
 
-        if (Rec.Status = Rec.Status::Open) and (Rec.HISOpeningDate = 0D) then begin
-            Rec.HISOpeningDate := Today;
+        if PurchInvHeader.Get(Rec."Document No.") then begin
+            OrderNo := PurchInvHeader."Order No.";
+
+            if OrderNo = '' then begin
+                if (PurchInvHeader."KVSADVAdvance Chain No." <> 0) then
+                    PurchInvHeader.CalcFields("KVSADVAdv. Chain Description");
+                AdvChainDescr := PurchInvHeader."KVSADVAdv. Chain Description";
+
+                if (StrPos(AdvChainDescr, 'Bestellung') <> 0) or (StrPos(AdvChainDescr, 'Order') <> 0) then begin
+                    AdvChainDescr := DelStr(AdvChainDescr, 1, StrPos(AdvChainDescr, ' '));
+                    AdvChainDescr := DelChr(AdvChainDescr, '=', ' ');
+
+                    if PurchHeader.Get(PurchHeader."Document Type"::Order, AdvChainDescr) or
+                       (PurchArch.Get(PurchArch."Document Type"::Order, AdvChainDescr, 1, 1)) then
+                        OrderNo := CopyStr(AdvChainDescr, 1, MaxStrLen(OrderNo));
+                end;
+            end;
+        end;
+
+        if (OrderNo <> '') and (Rec."HISOrder No." = '') then begin
+            Rec."HISOrder No." := OrderNo;
             Rec.Modify(false);
         end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterCreateItemJnlLine, '', false, false)]
+    local procedure OnAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
+    var
+        BudgetLine: Record "KVSPSA Job Budget Line";
+    begin
+        BudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
+        BudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
+        BudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
+        BudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
+        BudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
+        BudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
+        if BudgetLine.FindLast() then
+            ItemJournalLine."KVSPSATo-Do No." := BudgetLine."To-Do No.";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnAfterInsertTransRcptLine, '', false, false)]
+    local procedure OnAfterInsertTransRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; TransferReceiptHeader: Record "Transfer Receipt Header")
+    begin
+        TransRcptLine."HISPosition No." := TransLine."HISPosition No.";
+        TransRcptLine."KVSPSAJob No." := TransLine."KVSPSAJob No.";
+        TransRcptLine."KVSPSAWork Package Code" := TransLine."KVSPSAWork Package Code";
+        TransRcptLine."KVSPSABudget Line No." := TransLine."KVSPSABudget Line No.";
+        TransRcptLine."KVSPSATask Code" := TransLine."KVSPSATask Code";
+        TransRcptLine."KVSPSAStep Code" := TransLine."KVSPSAStep Code";
+        TransRcptLine."KVSPSAPhase Code" := TransLine."KVSPSAPhase Code";
+        TransRcptLine.Modify(false);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Jnl.-Post Line", 'OnAfterJobLedgEntryInsert', '', false, false)]
+    local procedure OnAfterJobLedgEntryInsert(var JobLedgerEntry: Record "Job Ledger Entry"; JobJournalLine: Record "Job Journal Line")
+    var
+        AdvJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        OrderNo: Code[20];
+    begin
+        if JobJournalLine."Entry Type" <> JobJournalLine."Entry Type"::Usage then
+            exit;
+
+        if PurchRcptHeader.Get(JobLedgerEntry."Document No.") then
+            OrderNo := PurchRcptHeader."Order No."
+
+        else
+            if PurchInvHeader.Get(JobLedgerEntry."Document No.") then begin
+                OrderNo := PurchInvHeader."Order No.";
+                AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
+                AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
+                if AdvJobLedgerEntry.FindLast() then begin
+                    AdvJobLedgerEntry."HISOrder No." := OrderNo;
+                    AdvJobLedgerEntry.Modify(false);
+                end
+            end;
+
+        if OrderNo <> '' then begin
+            JobLedgerEntry."HIS Order No." := OrderNo;
+            JobLedgerEntry.Modify(false);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Page, Page::KVSPSAJobPSPLineListPart, OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterKVSPSAJobPSPLineListPartValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    var
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
+        UpdateDone: Boolean;
+    begin
+        UpdateDone := false;
+        if (Rec.Type <> Rec.Type::"Begin-Total") then
+            exit;
+
+        if (xRec."HISApproved on" <> Rec."HISApproved on") then begin
+            KVSPSAJobPSPLine.SetCurrentKey("Job No.", "Job Budget Name", "Version No.", "Line No.");
+            KVSPSAJobPSPLine.SetRange("Job No.", Rec."Job No.");
+            KVSPSAJobPSPLine.SetRange("Job Budget Name", Rec."Job Budget Name");
+            KVSPSAJobPSPLine.SetRange("Version No.", Rec."Version No.");
+            KVSPSAJobPSPLine.SetFilter("Line No.", '>%1', Rec."Line No.");
+            if KVSPSAJobPSPLine.FindSet() then
+                repeat
+                    if (KVSPSAJobPSPLine.Type <> KVSPSAJobPSPLine.Type::"End-Total") then begin
+                        KVSPSAJobPSPLine."HISApproved on" := Rec."HISApproved on";
+                        KVSPSAJobPSPLine.Modify(false);
+                    end else
+                        UpdateDone := true;
+                until (KVSPSAJobPSPLine.Next() = 0) or (UpdateDone);
+        end;
+    end;
+    // Stop HIS Ticket#200173512
+
+    // Start HIS Ticket#200180866
+    [EventSubscriber(ObjectType::Page, Page::"KVSPSAPSP Lines with Budget", OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    var
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
+        UpdateDone: Boolean;
+    begin
+        UpdateDone := false;
+        if (Rec.Type <> Rec.Type::"Begin-Total") then
+            exit;
+
+        if (xRec."HISApproved on" <> Rec."HISApproved on") then begin
+            KVSPSAJobPSPLine.SetCurrentKey("Job No.", "Job Budget Name", "Version No.", "Line No.");
+            KVSPSAJobPSPLine.SetRange("Job No.", Rec."Job No.");
+            KVSPSAJobPSPLine.SetRange("Job Budget Name", Rec."Job Budget Name");
+            KVSPSAJobPSPLine.SetRange("Version No.", Rec."Version No.");
+            KVSPSAJobPSPLine.SetFilter("Line No.", '>%1', Rec."Line No.");
+            if KVSPSAJobPSPLine.FindSet() then
+                repeat
+                    if (KVSPSAJobPSPLine.Type <> KVSPSAJobPSPLine.Type::"End-Total") then begin
+                        KVSPSAJobPSPLine."HISApproved on" := Rec."HISApproved on";
+                        KVSPSAJobPSPLine.Modify(false);
+                    end else
+                        UpdateDone := true;
+                until (KVSPSAJobPSPLine.Next() = 0) or (UpdateDone);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterModifyEvent, '', false, false)]
+    local procedure OnAfterModifyJob(var Rec: Record Job; xRec: Record Job; RunTrigger: Boolean)
+    var
+        ModifyRecordAgain: Boolean;
+    begin
+        ModifyRecordAgain := false;
+        if (Rec.Status = Enum::"Job Status"::Open) and
+            (Rec.HISOpeningDate = 0D)
+        then begin
+            Rec.HISOpeningDate := Today;
+            ModifyRecordAgain := true;
+        end;
+
+        if ModifyRecordAgain then
+            Rec.Modify(false);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Quote to Order", OnAfterOnRun, '', false, false)]
@@ -183,6 +403,74 @@ codeunit 50012 "HIS Events"
     begin
         SalesOrderHeader."HISFinish Entry" := false;
         SalesOrderHeader.Modify();
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterSelltoCustomerNoOnAfterValidate, '', false, false)]
+    local procedure OnAfterSelltoCustomerNoOnAfterValidate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
+    var
+        Job: Record Job;
+        JobsSetup: Record "Jobs Setup";
+    begin
+        JobsSetup.Get();
+        if not JobsSetup.HISUseJobSalespersonSales then
+            exit;
+        if SalesHeader."KVSPSAJob No." = '' then
+            exit;
+        if not Job.Get(SalesHeader."KVSPSAJob No.") then
+            exit;
+        if Job."KVSPSASalesperson Code" = '' then
+            exit;
+        SalesHeader.Validate("Salesperson Code", Job."KVSPSASalesperson Code");
+    end;
+    // Stop HIS Ticket#200181178
+    // Start HIS Ticket#200179918
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "Bill-to Customer No.", false, false)]
+    local procedure OnAfterValidateJobBillToCustNo(var Rec: Record Job; xRec: Record Job)
+    begin
+        if (Rec."Bill-to Customer No." <> xRec."Bill-to Customer No.") and
+           ((Rec."Payment Terms Code" <> xRec."Payment Terms Code") and (xRec."Payment Terms Code" <> ''))
+        then
+            Rec."Payment Terms Code" := xRec."Payment Terms Code";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforePostItemJournalLine, '', false, false)]
+    local procedure OnBeforePostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean; TransLine: Record "Transfer Line"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
+    var
+        BudgetLine: Record "KVSPSA Job Budget Line";
+    begin
+        BudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
+        BudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
+        BudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
+        BudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
+        BudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
+        BudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
+        if BudgetLine.FindLast() then
+            ItemJournalLine."KVSPSATo-Do No." := BudgetLine."To-Do No.";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company Triggers", OnCompanyOpen, '', false, false)]
+    local procedure OnCompanyOpen()
+    var
+        CompInf: Record "Company Information";
+    begin
+        if not CompInf.Get() then
+            exit;
+        if not CompInf.HISWarningMessageActive then
+            exit;
+        if CompInf."HISWarning Message Text" = '' then
+            exit;
+        Message(CompInf."HISWarning Message Text");
+    end;
+    // Stop HIS Ticket#200179918
+
+    // Start HIS Ticket#200181063
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPostInvoice, '', false, false)]
+    local procedure "Purch.-Post_OnAfterPostInvoice"(var PurchHeader: Record "Purchase Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; TotalPurchLine: Record "Purchase Line"; TotalPurchLineLCY: Record "Purchase Line"; CommitIsSupressed: Boolean; var VendorLedgerEntry: Record "Vendor Ledger Entry")
+    begin
+        if (VendorLedgerEntry."Entry No." <> 0) and (PurchHeader.HISOnHoldUserID <> '') then begin
+            VendorLedgerEntry.HISOnHoldUserID := PurchHeader.HISOnHoldUserID;
+            VendorLedgerEntry.Modify(false);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidatePlannedReceiptDate, '', false, false)]
@@ -194,6 +482,29 @@ codeunit 50012 "HIS Events"
         if PurchPayablesSetup.HISSkipExpReceipDateValidation then
             if (PurchaseLine."Expected Receipt Date" = 0D) and (xPurchaseLine."Expected Receipt Date" <> 0D) then
                 InHandled := true;
+    end;
+
+    // START HIS Ticket#200186086
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
+    local procedure PurchLineOnAfterModifyEvent(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    var
+        CDCDocument: Record "CDC Document";
+        CDCDocumentValue: Record "CDC Document Value";
+    begin
+        if (Rec."Document Type" <> Rec."Document Type"::Invoice) then
+            exit;
+
+        // KFZCode aus DocumentCapture holen, wenn nicht gefüllt
+        CDCDocument.SetRange("Related Document No.", Rec."Document No.");
+        if (CDCDocument.FindFirst()) then begin
+            CDCDocumentValue.SetRange("Document No.", CDCDocument."No.");
+            CDCDocumentValue.SetRange(Code, 'KFZ-CODE');
+            if CDCDocumentValue.FindFirst() then
+                if CDCDocumentValue."Value (Text)" <> '' then begin
+                    Rec.SetPurchLineKFZDimension(Rec, CopyStr(CDCDocumentValue."Value (Text)", 1, 20));
+                    Rec.Modify(false);
+                end;
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Reminder-Issue", OnRunOnBeforeReminderLineDeleteAll, '', false, false)]
@@ -248,24 +559,6 @@ codeunit 50012 "HIS Events"
         SalesOrderPalletLine.SetRange("Document Type", SalesOrderPalletLine."Document Type"::"Sales Order");
         SalesOrderPalletLine.SetRange("Document No.", Rec."No.");
         SalesOrderPalletLine.DeleteAll();
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterSelltoCustomerNoOnAfterValidate, '', false, false)]
-    local procedure OnAfterSelltoCustomerNoOnAfterValidate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
-    var
-        Job: Record Job;
-        JobsSetup: Record "Jobs Setup";
-    begin
-        JobsSetup.Get();
-        if not JobsSetup.HISUseJobSalespersonSales then
-            exit;
-        if SalesHeader."KVSPSAJob No." = '' then
-            exit;
-        if not Job.Get(SalesHeader."KVSPSAJob No.") then
-            exit;
-        if Job."KVSPSASalesperson Code" = '' then
-            exit;
-        SalesHeader.Validate("Salesperson Code", Job."KVSPSASalesperson Code");
     end;
 
     [Obsolete('Delete after correct setup of continia settings', '25.5')]
@@ -361,7 +654,7 @@ codeunit 50012 "HIS Events"
                                     GrATAppl.SetRange(GrATAppl."TA No. Absent Day 1", GrTimePlan."TA No. Absent Day 1");
                                     GrATAppl.SetRange(GrATAppl."TA No. Absent Day 2", GrTimePlan."TA No. Absent Day 2");
                                     GrATAppl.SetFilter(GrATAppl."Status Appl. Management", '>=%1', 1);
-                                    if GrATAppl.Findfirst() then
+                                    if GrATAppl.FindFirst() then
                                         if (GrATAppl."HISAgiles Substitute No." <> '') and
                                             (not GrAgiles."HISManually Changed")
                                         then
@@ -419,19 +712,6 @@ codeunit 50012 "HIS Events"
         TransShptLine.Modify(false);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnAfterInsertTransRcptLine, '', false, false)]
-    local procedure OnAfterInsertTransRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; TransferReceiptHeader: Record "Transfer Receipt Header")
-    begin
-        TransRcptLine."HISPosition No." := TransLine."HISPosition No.";
-        TransRcptLine."KVSPSAJob No." := TransLine."KVSPSAJob No.";
-        TransRcptLine."KVSPSAWork Package Code" := TransLine."KVSPSAWork Package Code";
-        TransRcptLine."KVSPSABudget Line No." := TransLine."KVSPSABudget Line No.";
-        TransRcptLine."KVSPSATask Code" := TransLine."KVSPSATask Code";
-        TransRcptLine."KVSPSAStep Code" := TransLine."KVSPSAStep Code";
-        TransRcptLine."KVSPSAPhase Code" := TransLine."KVSPSAPhase Code";
-        TransRcptLine.Modify(false);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransferOrderPostShipment, '', false, false)]
     local procedure "TransferOrder-Post Shipment_OnAfterTransferOrderPostShipment"(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
     var
@@ -477,284 +757,4 @@ codeunit 50012 "HIS Events"
             TransOrderPalletLine.DeleteAll();
         end;
     end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company Triggers", OnCompanyOpen, '', false, false)]
-    local procedure OnCompanyOpen()
-    var
-        CompInf: Record "Company Information";
-    begin
-        if not CompInf.Get() then
-            exit;
-        if not CompInf.HISWarningMessageActive then
-            exit;
-        if CompInf."HISWarning Message Text" = '' then
-            exit;
-        Message(CompInf."HISWarning Message Text");
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
-    local procedure CheckErrorNoticesBeforePostShipment(var TransferHeader: Record "Transfer Header")
-    begin
-        CheckTransferLinesForErrorNotices(TransferHeader);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterCreateItemJnlLine, '', false, false)]
-    local procedure OnAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
-    var
-        BudgetLine: Record "KVSPSA Job Budget Line";
-    begin
-        BudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
-        BudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
-        BudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
-        BudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
-        BudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
-        BudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
-        if BudgetLine.FindLast() then
-            ItemJournalLine."KVSPSATo-Do No." := BudgetLine."To-Do No.";
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeTransferOrderPostReceipt, '', false, false)]
-    local procedure CheckErrorNoticesBeforePostReceipt(var TransferHeader: Record "Transfer Header")
-    begin
-        CheckTransferLinesForErrorNotices(TransferHeader);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforePostItemJournalLine, '', false, false)]
-    local procedure OnBeforePostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean; TransLine: Record "Transfer Line"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
-    var
-        BudgetLine: Record "KVSPSA Job Budget Line";
-    begin
-        BudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
-        BudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
-        BudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
-        BudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
-        BudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
-        BudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
-        if BudgetLine.FindLast() then
-            ItemJournalLine."KVSPSATo-Do No." := BudgetLine."To-Do No.";
-    end;
-
-    local procedure CheckTransferLinesForErrorNotices(TransferHeader: Record "Transfer Header")
-    var
-        TransferLine: Record "Transfer Line";
-        LineCount: Integer;
-        ConfirmPostWithErrorsQst: Label 'There are %1 transfer lines with notices/errors in the order %2.\\Do you want to continue posting?';
-    begin
-        TransferLine.SetRange("Document No.", TransferHeader."No.");
-        TransferLine.SetFilter("HISError/Notice", '<>%1', '');
-
-        if not TransferLine.IsEmpty() then begin
-            LineCount := TransferLine.Count();
-            if not Confirm(ConfirmPostWithErrorsQst, false, LineCount, TransferHeader."No.") then
-                Error('');
-        end;
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Jnl.-Post Line", 'OnAfterJobLedgEntryInsert', '', false, false)]
-    local procedure OnAfterJobLedgEntryInsert(var JobLedgerEntry: Record "Job Ledger Entry"; JobJournalLine: Record "Job Journal Line")
-    var
-        PurchRcptHeader: Record "Purch. Rcpt. Header";
-        PurchInvHeader: record "Purch. Inv. Header";
-        AdvJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
-        OrderNo: Code[20];
-    begin
-        if JobJournalLine."Entry Type" <> JobJournalLine."Entry Type"::Usage then
-            exit;
-
-        if PurchRcptHeader.get(JobLedgerEntry."Document No.") then
-            OrderNo := PurchRcptHeader."Order No."
-
-        else
-            if PurchInvHeader.Get(JobLedgerEntry."Document No.") then begin
-                OrderNo := PurchInvHeader."Order No.";
-                AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
-                AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
-                if AdvJobLedgerEntry.FindLast() then begin
-                    AdvJobLedgerEntry."HISOrder No." := OrderNo;
-                    AdvJobLedgerEntry.Modify(false);
-                end
-            end;
-
-        if OrderNo <> '' then begin
-            JobLedgerEntry."HIS Order No." := OrderNo;
-            JobLedgerEntry.Modify(false);
-        end;
-    end;
-
-    // Start HIS Ticket#200173512
-    [EventSubscriber(ObjectType::Table, Database::KVSADVAdvanceJobLedgerEntry, OnAfterModifyEvent, '', false, false)]
-    local procedure OnAfterAdvJobLedgEntryModfiy(var Rec: Record KVSADVAdvanceJobLedgerEntry; xRec: Record KVSADVAdvanceJobLedgerEntry; RunTrigger: Boolean)
-    var
-        PurchInvHeader: Record "Purch. Inv. Header";
-        PurchHeader: Record "Purchase Header";
-        PurchArch: Record "Purchase Header Archive";
-        OrderNo: Code[20];
-        AdvChainDescr: Text;
-    begin
-        OrderNo := '';
-
-        if PurchInvHeader.Get(Rec."Document No.") then begin
-            OrderNo := PurchInvHeader."Order No.";
-
-            if OrderNo = '' then begin
-                if (PurchInvHeader."KVSADVAdvance Chain No." <> 0) then
-                    PurchInvHeader.CalcFields("KVSADVAdv. Chain Description");
-                AdvChainDescr := PurchInvHeader."KVSADVAdv. Chain Description";
-
-                if (StrPos(AdvChainDescr, 'Bestellung') <> 0) or (StrPos(AdvChainDescr, 'Order') <> 0) then begin
-                    AdvChainDescr := DelStr(AdvChainDescr, 1, StrPos(AdvChainDescr, ' '));
-                    AdvChainDescr := DelChr(AdvChainDescr, '=', ' ');
-
-                    if PurchHeader.Get(PurchHeader."Document Type"::Order, AdvChainDescr) or
-                       (PurchArch.Get(PurchArch."Document Type"::Order, AdvChainDescr, 1, 1)) then
-                        OrderNo := CopyStr(AdvChainDescr, 1, MaxStrLen(OrderNo));
-                end;
-            end;
-        end;
-
-        if (OrderNo <> '') and (Rec."HISOrder No." = '') then begin
-            Rec."HISOrder No." := OrderNo;
-            Rec.Modify(false);
-        end;
-    end;
-    // Stop HIS Ticket#200173512
-
-    // Start HIS Ticket#200180866
-    [EventSubscriber(ObjectType::Page, Page::"KVSPSAPSP Lines with Budget", OnAfterValidateEvent, 'HISApproved on', false, false)]
-    local procedure OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
-    var
-        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
-        UpdateDone: Boolean;
-    begin
-        UpdateDone := false;
-        if (rec.Type <> Rec.Type::"Begin-Total") then
-            exit;
-
-        if (xRec."HISApproved on" <> Rec."HISApproved on") then begin
-            KVSPSAJobPSPLine.SetCurrentKey("Job No.", "Job Budget Name", "Version No.", "Line No.");
-            KVSPSAJobPSPLine.Setrange("Job No.", Rec."Job No.");
-            KVSPSAJobPSPLine.Setrange("Job Budget Name", Rec."Job Budget Name");
-            KVSPSAJobPSPLine.Setrange("Version No.", Rec."Version No.");
-            KVSPSAJobPSPLine.Setfilter("Line No.", '>%1', Rec."Line No.");
-            if KVSPSAJobPSPLine.FindSet() then
-                repeat
-                    if (KVSPSAJobPSPLine.Type <> KVSPSAJobPSPLine.Type::"End-Total") then begin
-                        KVSPSAJobPSPLine."HISApproved on" := Rec."HISApproved on";
-                        KVSPSAJobPSPLine.Modify(false);
-                    end else
-                        UpdateDone := true;
-                until (KVSPSAJobPSPLine.Next() = 0) or (UpdateDone);
-        end;
-    end;
-
-    [EventSubscriber(ObjectType::Page, Page::"KVSPSAJobPSPLineListPart", OnAfterValidateEvent, 'HISApproved on', false, false)]
-    local procedure OnAfterKVSPSAJobPSPLineListPartValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
-    var
-        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
-        UpdateDone: Boolean;
-    begin
-        UpdateDone := false;
-        if (rec.Type <> Rec.Type::"Begin-Total") then
-            exit;
-
-        if (xRec."HISApproved on" <> Rec."HISApproved on") then begin
-            KVSPSAJobPSPLine.SetCurrentKey("Job No.", "Job Budget Name", "Version No.", "Line No.");
-            KVSPSAJobPSPLine.Setrange("Job No.", Rec."Job No.");
-            KVSPSAJobPSPLine.Setrange("Job Budget Name", Rec."Job Budget Name");
-            KVSPSAJobPSPLine.Setrange("Version No.", Rec."Version No.");
-            KVSPSAJobPSPLine.Setfilter("Line No.", '>%1', Rec."Line No.");
-            if KVSPSAJobPSPLine.FindSet() then
-                repeat
-                    if (KVSPSAJobPSPLine.Type <> KVSPSAJobPSPLine.Type::"End-Total") then begin
-                        KVSPSAJobPSPLine."HISApproved on" := Rec."HISApproved on";
-                        KVSPSAJobPSPLine.Modify(false);
-                    end else
-                        UpdateDone := true;
-                until (KVSPSAJobPSPLine.Next() = 0) or (UpdateDone);
-        end;
-    end;
-    // Stop HIS Ticket#200180866
-
-    // Start HIS Ticket#200181178
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Cust. Entry-Edit", OnAfterLogFieldChanged, '', false, false)]
-    local procedure "Cust. Entry-Edit_OnAfterLogFieldChanged"(CurrCustLedgerEntry: Record "Cust. Ledger Entry"; NewCustLedgerEntry: Record "Cust. Ledger Entry"; var Changed: Boolean)
-    var
-        UserSetup: Record "User Setup";
-        ErrChangeNotAllowed: Label 'You are not allowed to change field %1', comment = 'Sie dürfen Feld %1 nichtändern';
-    begin
-        if (CurrCustLedgerEntry."Due Date" <> NewCustLedgerEntry."Due Date") then begin
-            UserSetup.get(UserId);
-            if UserSetup.HISNoChangeCustLedEntryDueDate then
-                error(ErrChangeNotAllowed, CurrCustLedgerEntry.FieldCaption("Due Date"));
-        end;
-    end;
-    // Stop HIS Ticket#200181178
-    // Start HIS Ticket#200179918
-    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "Bill-to Customer No.", false, false)]
-    local procedure OnAfterValidateJobBillToCustNo(var Rec: Record Job; xRec: Record Job)
-    begin
-        if (Rec."Bill-to Customer No." <> xRec."Bill-to Customer No.") and
-           ((Rec."Payment Terms Code" <> xRec."Payment Terms Code") and (xRec."Payment Terms Code" <> ''))
-        then
-            Rec."Payment Terms Code" := xRec."Payment Terms Code";
-    end;
-    // Stop HIS Ticket#200179918
-
-    // Start HIS Ticket#200181063
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPostInvoice, '', false, false)]
-    local procedure "Purch.-Post_OnAfterPostInvoice"(var PurchHeader: Record "Purchase Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; TotalPurchLine: Record "Purchase Line"; TotalPurchLineLCY: Record "Purchase Line"; CommitIsSupressed: Boolean; var VendorLedgerEntry: Record "Vendor Ledger Entry")
-    begin
-        if (VendorLedgerEntry."Entry No." <> 0) and (PurchHeader.HISOnHoldUserID <> '') then begin
-            VendorLedgerEntry.HISOnHoldUserID := PurchHeader.HISOnHoldUserID;
-            VendorLedgerEntry.Modify(false);
-        end;
-    end;
-    // Stop HIS Ticket#200181063
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", OnAfterPurchOrderLineInsert, '', false, false)]
-    local Procedure HISOnAfterPurchOrderLineInsert(var PurchOrderLine: Record "Purchase Line"; var RequisitionLine: Record "Requisition Line"; var NextLineNo: Integer)
-    begin
-        PurchOrderLine.Validate("KVSPSABudget Line No.");
-    end;
-
-    // START HIS Ticket#200186086
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterModifyEvent', '', false, false)]
-    local procedure PurchLineOnAfterModifyEvent(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
-    var
-        CDCDocumentValue: Record "CDC Document Value";
-        CDCDocument: Record "CDC Document";
-    begin
-        if (Rec."Document Type" <> Rec."Document Type"::Invoice) then
-            exit;
-
-        // KFZCode aus DocumentCapture holen, wenn nicht gefüllt
-        CDCDocument.setrange("Related Document No.", Rec."Document No.");
-        if (CDCDocument.FindFirst()) then begin
-            CDCDocumentValue.Setrange("Document No.", CDCDocument."No.");
-            CDCDocumentValue.Setrange(Code, 'KFZ-CODE');
-            if CDCDocumentValue.FindFirst() then
-                if CDCDocumentValue."Value (Text)" <> '' then begin
-                    Rec.SetPurchLineKFZDimension(Rec, Copystr(CDCDocumentValue."Value (Text)", 1, 20));
-                    Rec.Modify(false);
-                end;
-        end;
-    end;
-    // STOP HIS Ticket#200186086
-
-
-    [EventSubscriber(ObjectType::Report, Report::KVSPSACreateTransferDocFromPSP, KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine, '', false, false)]
-    local procedure KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine(var TransferLine: Record "Transfer Line"; var JobBudgetLine: Record "KVSPSA Job Budget Line")
-    var
-        TransHeader: Record "Transfer Header";
-        Job: Record Job;
-    begin
-        if not TransHeader.Get(TransferLine."Document No.") then
-            exit;
-        if TransHeader."Shortcut Dimension 2 Code" <> '' then
-            exit;
-        if not Job.Get(JobBudgetLine."Job No.") then
-            exit;
-        TransHeader.Validate("Shortcut Dimension 2 Code", Job."Global Dimension 2 Code");
-    end;
-
 }
