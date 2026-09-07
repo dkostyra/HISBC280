@@ -386,6 +386,11 @@ codeunit 50012 "HIS Events"
     var
         ModifyRecordAgain: Boolean;
     begin
+        if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then begin
+            Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
+            ModifyRecordAgain := true;
+        end;
+
         ModifyRecordAgain := false;
         if (Rec.Status = Enum::"Job Status"::Open) and
             (Rec.HISOpeningDate = 0D)
