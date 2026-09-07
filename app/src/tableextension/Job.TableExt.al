@@ -42,6 +42,15 @@ tableextension 50038 HISJob extends Job
         }
         modify("KVSPSAResponsibility Center")
         {
+            trigger OnBeforeValidate()
+            var
+                Job: Record Job;
+            begin
+                Job.SetLoadFields("No.");
+                if Job.Get(Rec."No.") then
+                    Rec.Modify(true);
+            end;
+
             trigger OnAfterValidate()
             var
                 DefDim: Record "Default Dimension";
