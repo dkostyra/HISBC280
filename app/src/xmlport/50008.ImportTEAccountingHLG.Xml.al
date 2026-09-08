@@ -93,9 +93,17 @@ xmlport 50008 "HISImport TE Accounting HLG"
                     FieldValidate = Yes;
                     // Start HIS Ticket#200189351
                     trigger OnAfterAssignField()
+                    var
+                        OldVatBusPostGrp: Code[20];
+                        OldVatProdPostGrp: Code[20];
+                        OldShortCutDim2: Code[20];
                     begin
                         if GenJournalLine."Account Type" = GenJournalLine."Account Type"::"G/L Account" then
-                            if CopyStr(GenJournalLine."Shortcut Dimension 2 Code", 1, 1) = '2' then
+                            if CopyStr(GenJournalLine."Shortcut Dimension 2 Code", 1, 1) = '2' then begin
+                                OldVatBusPostGrp := GenJournalLine."VAT Bus. Posting Group";
+                                OldVatProdPostGrp := GenJournalLine."VAT Prod. Posting Group";
+                                OldShortCutDim2 := GenJournalLine."Shortcut Dimension 2 Code";
+
                                 // Vorgegebenes Mapping von Konten bei Projekten, die mit 2 beginnen
                                 case GenJournalLine."Account No." of
                                     '6496', '6530', '6595', '6600', '6663':
@@ -107,6 +115,10 @@ xmlport 50008 "HISImport TE Accounting HLG"
                                     '6650', '6665':
                                         GenJournalLine.Validate(GenJournalLine."Account No.", '5960');
                                 end;
+                                GenJournalLine.Validate("VAT Bus. Posting Group", OldVatBusPostGrp);
+                                GenJournalLine.Validate("VAT Prod. Posting Group", OldVatProdPostGrp);
+                                GenJournalLine.Validate("Shortcut Dimension 2 Code", OldShortCutDim2);
+                            end;
                     end;
                     // Stop HIS Ticket#200189351
                 }
