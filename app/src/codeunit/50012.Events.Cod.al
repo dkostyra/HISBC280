@@ -386,12 +386,20 @@ codeunit 50012 "HIS Events"
     var
         ModifyRecordAgain: Boolean;
     begin
+        ModifyRecordAgain := false;
         if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then begin
             Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
             ModifyRecordAgain := true;
         end;
+        if (xRec."Payment Terms Code" <> '') and (Rec."Payment Terms Code" <> xRec."Payment Terms Code") then begin
+            rec.Validate("Payment Terms Code", xRec."Payment Terms Code");
+            ModifyRecordAgain := true;
+        end;
+        if (xRec."Person Responsible" <> '') and (Rec."Person Responsible" <> xRec."Person Responsible") then begin
+            rec.Validate("Person responsible", xRec."Person Responsible");
+            ModifyRecordAgain := true;
+        end;
 
-        ModifyRecordAgain := false;
         if (Rec.Status = Enum::"Job Status"::Open) and
             (Rec.HISOpeningDate = 0D)
         then begin
