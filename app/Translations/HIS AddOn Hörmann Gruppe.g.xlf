@@ -22168,16 +22168,6 @@
           <note from="Developer" annotates="general" priority="2">Keine Menge zur Reaktivierung vorhanden, Aritkel %1, Projekt %2, Aufgabennr. %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Method ReactivateCancelledQuantity - NamedType ErrNoQtyToReactivate</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3566364778 - Action 3234383424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
-          <source>Reactivate the cancelled Quantity of the current sales line.</source>
-          <note from="Developer" annotates="general" priority="2">Reaktiviert die stornierte Menge der aktuellen Verkaufszeile.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Action HISReactivateCancelledQuantity - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3566364778 - Action 3234383424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
-          <source>Reactivate Cancelled Quantity</source>
-          <note from="Developer" annotates="general" priority="2">Stornierte Menge reaktivieren</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesOrderSubform - Action HISReactivateCancelledQuantity - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 4014226378 - Control 1961926995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1636789000">
           <source>Do not print Shipping Address</source>
           <note from="Developer" annotates="general" priority="2"></note>
