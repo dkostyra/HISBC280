@@ -7,7 +7,7 @@ $onlyInDevelop = git log origin/main..origin/develop --merges --pretty=format:"%
 # Merges die in main aber NICHT in develop sind
 $onlyInMain = git log origin/develop..origin/main --merges --pretty=format:"%ad|%s" --date=short --since="$since"
 
-function Parse-Merges($lines, $branch) {
+function ConvertTo-MergeObjects($lines, $branch) {
     $lines | ForEach-Object {
         if ($_ -match '^([^|]+)\|(.+)') {
             [PSCustomObject]@{
@@ -19,8 +19,8 @@ function Parse-Merges($lines, $branch) {
     } | Sort-Object Date -Descending
 }
 
-$developData = Parse-Merges $onlyInDevelop "develop"
-$mainData    = Parse-Merges $onlyInMain    "main"
+$developData = ConvertTo-MergeObjects $onlyInDevelop "develop"
+$mainData    = ConvertTo-MergeObjects $onlyInMain    "main"
 
 Write-Host "Merges nur in [develop] (nicht in main) - letzte $days Tage:" -ForegroundColor Cyan
 if ($developData) {
