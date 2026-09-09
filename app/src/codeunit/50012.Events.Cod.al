@@ -381,35 +381,59 @@ codeunit 50012 "HIS Events"
         end;
     end;
 
+    /*
+     [EventSubscriber(ObjectType::Table, Database::Job, OnAfterModifyEvent, '', false, false)]
+     local procedure OnAfterModifyJob(var Rec: Record Job; xRec: Record Job; RunTrigger: Boolean)
+     var
+         ModifyRecordAgain: Boolean;
+     begin
+         ModifyRecordAgain := false;
+         if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then begin
+             Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
+             ModifyRecordAgain := true;
+         end;
+         if (xRec."Payment Terms Code" <> '') and (Rec."Payment Terms Code" <> xRec."Payment Terms Code") then begin
+             rec.Validate("Payment Terms Code", xRec."Payment Terms Code");
+             ModifyRecordAgain := true;
+         end;
+         if (xRec."Person Responsible" <> '') and (Rec."Person Responsible" <> xRec."Person Responsible") then begin
+             rec.Validate("Person responsible", xRec."Person Responsible");
+             ModifyRecordAgain := true;
+         end;
+
+         if (Rec.Status = Enum::"Job Status"::Open) and
+             (Rec.HISOpeningDate = 0D)
+         then begin
+             Rec.HISOpeningDate := Today;
+             ModifyRecordAgain := true;
+         end;
+
+         if ModifyRecordAgain then
+             Rec.Modify(false);
+     end;
+ */
     [EventSubscriber(ObjectType::Table, Database::Job, OnAfterModifyEvent, '', false, false)]
     local procedure OnAfterModifyJob(var Rec: Record Job; xRec: Record Job; RunTrigger: Boolean)
-    var
-        ModifyRecordAgain: Boolean;
     begin
-        ModifyRecordAgain := false;
-        if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then begin
-            Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
-            ModifyRecordAgain := true;
-        end;
-        if (xRec."Payment Terms Code" <> '') and (Rec."Payment Terms Code" <> xRec."Payment Terms Code") then begin
-            rec.Validate("Payment Terms Code", xRec."Payment Terms Code");
-            ModifyRecordAgain := true;
-        end;
-        if (xRec."Person Responsible" <> '') and (Rec."Person Responsible" <> xRec."Person Responsible") then begin
-            rec.Validate("Person responsible", xRec."Person Responsible");
-            ModifyRecordAgain := true;
-        end;
-
         if (Rec.Status = Enum::"Job Status"::Open) and
             (Rec.HISOpeningDate = 0D)
         then begin
             Rec.HISOpeningDate := Today;
-            ModifyRecordAgain := true;
-        end;
-
-        if ModifyRecordAgain then
             Rec.Modify(false);
+        end;
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, 'Sell-to Customer No.', false, false)]
+    local procedure OnAfterValidateJobSellToCustNo(var Rec: Record Job; xRec: Record Job)
+    begin
+        if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then
+            Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
+        if (xRec."Payment Terms Code" <> '') and (Rec."Payment Terms Code" <> xRec."Payment Terms Code") then
+            Rec.Validate("Payment Terms Code", xRec."Payment Terms Code");
+        if (xRec."Person Responsible" <> '') and (Rec."Person Responsible" <> xRec."Person Responsible") then
+            Rec.Validate("Person Responsible", xRec."Person Responsible");
+    end;
+
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Quote to Order", OnAfterOnRun, '', false, false)]
     local procedure OnAfterOnRun(var SalesHeader: Record "Sales Header"; var SalesOrderHeader: Record "Sales Header")
