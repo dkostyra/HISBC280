@@ -16,6 +16,11 @@ pageextension 50090 "HISRequisition Lines" extends "Requisition Lines"
                 ApplicationArea = All;
                 Visible = false;
             }
+            field("HISRequested Receipt Date"; Rec."HISRequested Receipt Date")
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
         }
     }
 }

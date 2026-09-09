@@ -26908,6 +26908,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISRequisition Line - Field HISCustomer Reference - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3462788308 - Field 3281627518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3755718006">
+          <source>Requested Receipt Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISRequisition Line - Field HISRequested Receipt Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3462788308 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3755718006">
           <source>Ship-to Customer Address</source>
           <note from="Developer" annotates="general" priority="2"></note>
