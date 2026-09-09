@@ -367,6 +367,9 @@ tabledata "KVSPSA Job Budget Entry" = rm;
     var
         PSAJobBudgetEntryLoc: Record "KVSPSA Job Budget Entry";
     begin
+        // No., Starting Date, Ending Date, Price, Unit of Masure, Unit Cost
+        if not CheckChangesInBudgetLineforAdditionCalculation(Rec, xRec) then
+            exit;
         PSAJobBudgetEntryLoc.Reset();
         PSAJobBudgetEntryLoc.SetRange("Job No.", Rec."Job No.");
         PSAJobBudgetEntryLoc.SetRange("Job Budget Name", Rec."Job Budget Name");
@@ -387,6 +390,21 @@ tabledata "KVSPSA Job Budget Entry" = rm;
             exit;
 
         Rec.DeleteAdditionEntry();
+    end;
+
+    local procedure CheckChangesInBudgetLineforAdditionCalculation(Rec: Record "KVSPSA Job Budget Line"; xRec: Record "KVSPSA Job Budget Line"): Boolean
+    begin
+        if (Rec.Type = xRec.Type) and
+            (Rec."No." = xRec."No.") and
+            (Rec."Starting Date" = xRec."Starting Date") and
+            (Rec."Ending Date" = xRec."Ending Date") and
+            (Rec.Quantity = xRec.Quantity) and
+            (Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)")
+        then
+            exit(false)
+        else
+            exit(true);
+
     end;
     #endregion
 

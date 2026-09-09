@@ -139,6 +139,10 @@ codeunit 50012 "HIS Events"
     local procedure HISOnAfterPurchOrderLineInsert(var PurchOrderLine: Record "Purchase Line"; var RequisitionLine: Record "Requisition Line"; var NextLineNo: Integer)
     begin
         PurchOrderLine.Validate("KVSPSABudget Line No.");
+        if RequisitionLine."HISRequested Receipt Date" <> 0D then begin
+            PurchOrderLine.Validate("Requested Receipt Date", RequisitionLine."HISRequested Receipt Date");
+            PurchOrderLine.Modify();
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry, '', false, false)]
