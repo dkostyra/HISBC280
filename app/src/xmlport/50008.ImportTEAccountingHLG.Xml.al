@@ -37,10 +37,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         end;
                     end;
                 }
-                textelement(tympe)
-                {
-                    XmlName = 'empty';
-                }
+                fieldelement(DocRcptDate; GenJournalLine."OPP Invoice Entrance Date") { }
                 fieldelement(DocDate; GenJournalLine."Document Date") { }
                 fieldelement(DocNo; GenJournalLine."Document No.")
                 {
