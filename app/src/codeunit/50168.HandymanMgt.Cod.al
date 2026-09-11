@@ -66,6 +66,7 @@ codeunit 50168 HISHandymanMgt
     begin
         UpdateJobInfosInSalesHeader(SalesHeader, InboundOrderHeader);
     end;
+
     #endregion
 
     #region Globals
@@ -88,6 +89,7 @@ codeunit 50168 HISHandymanMgt
 
         GlobalHandymanAddinSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderMaterialLine.SetRange(Exclude, false);
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
@@ -105,6 +107,7 @@ codeunit 50168 HISHandymanMgt
         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelTime);
 
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderSalarycode.SetRange(Exclude, false);
         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
         if InbOrderSalarycode.FindSet() then begin
@@ -140,6 +143,7 @@ codeunit 50168 HISHandymanMgt
 
         GlobalHandymanAddinSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderMaterialLine.SetRange(Exclude, false);
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         InbOrderMaterialLine.SetFilter(Quantity, '<>%1', 0);
         if InbOrderMaterialLine.FindSet() then begin
@@ -191,6 +195,7 @@ codeunit 50168 HISHandymanMgt
         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelTime);
 
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderSalarycode.SetRange(Exclude, false);
         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
         if InbOrderSalarycode.FindSet() then begin
@@ -355,6 +360,7 @@ codeunit 50168 HISHandymanMgt
         Location: Record Location;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
+
         Item.Get(InbOrderMaterialLine.ItemNo);
         if Item."HISNo Usage From Handyman" then
             exit;
