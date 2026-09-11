@@ -2,17 +2,42 @@ $days = 90
 $since = (Get-Date).AddDays(-$days).ToString("yyyy-MM-dd")
 
 # Merges die in develop aber NICHT in main sind
-$onlyInDevelop = git log origin/main..origin/develop --merges --pretty=format:"%ad|%s" --date=short --since="$since"
+$onlyInDevelop = git log origin/main..origin/develop --merges --pretty=format:"%ad|%H|%s" --date=short --since="$since"
 
 # Merges die in main aber NICHT in develop sind
-$onlyInMain = git log origin/develop..origin/main --merges --pretty=format:"%ad|%s" --date=short --since="$since"
+$onlyInMain = git log origin/develop..origin/main --merges --pretty=format:"%ad|%H|%s" --date=short --since="$since"
+
+$typeMap = @{
+    'Tab' = 'Table'; 'TabExt' = 'TableExtension'; 'Pag' = 'Page'; 'PagExt' = 'PageExtension'
+    'Cod' = 'Codeunit'; 'Rep' = 'Report'; 'RepExt' = 'ReportExtension'; 'Enum' = 'Enum'
+    'EnumExt' = 'EnumExtension'; 'Xml' = 'XmlPort'; 'Qry' = 'Query'; 'Pro' = 'Profile'
+    'Per' = 'PermissionSet'
+}
+
+function Get-CommitDetails($commitHash) {
+    $message = git log --pretty=format:"%s" "$commitHash^2" -1 2>$null
+    $files = git diff-tree --no-commit-id -r --name-only -m --first-parent $commitHash 2>$null
+    $objects = foreach ($file in $files) {
+        $fileName = [System.IO.Path]::GetFileNameWithoutExtension($file)
+        if ($fileName -match '^(\d+)\.(.+)\.([^.]+)$') {
+            $typKey = $matches[3]
+            [PSCustomObject]@{
+                Type   = if ($typeMap.ContainsKey($typKey)) { $typeMap[$typKey] } else { $typKey }
+                Number = $matches[1]
+                Name   = $matches[2]
+            }
+        }
+    }
+    [PSCustomObject]@{ Message = $message; Objects = $objects }
+}
 
 function ConvertTo-MergeObjects($lines, $branch) {
     $lines | ForEach-Object {
-        if ($_ -match '^([^|]+)\|(.+)') {
+        if ($_ -match '^([^|]+)\|([^|]+)\|(.+)') {
             [PSCustomObject]@{
                 Date        = $matches[1]
-                Description = $matches[2]
+                CommitHash  = $matches[2]
+                Description = $matches[3]
                 Branch      = $branch
             }
         }
@@ -24,14 +49,28 @@ $mainData    = ConvertTo-MergeObjects $onlyInMain    "main"
 
 Write-Host "Merges nur in [develop] (nicht in main) - letzte $days Tage:" -ForegroundColor Cyan
 if ($developData) {
-    $developData | ForEach-Object { Write-Host "[$($_.Date)] $($_.Description)" }
+    $developData | ForEach-Object {
+        Write-Host "[$($_.Date)] $($_.Description)" -ForegroundColor Cyan
+        $details = Get-CommitDetails $_.CommitHash
+        if ($details.Message) { Write-Host "         >> $($details.Message)" -ForegroundColor Gray }
+        if ($details.Objects) {
+            $details.Objects | ForEach-Object { Write-Host "         $($_.Type) $($_.Number) $($_.Name)" -ForegroundColor DarkCyan }
+        }
+    }
 } else {
     Write-Host "  (keine)" -ForegroundColor DarkGray
 }
 
 Write-Host "`nMerges nur in [main] (nicht in develop) - letzte $days Tage:" -ForegroundColor Green
 if ($mainData) {
-    $mainData | ForEach-Object { Write-Host "[$($_.Date)] $($_.Description)" }
+    $mainData | ForEach-Object {
+        Write-Host "[$($_.Date)] $($_.Description)" -ForegroundColor Green
+        $details = Get-CommitDetails $_.CommitHash
+        if ($details.Message) { Write-Host "         >> $($details.Message)" -ForegroundColor Gray }
+        if ($details.Objects) {
+            $details.Objects | ForEach-Object { Write-Host "         $($_.Type) $($_.Number) $($_.Name)" -ForegroundColor DarkGreen }
+        }
+    }
 } else {
     Write-Host "  (keine)" -ForegroundColor DarkGray
 }
