@@ -668,6 +668,8 @@ pageextension 50037 HISJobCard extends "Job Card"
     end;
 
     var
+        GlobalJobsSetup: Record "Jobs Setup";
+        HasGotJobsSetup: Boolean;
         HLGFieldVisible: Boolean;
         SkipPageClosingConfirm: Boolean;
         HISText001: Label 'No PSP Header exists for Job %1';
@@ -676,12 +678,20 @@ pageextension 50037 HISJobCard extends "Job Card"
     local procedure CalcAdvanceBalance(): Decimal
     var
         JobLedgerEntry: Record "Job Ledger Entry";
-        JobsSetup: Record "Jobs Setup";
     begin
-        JobsSetup.Get();
+        // HOER46-339: the field is evaluated on every page refresh; the setup is read once per page instance
+        // and the sum is covered by key HISKey2 on the job ledger entry (Job No., Gen. Prod. Posting Group).
+        if Rec."No." = '' then
+            exit(0);
+
+        if not HasGotJobsSetup then begin
+            GlobalJobsSetup.Get();
+            HasGotJobsSetup := true;
+        end;
+
         JobLedgerEntry.SetRange("Job No.", Rec."No.");
-        if JobsSetup.HISAdvProdPostingGroupFilter <> '' then
-            JobLedgerEntry.SetFilter("Gen. Prod. Posting Group", '%1', JobsSetup.HISAdvProdPostingGroupFilter)
+        if GlobalJobsSetup.HISAdvProdPostingGroupFilter <> '' then
+            JobLedgerEntry.SetFilter("Gen. Prod. Posting Group", '%1', GlobalJobsSetup.HISAdvProdPostingGroupFilter)
         else
             JobLedgerEntry.SetFilter("KVSADVDeposit Code", '<> %1', '');
 
