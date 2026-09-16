@@ -3,8 +3,8 @@ report 50120 "HISCertificate of Entry"
     ApplicationArea = All;
     Caption = 'Certificate of Entry';
     DefaultLayout = RDLC;
-    RDLCLayout = './CertificateofEntry.rdlc';
-    UseRequestPage = false;
+    RDLCLayout = './src/layout/CertificateofEntry.rdlc';
+    UseRequestPage = true;
     UsageCategory = ReportsAndAnalysis;
 
 
