@@ -22,6 +22,20 @@ pageextension 50049 HISPostedSalesInvoice extends "Posted Sales Invoice"
     {
         addafter(ActivityLog)
         {
+            action(HISPrintCertificateOfEntry)
+            {
+                ApplicationArea = All;
+                Caption = 'Print Certificate of Entry';
+                Image = Certificate;
+
+                trigger OnAction()
+                var
+                    SalesInvHeader: Record "Sales Invoice Header";
+                begin
+                    SalesInvHeader.SetRange("No.", Rec."No.");
+                    Report.RunModal(Report::"HISCertificate of Entry", false, false, SalesInvHeader);
+                end;
+            }
             action(HISNewAudit)
             {
                 ApplicationArea = All;
@@ -39,6 +53,10 @@ pageextension 50049 HISPostedSalesInvoice extends "Posted Sales Invoice"
         addlast(Category_Process)
         {
             actionref(HISNewAudit_Promoted; HISNewAudit) { }
+        }
+        addlast(Category_Report)
+        {
+            actionref(HISPrintCertificateOfEntry_Promoted; HISPrintCertificateOfEntry) { }
         }
     }
     trigger OnOpenPage()
