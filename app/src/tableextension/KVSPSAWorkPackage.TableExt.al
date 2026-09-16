@@ -38,6 +38,11 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
             DataClassification = CustomerContent;
             TableRelation = "Gen. Product Posting Group";
         }
+        field(50040; HISNoSalesPriceInBudget; Boolean)
+        {
+            Caption = 'No Sales Price in Budget';
+            DataClassification = CustomerContent;
+        }
         field(50500; "HISCheckUsageOnClosing Invoice"; Boolean)
         {
             Caption = 'Check Usage On Set Closing Invoice';

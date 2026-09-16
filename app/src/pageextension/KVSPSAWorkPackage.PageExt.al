@@ -18,6 +18,7 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
                 field("HISHierarchy 2"; Rec."HISHierarchy 2") { ApplicationArea = All; }
                 field("HISGen. Prod. Posting Group"; Rec."HISGen. Prod. Posting Group") { ApplicationArea = All; }
                 field(HISTransJobEntryToPSATempVis; Rec.HISTransJobEntryToPSATempVis) { ApplicationArea = All; }
+                field(HISNoSalesPriceInBudget; Rec.HISNoSalesPriceInBudget) { ApplicationArea = All; }
             }
         }
     }
