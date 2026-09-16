@@ -103,7 +103,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
                                 // Vorgegebenes Mapping von Konten bei Projekten, die mit 2 beginnen
                                 case GenJournalLine."Account No." of
-                                    '6496', '6530', '6595', '6600', '6663':
+                                    '6496', '6530', '6595', '6600', '6663', '6660':
                                         GenJournalLine.Validate(GenJournalLine."Account No.", '5964');
                                     '6661':
                                         GenJournalLine.Validate(GenJournalLine."Account No.", '5963');
