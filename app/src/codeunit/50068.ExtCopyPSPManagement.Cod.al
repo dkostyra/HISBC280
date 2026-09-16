@@ -86,6 +86,7 @@ codeunit 50068 HISExtCopyPSPManagement
         // Stop HIS Ticket#200187122
     end;
 
+    /*
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACopy PSP Management", KVSPSAOnAfterCopiedPSPLineOnPSPCopy, '', false, false)]
     local procedure KVSPSAOnAfterCopiedPSPLineOnPSPCopy(var FromJobPSPLine: Record KVSPSAJobPSPLine; var ToJobPSPLine: Record KVSPSAJobPSPLine)
     var
@@ -113,5 +114,6 @@ codeunit 50068 HISExtCopyPSPManagement
             Error(ErrLabel, ErrText);
         end;
     end;
+    */
 }
 
