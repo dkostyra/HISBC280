@@ -21578,6 +21578,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesInvoice - Action HISNewAudit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3790688150 - Action 1129208853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2420212404">
+          <source>Print Certificate of Entry</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesInvoice - Action HISPrintCertificateOfEntry - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 601123971 - Action 1364969685 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3434938165">
           <source>New Audit</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25722,6 +25727,11 @@
           <source>Hierarchy 2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISHierarchy 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1297737279 - Field 2165548984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
+          <source>No Sales Price in Budget</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISNoSalesPriceInBudget - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1297737279 - Field 341202049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
           <source>Sales Budget Blocked</source>

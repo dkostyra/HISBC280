@@ -13,6 +13,7 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             trigger OnAfterValidate()
             begin
                 FillEffortType();
+                CheckWorkPackage();
             end;
         }
         // Ticket#200189116 — gesperrte Artikel bei Einkaufsbeleg erstellen im PSP
@@ -596,6 +597,18 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 
     var
         GlobalJobSetup: Record "Jobs Setup";
+
+    internal procedure CheckWorkPackage()
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        if not WorkPackage.Get(Rec."Work Package Code") then
+            exit;
+        if WorkPackage.HISNoSalesPriceInBudget then begin
+            Rec.Validate("Manual Sales Price", true);
+            Rec.Validate("Unit price (LCY)", 0);
+        end
+    end;
 
     internal procedure FindPlanVersion()
     begin
