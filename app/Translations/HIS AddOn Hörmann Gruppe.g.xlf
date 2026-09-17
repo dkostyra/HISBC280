@@ -10188,11 +10188,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. ZDE-Header - NamedType C_KVS_NoCapaEntryAvailConfirm</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2897482338 - Method 900490545 - NamedType 2120011765" size-unit="char" translate="yes" xml:space="preserve">
-          <source>PSP-Line already exists: %1</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtCopyPSPManagement - Method KVSPSAOnAfterCopiedPSPLineOnPSPCopy - NamedType ErrLabel</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1801924524 - NamedType 3318326890" size-unit="char" translate="yes" xml:space="preserve">
           <source>AWF employee name</source>
           <note from="Developer" annotates="general" priority="2"></note>
