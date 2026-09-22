@@ -170,6 +170,7 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 ApplicationArea = All;
                 Editable = false;
             }
+            field(HISOrderCategoryCode; Rec.HISOrderCategoryCode) { ApplicationArea = All; }
             field("HISInstallation Site"; Rec."HISInstallation Site")
             {
                 ApplicationArea = All;

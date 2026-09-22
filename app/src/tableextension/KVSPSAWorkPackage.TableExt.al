@@ -64,6 +64,12 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
             Caption = 'Transfer Job Entry to Interface PSA-TempVision';
             DataClassification = CustomerContent;
         }
+        field(50613; HISOrderCategoryCode; Code[20])
+        {
+            Caption = 'Order Category', Comment = 'Auftragskategorie';
+            DataClassification = CustomerContent;
+            TableRelation = "HISOrder Category";
+        }
     }
     keys
     {

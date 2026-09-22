@@ -195,6 +195,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISTransferOrderArchiveHeader" = RIMD,
         table "HISTransferOrderArchiveLine" = X,
         tabledata "HISTransferOrderArchiveLine" = RIMD,
+        table "HISOrder Category" = X,
+        tabledata "HISOrder Category" = RIMD,
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,
         codeunit HISAdditionManualSubscribers = X,

@@ -397,6 +397,22 @@ pageextension 50037 HISJobCard extends "Job Card"
             group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
+                action(HISHandymanOrders)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Handyman Orders', Comment = 'Zugehörige Handyman-Aufträge';
+                    Image = OrderList;
+
+                    trigger OnAction()
+                    var
+                        InboundOrderHeader: Record "GSG Inbound Order Header";
+                        HandymanOrders: Page "HISHandyman Orders";
+                    begin
+                        InboundOrderHeader.SetRange(MainOrder, Rec."No.");
+                        HandymanOrders.SetTableView(InboundOrderHeader);
+                        HandymanOrders.RunModal();
+                    end;
+                }
                 action(HISGuaranteeStatements)
                 {
                     ApplicationArea = All;
