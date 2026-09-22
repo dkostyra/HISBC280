@@ -5,7 +5,14 @@ reportextension 50004 HISKVSKBASalesQuote extends KVSKBASalesQuote
         modify(DocHeader)
         {
             trigger OnBeforePreDataItem()
+            var
+                SalesSetup: Record "Sales & Receivables Setup";
             begin
+                if not SingleInstanceMgt.GetRequestPageInitialized() then begin
+                    SalesSetup.Get();
+                    if SalesSetup."HISShow Proforma Caption Bool" then
+                        HideBundleComponents := true;
+                end;
                 SingleInstanceMgt.SetPrintListOfTotals(PrintListOfTotals);
                 SingleInstanceMgt.SetHideBundleComponents(HideBundleComponents);
             end;
@@ -40,6 +47,7 @@ reportextension 50004 HISKVSKBASalesQuote extends KVSKBASalesQuote
         begin
             SalesSetup.Get();
             ShowHWSOptionFields := SalesSetup."HISShow Proforma Caption Bool";
+            SingleInstanceMgt.SetRequestPageInitialized(true);
         end;
     }
 

@@ -5,7 +5,14 @@ reportextension 50009 HISKVSKBAOrderConfirmation extends KVSKBAOrderConfirmation
         modify(DocHeader)
         {
             trigger OnBeforePreDataItem()
+            var
+                SalesSetup: Record "Sales & Receivables Setup";
             begin
+                if not SingleInstanceMgt.GetRequestPageInitialized() then begin
+                    SalesSetup.Get();
+                    if SalesSetup."HISShow Proforma Caption Bool" then
+                        HideBundleComponents := true;
+                end;
                 SingleInstanceMgt.SetHideBundleComponents(HideBundleComponents);
             end;
         }
@@ -33,6 +40,7 @@ reportextension 50009 HISKVSKBAOrderConfirmation extends KVSKBAOrderConfirmation
         begin
             SalesSetup.Get();
             ShowHideBundleComponents := SalesSetup."HISShow Proforma Caption Bool";
+            SingleInstanceMgt.SetRequestPageInitialized(true);
         end;
     }
 
