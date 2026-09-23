@@ -798,4 +798,10 @@ codeunit 50012 "HIS Events"
             TransOrderPalletLine.DeleteAll();
         end;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSACopyPSPTemplateMgmt, KVSPSAOnAfterCopyPSPLineFromTemplate, '', false, false)]
+    local procedure KVSPSAOnAfterCopyPSPLineFromTemplate(var JobPSPLineTemplate: Record "KVSPSA Job PSP Line Template"; var NewJobPSPLine: Record KVSPSAJobPSPLine)
+    begin
+        NewJobPSPLine.HISOrderCategoryCode := JobPSPLineTemplate.HISOrderCategoryCode;
+    end;
 }

@@ -29,6 +29,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                     exit;
                 KVSPSAWorkPackage.Get(Rec."No.");
                 Rec.HISEffortRangeCode := KVSPSAWorkPackage.HISEffortRangeCode;
+                Rec.HISOrderCategoryCode := KVSPSAWorkPackage.HISOrderCategoryCode;
             end;
         }
         modify(PSPStatus)
@@ -828,6 +829,20 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             begin
                 if Rec.Type = Rec.Type::"Begin-Total" then
                     FillInstallationSiteToNextEndTotal();
+            end;
+        }
+        field(50904; HISOrderCategoryCode; Code[20])
+        {
+            Caption = 'Order Category', Comment = 'Auftragskategorie';
+            DataClassification = CustomerContent;
+            TableRelation = "HISOrder Category";
+
+            trigger OnValidate()
+            var
+                ExportedErr: Label 'The order category cannot be changed because the WBS line has already been exported to Handyman.', Comment = 'Die Auftragskategorie kann nicht geändert werden, da die PSP-Zeile bereits an Handyman exportiert wurde.';
+            begin
+                if Rec.HISExported and (Rec.HISOrderCategoryCode <> xRec.HISOrderCategoryCode) then
+                    Error(ExportedErr);
             end;
         }
     }
