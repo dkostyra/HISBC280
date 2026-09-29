@@ -860,11 +860,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         // ...address has changed
         if not CheckAddressSetHasChanged(DataProtocolVar) then begin
             // ...and record has hits in sanction list and version of sanction list is equal to the current record
+            SanctionDataProtocolLoc.SetFilter("Transaction No.", '<>%1', DataProtocolVar."Transaction No.");
             SanctionDataProtocolLoc.SetRange(Type, DataProtocolVar.Type);
             SanctionDataProtocolLoc.SetRange("No.", DataProtocolVar."No.");
             //SanctionDataProtocolLoc.SetRange("Version No. of Sanc. List", DataProtocolVar."Version No. of Sanc. List");
-            SanctionDataProtocolLoc.SetRange("ID of list entry", DataProtocolVar."ID of list entry");
             SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
+            SanctionDataProtocolLoc.SetRange(Status, SanctionDataProtocolLoc.Status::Complete);
             // ...and record released manually
             SanctionDataProtocolLoc.SetRange("Release given", true);
             if Not (SanctionDataProtocolLoc.IsEmpty()) then
