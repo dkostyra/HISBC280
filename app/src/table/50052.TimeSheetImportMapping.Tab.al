@@ -8,6 +8,7 @@ table 50052 "HISTimeSheet Import Mapping"
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            AutoIncrement = true;
         }
         field(2; Type; Enum HISTimeSheetImportType)
         {
