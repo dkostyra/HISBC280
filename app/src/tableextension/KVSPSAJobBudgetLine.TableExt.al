@@ -765,6 +765,7 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             exit(item."No.")
         else
             if GuiAllowed then begin
+                ItemList.LookupMode := true;
                 Itemlist.SetTableView(item);
                 if Itemlist.RunModal() = Action::LookupOK then begin
                     Itemlist.GetRecord(item);
