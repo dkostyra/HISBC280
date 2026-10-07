@@ -19689,6 +19689,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTime Check Stages Subform - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 509034123 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>TimeSheet Import Mapping</source>
+          <target>Mapping Import Zeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTimeSheet Import Mapping - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 555130291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Order Archive</source>
           <target>Umlagerungsauftragsarchiv</target>
@@ -25491,11 +25497,83 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobTimePostingRC - Action HISChangeRepsonsibility - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 457907622 - Control 2215668934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
+          <source>HIS</source>
+          <target>Hörmann</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HIS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 457907622 - Control 2603324097 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
+          <source>Indicates whether the main job is completed.</source>
+          <target>Gibt an, ob das Hauptprojekt abgeschlossen ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HISCompleted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 457907622 - Control 1193992600 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
+          <source>Expected number of sirens.</source>
+          <target>Erwartete Anzahl an Sirenen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HISExpected Siren Count - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 457907622 - Control 3706845029 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
           <source>Displays the expected total order value.</source>
           <target>Zeigt die erwartete Gesamtauftragssumme</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HISExpected total order value - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 457907622 - Control 1436971336 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
+          <source>Order receipt date HP.</source>
+          <target>Auftragseingangsdatum HP</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HISOrder Receipt Date HP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 457907622 - Control 979883160 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
+          <source>Order type HP.</source>
+          <target>Auftragsart HP</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HISOrder Type HP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 457907622 - Control 2642683636 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1111418180">
+          <source>Responsibility unit for this main job.</source>
+          <target>Zuständigkeitseinheit für das Hauptprojekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job - Control HISResponsibility Center Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2254232804 - Control 2603324097 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4111403990">
+          <source>Indicates whether the main job is completed.</source>
+          <target>Gibt an, ob das Hauptprojekt abgeschlossen ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job List - Control HISCompleted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2254232804 - Control 1193992600 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4111403990">
+          <source>Expected number of sirens.</source>
+          <target>Erwartete Sirenenanzahl</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job List - Control HISExpected Siren Count - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2254232804 - Control 3706845029 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4111403990">
+          <source>Displays the expected total order value.</source>
+          <target>Zeigt die erwartete Gesamtauftragssumme</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job List - Control HISExpected total order value - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2254232804 - Control 1436971336 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4111403990">
+          <source>Order receipt date HP.</source>
+          <target>Auftragseingangsdatum HP</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job List - Control HISOrder Receipt Date HP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2254232804 - Control 979883160 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4111403990">
+          <source>Order type HP.</source>
+          <target>Auftragsart HP</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job List - Control HISOrder Type HP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2254232804 - Control 2642683636 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4111403990">
+          <source>Responsibility unit for this main job.</source>
+          <target>Zuständigkeitseinheit für das Hauptprojekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAMain Job List - Control HISResponsibility Center Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 4292224588 - Action 340545597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 73791062">
           <source>Print Finishing Message</source>
@@ -30747,11 +30825,41 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobTeamSetup - Field HISResource Group Name - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1458639967 - Field 3404006179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+        <trans-unit id="TableExtension 1458639967 - Field 2603324097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+          <source>Completed</source>
+          <target>Abgeschlossen</target>
+          <note from="Developer" annotates="general" priority="2">Abgeschlossen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISCompleted - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1458639967 - Field 1193992600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+          <source>Expected Siren Count</source>
+          <target>Erwartete Sirenenanzahl</target>
+          <note from="Developer" annotates="general" priority="2">Erwartete Sirenenanzahl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISExpected Siren Count - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1458639967 - Field 3706845029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
           <source>Expected total order value</source>
           <target>Erwartete Gesamtauftragssumme</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field Expected total order value - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISExpected total order value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1458639967 - Field 1436971336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+          <source>Order Receipt Date HP</source>
+          <target>Auftragseingangsdatum HP</target>
+          <note from="Developer" annotates="general" priority="2">Auftragseingangsdatum HP</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISOrder Receipt Date HP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1458639967 - Field 979883160 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+          <source>Order Type HP</source>
+          <target>Auftragsart HP</target>
+          <note from="Developer" annotates="general" priority="2">Auftragsart HP</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISOrder Type HP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1458639967 - Field 2642683636 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+          <source>Responsibility Unit</source>
+          <target>Zuständigkeitseinheit</target>
+          <note from="Developer" annotates="general" priority="2">Zuständigkeitseinheit</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISResponsibility Center Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 940607451 - Field 698918230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3267171589">
           <source>Total gross weight</source>
