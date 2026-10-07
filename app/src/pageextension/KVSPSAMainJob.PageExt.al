@@ -7,7 +7,7 @@ pageextension 50325 "HISKVSPSAMain Job" extends "KVSPSAMain Job"
             group(HIS)
             {
                 Caption = 'HIS';
-                field("HISExpected total order value"; Rec."HISExpected total order value")
+                field("HISExpected total order value"; Rec."Expected total order value")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Displays the expected total order value.';
