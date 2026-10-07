@@ -30825,6 +30825,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobTeamSetup - Field HISResource Group Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1458639967 - Field 3404006179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
+          <source>Expected total order value</source>
+          <target>Erwartete Gesamtauftragssumme</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field Expected total order value - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1458639967 - Field 2603324097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
           <source>Completed</source>
           <target>Abgeschlossen</target>
@@ -30836,12 +30842,6 @@
           <target>Erwartete Sirenenanzahl</target>
           <note from="Developer" annotates="general" priority="2">Erwartete Sirenenanzahl</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISExpected Siren Count - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1458639967 - Field 3706845029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
-          <source>Expected total order value</source>
-          <target>Erwartete Gesamtauftragssumme</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAMainJobHeader - Field HISExpected total order value - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1458639967 - Field 1436971336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1986031409">
           <source>Order Receipt Date HP</source>
