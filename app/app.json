@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.5.3.83",
+  "version": "25.5.3.84",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -103,9 +103,9 @@
     },
     {
       "id": "9dab35c4-2f17-4b11-8664-a98b32319cde",
-      "name": "SIEVERS XRechnung",
+      "name": "SIEVERS E-Rechnung",
       "publisher": "SIEVERS-GROUP",
-      "version": "25.0.0.82"
+      "version": "25.0.0.147"
     },
     {
       "id": "afea8649-f294-4f48-8c27-6b8a0dcd1337",

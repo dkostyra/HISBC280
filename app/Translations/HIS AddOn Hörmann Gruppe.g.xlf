@@ -21138,6 +21138,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Action HISSplitLineByDirectUnitCost - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB1 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 742530760 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3831071474">
+          <source>DB2 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudget - Control HISDB2Pct - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1547567962 - Action 3891717007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2619462216">
           <source>Job Budget Addition Entry</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21157,6 +21197,86 @@
           <source>Modified by Username</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISModifiedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB1 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>DB2 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISDB2Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB1 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3961803826 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4062527648">
+          <source>DB2 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetList - Control HISDB2Pct - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1908589051 - Control 2745669365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 106309053">
           <source>Transfer Orders</source>
@@ -21343,6 +21463,86 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPostedJobShipmentList - Action HISPrintShipment - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB1 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3921460511 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2589152537">
+          <source>DB2 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPBudgetLines - Control HISDB2Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB1 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1138527724 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 468843422">
+          <source>DB2 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLines - Control HISDB2Pct - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 252783617 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
           <source>Insert PSP Template for Steps</source>
           <note from="Developer" annotates="general" priority="2">PSP Vorlage für Teilaktivitäten einfügen</note>
@@ -21387,6 +21587,46 @@
           <source>Job Reporting</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISJobReporting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB1 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>DB2 %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Control HISDB2Pct - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1116713876 - Action 3077035730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1065482822">
           <source>Create Travel Account</source>
