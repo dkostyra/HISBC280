@@ -159,6 +159,14 @@ tabledata "KVSPSA Job Budget Entry" = rm;
         CalculateAdditionsInPSAJobPSPLine(Rec);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterInsertEvent, '', false, false)]
+    local procedure UpdateJobDB1DB2AfterInsertPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine)
+    begin
+        if Rec.IsTemporary then
+            exit;
+        UpdateJobContribMargin(Rec."Job No.");
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine)
     begin
@@ -177,6 +185,52 @@ tabledata "KVSPSA Job Budget Entry" = rm;
             // End Fix Problem 2
             CalculateAdditionsInPSAJobPSPLine(Rec);
         JobStatusBudgetModifCheck.CheckUserPermissionBeforeModificationPSPLine(Rec, xRec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
+    local procedure UpdateJobDB1DB2AfterModifyPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine)
+    begin
+        if Rec.IsTemporary then
+            exit;
+        UpdateJobContribMargin(Rec."Job No.");
+        if xRec."Job No." <> Rec."Job No." then
+            UpdateJobContribMargin(xRec."Job No.");
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterDeleteEvent, '', false, false)]
+    local procedure UpdateJobDB1DB2AfterDeletePSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine)
+    begin
+        if Rec.IsTemporary then
+            exit;
+        UpdateJobContribMargin(Rec."Job No.");
+    end;
+
+    local procedure UpdateJobContribMargin(JobNo: Code[20])
+    var
+        Job: Record Job;
+        PSPLine: Record KVSPSAJobPSPLine;
+        TotalPriceLCY: Decimal;
+        TotalCostOhL1LCY: Decimal;
+        TotalCostOhL2LCY: Decimal;
+    begin
+        if JobNo = '' then
+            exit;
+        if not Job.Get(JobNo) then
+            exit;
+
+        PSPLine.SetRange("Job No.", JobNo);
+        PSPLine.SetRange(Active, true);
+        PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
+        if PSPLine.FindSet(false) then
+            repeat
+                TotalPriceLCY += PSPLine."Total Price (LCY)";
+                TotalCostOhL1LCY += PSPLine.HISPSPTotalCostWithOhL1LCY;
+                TotalCostOhL2LCY += PSPLine.HISPSPTotalCostWithOhL2LCY;
+            until PSPLine.Next() = 0;
+
+        Job.HISDB1 := TotalPriceLCY - TotalCostOhL1LCY;
+        Job.HISDB2 := TotalPriceLCY - TotalCostOhL2LCY;
+        Job.Modify(false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", OnAfterDeleteEvent, '', false, false)]
