@@ -4,7 +4,7 @@ pageextension 50326 "HISKVSPSAMain Job List" extends "KVSPSAMain Job List"
     {
         addlast(RepeaterControl)
         {
-            field("HISExpected total order value"; Rec."HISExpected total order value")
+            field("HISExpected total order value"; Rec."Expected total order value")
             {
                 ApplicationArea = All;
                 ToolTip = 'Displays the expected total order value.';
