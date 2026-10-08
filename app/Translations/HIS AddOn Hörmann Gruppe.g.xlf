@@ -8273,6 +8273,441 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISPostJobShipmentPalletLine - Field Weight - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2190838415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3428747134 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activity Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Activity Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1342709268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Actual Profit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Actual Profit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1729904005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Actual Profit Percent</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Actual Profit Percent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1575675249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Administration Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetAdministrOhLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2968857893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Interest Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetInterestOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1151610854 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetOverheadLevel1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2070691731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Overhead Level 2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetOverheadLevel2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 298179562 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Risk Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetRiskOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1631405591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Sales Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetSalesOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4053214830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Total Cost including Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetTotalCostWithOhL1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2304732475 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Total Cost including Overhead Level 1+2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field BudgetTotalCostWithOhL2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1374785065 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calc. Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Calc. Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4219058888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Commitment (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3626089233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commitment with Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field CommitmentWithOHLvl1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1442069024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commitment with Overhead Level 2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field CommitmentWithOHLvl2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3209388598 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Administration Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCAdministrationOhLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1858800669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Interest Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCInterestOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2406895198 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCOverheadLevel1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1029578155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Overhead Level 2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCOverheadLevel2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1818443746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Risk Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCRiskOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4203401439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Sales Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCSalesOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1103365670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Total Cost including Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCTotalCostWithOhL1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 580132051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Total Cost including Overhead Level 1+2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field FCTotalCostWithOhL2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2742488763 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inv. Qty. post. Inv. Ledger</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Inv. Qty. post. Inv. Ledger - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4223881937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoicing Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Invoicing Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2993878737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is Sum Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Is Sum Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1409993883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is Work Package</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Is Work Package - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4057581473 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Progress %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Job Progress % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2659377714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified At</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Last Modified At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1338321623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Discount Amount (ICY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Line Discount Amount (ICY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2166229964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Discount Amount (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Line Discount Amount (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 534515599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Outstanding Sales Total Price</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Outstanding Sales Total Price - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 832869708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Progress %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Posting Progress % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2054900736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Progress incl. Commit.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Posting Progress incl. Commit. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 795652498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Profit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 309263357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profit %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Profit % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4249174880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Administration Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPAdministrationOhLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 397626055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Interest Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPInterestOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 572730120 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPOverheadLevel1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2597056857 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Overhead Level 2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPOverheadLevel2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1774082676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Risk Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPRiskOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2360721669 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Sales Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPSalesOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 561527200 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Total Cost including Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPTotalCostWithOhL1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2745547409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Total Cost including Overheads Level 1+2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field PSPTotalCostWithOhL2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1546883819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. (Job Budget)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Qty. (Job Budget) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 535685944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. IC Obligo (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Qty. IC Obligo (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 183394834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. post. Inv. Ledger</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Qty. post. Inv. Ledger - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1126521962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field QuantityFC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2163762700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sale - Discount Amount (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sale - Discount Amount (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1243482061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sale - Line Amount (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sale - Line Amount (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1388780324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sale - Total Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sale - Total Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2159183554 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sale - Total Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sale - Total Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1545855984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sale Quantity (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sale Quantity (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3831777215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Invoice Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sales Invoice Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4155931622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sales Order Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 254164035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order Outstd. Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sales Order Outstd. Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2943537618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Quote Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Sales Quote Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1634222852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Stock Liability (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1201337306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Time Commitment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Time Commitment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4139214438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Time Cost Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Time Cost Commitment (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2829365347 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost (Act. + Pl.)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Cost (Act. + Pl.) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3775840205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost (Budget LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Cost (Budget LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4172042866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2056462311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price (Budget LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Price (Budget LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3484547567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price (ICY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Price (ICY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3243911172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1298893958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price IC Obligo (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Total Price IC Obligo (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 4042097118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Total Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field TotalCostLCYFC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 478049462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Totaling</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Totaling - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2840798680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast Total Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field TotalPriceLCYFC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 93089445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Invoicing Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Usage Invoicing Qty. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3078704926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Quantity (Base)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Usage Quantity (Base) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1313920469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Total Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Usage Total Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1891373207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Total Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Usage Total Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 3682654654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Administration Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageAdministrationOhLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1146878709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Interest Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageInterestOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 1679374326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageOverheadLevel1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 440577379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Overhead Level 2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageOverheadLevel2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2405285498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Risk Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageRiskOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2490011431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Sales Overhead (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageSalesOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 53031710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Total Cost including Overhead Level 1 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageTotalCostWithOhL1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2186774635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Total Cost including Overhead Level 1+2 (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field UsageTotalCostWithOhL2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 168280787 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variance Qty</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Variance Qty - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2190838415 - Field 2354772648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variance Total Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISReducedPSPBuffer - Field Variance Total Cost - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2055923062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ref. Unit Posting Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11032,6 +11467,21 @@
           <source>Do you want to keep then existing Shipping Address?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseQuotePage - Method ClearFieldsOnValidateShippingOption - NamedType KeepShippingAddressQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - NamedType 2081532769" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Loading WBS values...</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - NamedType LoadingMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 2167364874 - NamedType 586611724" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to copy the values from the budget lines?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method CopyFromBudget - NamedType TransferBudgetValuesQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 1916830631 - NamedType 3805179781" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no WBS marked as Origin Budget for this Project.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method OpenOriginBudget - NamedType NoOriginWBSBudgetErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 527437368 - Method 3846489074 - NamedType 843997846" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please assign Field %1.</source>
@@ -16223,6 +16673,946 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISQuantityEnter - NamedType InputLabel</note>
         </trans-unit>
+        <trans-unit id="Page 732583310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project WBS Header (Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Control 441825230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Control Distribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Control 1450094168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Billing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Control Invoicing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Control 2911013583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Control PSPLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Control 3108867665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Line Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Control PSATextLinesFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2751713006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Line List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action BudgetLinesList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2795848712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budgeted Resources</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action BudgetResources - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3324780168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Documents</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3250864272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Account Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action JobAccountEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2000884599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget vs. Actual</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action JobBudgetActualComparison - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2031343957 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start the project Gantt viewer.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action KVSPSAProjectGanttViewer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2031343957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Gantt viewer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action KVSPSAProjectGanttViewer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3062656326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS &amp; Budget Resource Planning</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPAndBudgetResourcePlanning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 462963509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Scheduling</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPScheduling - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 163607787 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Incl. Budget View</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPwithbudgetview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 609544412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action RollingPlanning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3049405228 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Origin Budget</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action OpenOrigin - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 534786556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast View</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPForecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 708553073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast Budget View</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPForecastWithBudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 25045106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast Budget View (Open Work Packages)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPForecastWithBudgetOpenLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 84074407 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Statistics</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Statistics - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1393024268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>(Advance) Payment Plans</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action AdvancePaymentPlans - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1171609771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Amount vs. Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSA_CompareSalesPlanAmt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1294022350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSA_CreatePayPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 4077542608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSA_ShowPmtPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1392988876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Documents</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CreateDocuments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2488718597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Project Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CreateJobShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1089763273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Project Vendor Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CreateJobVendorShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3075327036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Purchase Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CreatePurchaseDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3633720517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Sales Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CreateSalesDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2960937900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Transfer Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CreateTransferDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1569815859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Project Account Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CalcJobAccountEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3418051646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Predecessors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CalculatePrecursors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 138647025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IC Definition</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action ICDefinition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 123028139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renumber Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action RenumberLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 20228117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy from Budget</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action TransferCostfrombudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3139585512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Totals and Amounts Not Invoiced</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action UpdateTotalsandAmountsNotInvoiced - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 801648334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action PSPFunctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2233388297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign Position Nos.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CarryOutPositionNumbering - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3179172674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy WBS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CopyPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3179172674 - Method 1377591017 - NamedType 959188618" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 has not been set up, for example, by clicking the Description field.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = TableCaption()</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CopyPSP - Method OnAction - NamedType NotInsertedErr</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3903278453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert New Template</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action InsertNewTemplate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 694048328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Category_Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 278110413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Category_New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reports</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Category_Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert PSP Template for Steps</source>
+          <note from="Developer" annotates="general" priority="2">PSP Vorlage für Teilaktivitäten einfügen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action HISCreatePSPLinesFromSteps - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Reporting</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action HISJobReporting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 1002420131 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action Print - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2722334044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Planner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action ResourcePlanner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Control 1823060975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Control CommitmentLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Control 950059305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Control StockLiability - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1393024268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>(Advance) Payment Plans</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action AdvancePaymentPlans - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1171609771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Amount vs. Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PSA_CompareSalesPlanAmt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1294022350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PSA_CreatePayPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2605493539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Project Milestone Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PSA_CreatePayPlanMilestoneLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 4127622172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Milestone Definition</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PSA_MilestoneLinks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 4077542608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PSA_ShowPmtPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 3138414051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Indentation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action ClearIndenationFromLinesAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 3619064233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Delete Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 452855074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode Block</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action ExplodeBlock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1032360289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode BOM</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action ExplodeBOM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1472227403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Dates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action ChangeDates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2910671017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Values from Distr. for marked Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action TransferValuesFromDistribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1201129692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Total Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action UpdateJobBudgetEntriesTotalCost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 4092956569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reads the usage, commitment, sales and budget values of all WBS lines again, e.g. after documents were posted or created.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action HISRefreshValues - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 4092956569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh Values</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action HISRefreshValues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Handyman Export Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action HISResetHandymanStatusExported - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Related</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1751549124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action BudgetLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimensions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 784839428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Distribution Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1499273057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Formula Calculation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action FormulaCalculation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 4201773078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>History</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action History - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 433560644 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earned Value Analysis</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action EarnedValueAnalysis - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2991577828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earned Value History</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action EarnedValueHistory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 826761832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interaction Log Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action InteractionLogEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 493694581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the list of Bank Accounts which will be used for business transactions related to this line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action JobBankAccounts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 493694581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Bank Accounts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action JobBankAccounts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 1827014812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Predecessors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PreCursorsAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 3433334823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Doc. Project Budget Change Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action SalesDocJobBudgetChangingLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 704058118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skills</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Skills - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2087658450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Successors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Successor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2839050074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Texts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2622108296 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beginning Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action BeginningText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2618466334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action EndingText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2295689151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Info</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action WorkPackageInfo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 121357209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Move Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action MoveLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 4137051400 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 869849068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create User Task</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action KVSPSACreateNewUserTask - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2273534946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert New Line Below</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action NewLineAfter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2901303205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action NewLineBefore - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2675496269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2722334044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Planner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action ResourcePlanner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2518962754 - Action 2173297720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPLineListPart - Action PSPWorkPackageCard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Lines Incl. Budget Lines (Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Method 1547678658 - NamedType 858049899" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You need to reopen the %1 page for customizations to take effect.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Current Page Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Method ThrowReopenPageError - NamedType ReopenPageMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 1823060975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control CommitmentLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 950059305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock Commitment (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control StockLiability - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Line Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 638556122 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Info</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control KVSPSAJobPSPInfo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 3919422803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Line Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control KVSPSATextLinesFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimensions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1499273057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Formula Calculation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action FormulaCalculation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 826761832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interaction Log Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action InteractionLogEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 493694581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the list of Bank Accounts which will be used for business transactions related to this line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action JobBankAccounts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 493694581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Bank Accounts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action JobBankAccounts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4106336951 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Planning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 784839428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Distribution Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2134626459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period Filters</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action OpenPeriodFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1026196716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast View</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSP Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4105420616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast Budget View</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSP Forecast w. Budget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1894290863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast Budget View (Open Work Packages)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSP Forecast w. Budget Open Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4168321042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Predecessors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PreCursors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2173297720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSPWorkPackageCard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3433334823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Doc. Project Budget Change Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action SalesDocJobBudgetChangingLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 704058118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skills</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Skills - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2087658450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Successors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Successor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2839050074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Texts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1959855458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beginning Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CallBeginningText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1095946532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CallEndingText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2295689151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Info</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action WorkPackageInfo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1393024268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>(Advance) Payment Plans</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action AdvancePaymentPlans - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1171609771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Amount vs. Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSA_CompareSalesPlanAmt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1294022350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSA_CreatePayPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2605493539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Project Milestone Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSA_CreatePayPlanMilestoneLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4127622172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Milestone Definition</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSA_MilestoneLinks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4077542608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSA_ShowPmtPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1392988876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Documents</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CreateDocuments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2488718597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Project Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CreateJobShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1089763273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Project Vendor Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CreateJobVendorShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3075327036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Purchase Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CreatePurchaseDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3633720517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Sales Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CreateSalesDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2960937900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Transfer Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CreateTransferDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3619064233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Delete Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1569815859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Project Account Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CalcJobAccountEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3418051646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Predecessors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CalculatePrecursors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1472227403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Dates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ChangeDates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4092956569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reads the usage, commitment, sales and budget values of all WBS lines again, e.g. after documents were posted or created.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISRefreshValues - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4092956569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh Values</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISRefreshValues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 138647025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IC Definition</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ICDefinition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 123028139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renumber Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action RenumberLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 20228117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy from Budget</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action TransferCostfrombudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4129345514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Totals and Unbilled Work</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action UpdateSumsnotinvoicedAmounts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert PSP Template for Steps</source>
+          <note from="Developer" annotates="general" priority="2">PSP Vorlage für Teilaktivitäten einfügen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISCreatePSPLinesFromSteps - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 45439179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EPlan Stückliste Import</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISEPlanBOMImport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3545464831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export To Handyman</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISExportToHandyman - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3545464831 - Method 1377591017 - NamedType 2297568568" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Lines exported to Handyman</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3545464831 - Method 1377591017 - NamedType 402576527" size-unit="char" translate="yes" xml:space="preserve">
+          <source>None or not all PSP Lines could be exported, because the Order No %1 is longer than 20.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPNotExportedLabel</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Handyman Export Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISResetHandymanStatusExported - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 869849068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create User Task</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action KVSPSACreateNewUserTask - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 801648334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSPFunctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2751713006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Line List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action BudgetLinesList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2795848712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budgeted Resources</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action BudgetResources - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2233388297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign Position Nos.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CarryOutPositionNumbering - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3138414051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Indentation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ClearIndenationFromLinesAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3179172674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy WBS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action CopyPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3324780168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Documents</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 452855074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode Block</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ExplodeBlock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1032360289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode BOM</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ExplodeBOM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3903278453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert New Template</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action InsertNewTemplate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2000884599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget vs. Actual</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action JobBudgetActualComparison - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 121357209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Move Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action MoveLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2273534946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert New Line Below</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action NewLineAfter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2901303205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action NewLineBefore - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 462963509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Scheduling</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action PSPScheduling - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2722334044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Planner</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ResourcePlanner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 84074407 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Statistics</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Statistics - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1201129692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Total Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action UpdateJobBudgetEntriesTotalCost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2910671017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Values from Distr. for marked Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action TransferValuesFromDistribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2853913983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Category_Distribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 694048328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Category_Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 278110413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Category_New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reports</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Category_Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3893114503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Costs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISJobCosts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 3893114503 - Method 1377591017 - NamedType 3875280313" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No PSP Header exists for Job %1.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISJobCosts - Method OnAction - NamedType HISNoPSPFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Reporting</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISJobReporting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 1002420131 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action Print - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2055923062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ref. Unit Posting Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20003,6 +21393,66 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Query HISPSPLinesPostedJTLE - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Query 127756269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Job Budget Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPBudgetEntry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 2311090262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Budget Entry Overheads</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPBudgetEntryAdd - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 858268232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Budget Line Calculation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPBudgetLineCalc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 2813030476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS IC Obligo Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPICObligo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 1979099388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Job Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPJobLedger - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 841978255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Job Ledger Entry Overheads</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPJobLedgerEntryAdd - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 3870482041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Posted Invoice Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPPostedInvLedger - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 71392068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Purchase Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPPurchLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 3420282160 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Sales Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPSalesLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 412833087 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Stock Commitment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPStockLiability - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 255563420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Stock Commitment (Usage)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPStockLiabilityUsage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 193794214 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced WBS Time Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISRedPSPTimeLedger - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Query 1581360693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Values for Budget Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20873,6 +22323,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISJobCosts - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 1959334551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>Opens the WBS without recalculating it. The values are read in a few grouped queries when the page is opened.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 1959334551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>WBS (Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 4009908022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>Opens the WBS incl. budget view without recalculating the WBS. The values are read in a few grouped queries when the page is opened.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSPWithBudget - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 4009908022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>WBS Incl. Budget View (Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSPWithBudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 2065647635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>Opens the WBS incl. budget view with the open work packages without recalculating the WBS.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSPWithBudgetOpenWP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 2065647635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>WBS Incl. Budget (Open WPs, Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSPWithBudgetOpenWP - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2848117283 - Control 3901074274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Advance Balance</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20933,6 +22413,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HIS_GuaranteeStatements - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 4009908022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>Opens the WBS incl. budget view without recalculating the WBS. The values are read in a few grouped queries when the page is opened.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISReducedPSPWithBudget - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 4009908022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>WBS Incl. Budget View (Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISReducedPSPWithBudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 2065647635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>Opens the WBS incl. budget view with the open work packages without recalculating the WBS.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISReducedPSPWithBudgetOpenWP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 2065647635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>WBS Incl. Budget (Open WPs, Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISReducedPSPWithBudgetOpenWP - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 554754129 - Action 2556612581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
           <source>Copy multiple Jobs</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20987,6 +22487,16 @@
           <source>No. of Records in Filter %1: %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISRecordCount - Method OnAction - NamedType NoOfRecordsMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 1959334551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>Opens the WBS without recalculating it. The values are read in a few grouped queries when the page is opened.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISReducedPSP - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 1959334551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>WBS (Reduced)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISReducedPSP - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 554754129 - Control 1438015207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
           <source>Posted Sales Adv. Total</source>
