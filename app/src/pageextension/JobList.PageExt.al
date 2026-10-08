@@ -458,6 +458,66 @@ pageextension 50038 HISJobList extends "Job List"
         {
             actionref(HISForecastCreationBatchPromoted; HISForecastCreationBatch) { }
         }
+        // HOER83-101
+        addafter("KVSPSA PSP")
+        {
+            action(HISReducedPSP)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS (Reduced)';
+                Image = ResourcePlanning;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS without recalculating it. The values are read in a few grouped queries when the page is opened.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowReducedPSP(Rec);
+                end;
+            }
+        }
+        addafter("KVSPSA PSPWithBudgetOpenWorkPackage")
+        {
+            action(HISReducedPSPWithBudget)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS Incl. Budget View (Reduced)';
+                Image = ProdBOMMatrixPerVersion;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS incl. budget view without recalculating the WBS. The values are read in a few grouped queries when the page is opened.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowReducedPSPWithBudget(Rec, false);
+                end;
+            }
+            action(HISReducedPSPWithBudgetOpenWP)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS Incl. Budget (Open WPs, Reduced)';
+                Image = ProdBOMMatrixPerVersion;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS incl. budget view with the open work packages without recalculating the WBS.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowReducedPSPWithBudget(Rec, true);
+                end;
+            }
+        }
+        addafter("KVSPSA PSP_Promoted")
+        {
+            actionref(HISReducedPSP_Promoted; HISReducedPSP) { }
+        }
+        addafter("KVSPSA PSPWithBudget_Promoted")
+        {
+            actionref(HISReducedPSPWithBudget_Promoted; HISReducedPSPWithBudget) { }
+        }
         addlast(Category_Report)
         {
             actionref(HISJobCosts_Promoted; HISJobCosts) { }
