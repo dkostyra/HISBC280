@@ -1,4 +1,4 @@
-query 50382 HISRedPSPSalesLine
+query 50005 HISRedPSPSalesLine
 {
     Caption = 'Reduced WBS Sales Lines';
     Description = 'HOER83-101';

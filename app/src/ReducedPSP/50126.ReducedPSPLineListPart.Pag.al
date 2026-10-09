@@ -1,7 +1,7 @@
 // HOER83-101: Copy of page 5025874 KVSPSAJobPSPLineListPart (KUMAVISION project 25.6, branch Hoermann-25.5) including the
 // HIS page extension 50187 HISKVSPSAJobPSPLineListPart. The FlowFields of the WBS line are not shown directly, their values come
 // from HISReducedPSPMgt, see HISReducedPSPWithBudget. Used by HISReducedPSPHeader.
-page 50381 HISReducedPSPLineListPart
+page 50126 HISReducedPSPLineListPart
 {
     ApplicationArea = All;
     AutoSplitKey = true;

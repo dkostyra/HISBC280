@@ -1,4 +1,4 @@
-table 50380 HISReducedPSPBuffer
+table 50107 HISReducedPSPBuffer
 {
     Caption = 'Reduced WBS Buffer';
     Description = 'HOER83-101: in-memory values per WBS line for the reduced WBS pages';

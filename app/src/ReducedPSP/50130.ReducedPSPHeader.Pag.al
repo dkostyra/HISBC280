@@ -1,6 +1,6 @@
 // HOER83-101: Copy of page 5026270 KVSPSAJobPSPHeader (KUMAVISION project 25.6, branch Hoermann-25.5) including the HIS page
 // extension 50257 HISKVSPSAJobHeader. Shows the WBS lines in HISReducedPSPLineListPart and is opened without recalculating the WBS.
-page 50382 HISReducedPSPHeader
+page 50130 HISReducedPSPHeader
 {
     ApplicationArea = All;
     Caption = 'Project WBS Header (Reduced)';

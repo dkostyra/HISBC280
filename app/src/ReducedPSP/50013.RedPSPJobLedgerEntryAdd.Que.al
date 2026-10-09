@@ -1,20 +1,22 @@
-query 50389 HISRedPSPBudgetEntryAdd
+query 50013 HISRedPSPJobLedgerEntryAdd
 {
-    Caption = 'Reduced WBS Budget Entry Overheads';
+    Caption = 'Reduced WBS Job Ledger Entry Overheads';
     Description = 'HOER83-101';
     QueryType = Normal;
     DataAccessIntent = ReadOnly;
 
     elements
     {
-        dataitem(JobBudgetEntryAdd; HISJobBudgetEntryAdd)
+        dataitem(JobLedgerEntryAdd; HISJobLedgerEntryAdd)
         {
-            DataItemTableFilter = SalesBudget = const(false);
+            DataItemTableFilter = EntryType = const(Usage), ADVDepositCode = const('');
 
             filter(Job_No; JobNo) { }
-            filter(Job_Budget_Name; JobBudgetName) { }
-            filter(Version_No; VersionNo) { }
-            column(PSP_Line_No; PSPLineNo) { }
+            filter(Posting_Date; PostingDate) { }
+            column(Work_Package_Code; WorkPackageCode) { }
+            column(Phase_Code; PhaseCode) { }
+            column(Task_Code; TaskCode) { }
+            column(Step_Code; StepCode) { }
             column(Overhead_Level_1_LCY; OverheadLevel1LCY) { Method = Sum; }
             column(Overhead_Level_2_LCY; OverheadLevel2LCY) { Method = Sum; }
             column(Administration_Overhead_LCY; AdministrationOverheadLCY) { Method = Sum; }

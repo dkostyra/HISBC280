@@ -1,4 +1,4 @@
-codeunit 50380 HISReducedPSPMgt
+codeunit 50183 HISReducedPSPMgt
 {
     // HOER83-101: Calculates the values of all WBS lines of one WBS version with a few grouped queries and keeps them in memory.
     // An instance is held as a global variable by the reduced WBS pages. The formulas follow the FlowFields of KVSPSAJobPSPLine

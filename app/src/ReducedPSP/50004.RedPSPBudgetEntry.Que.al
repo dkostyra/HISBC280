@@ -1,4 +1,4 @@
-query 50381 HISRedPSPBudgetEntry
+query 50004 HISRedPSPBudgetEntry
 {
     Caption = 'Reduced WBS Job Budget Entries';
     Description = 'HOER83-101';
