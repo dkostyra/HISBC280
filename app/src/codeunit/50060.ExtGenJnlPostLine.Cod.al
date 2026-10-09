@@ -20,6 +20,8 @@ codeunit 50060 HISExtGenJnlPostLine
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeInitGenJnlLineAmountFieldsFromTotalPurchLine, '', false, false)]
     local procedure "Purch.-Post_OnBeforeInitGenJnlLineAmountFieldsFromTotalPurchLine"(var GenJnlLine: Record "Gen. Journal Line"; var PurchHeader: Record "Purchase Header"; var TotalPurchLine2: Record "Purchase Line"; var TotalPurchLineLCY2: Record "Purchase Line"; var IsHandled: Boolean)
     begin
+        if PurchHeader.HISRemainingPmtDiscPossible = 0 then
+            exit;
         GenJnlLine."HISRemainingPmt Disc. Possible" := PurchHeader.HISRemainingPmtDiscPossible;
     end;
 
@@ -38,7 +40,8 @@ codeunit 50060 HISExtGenJnlPostLine
             ApplyStandardSign(
                 GenJournalLine."HISRemainingPmt Disc. Possible",
                 VendorLedgerEntry."Remaining Pmt. Disc. Possible");
-
+        if CustomRemainingPmtDisc = 0 then
+            exit;
         VendorLedgerEntry."Remaining Pmt. Disc. Possible" :=
             CustomRemainingPmtDisc;
     end;

@@ -72,6 +72,8 @@ codeunit 50076 HISExtPurchPost
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Post Invoice Events", OnPostLedgerEntryOnBeforeGenJnlPostLine, '', false, false)]
     local procedure FillRemaingPmtDiscPossibleBeforePostVendorEntry(var GenJnlLine: Record "Gen. Journal Line"; var PurchHeader: Record "Purchase Header"; var TotalPurchLine: Record "Purchase Line"; var TotalPurchLineLCY: Record "Purchase Line"; PreviewMode: Boolean)
     begin
+        if Purchheader.HISRemainingPmtDiscPossible = 0 then
+            exit;
         GenJnlLine."HISRemainingPmt Disc. Possible" := PurchHeader.HISRemainingPmtDiscPossible;
     end;
 
