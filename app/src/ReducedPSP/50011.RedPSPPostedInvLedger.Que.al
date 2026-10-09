@@ -1,4 +1,4 @@
-query 50388 HISRedPSPPostedInvLedger
+query 50011 HISRedPSPPostedInvLedger
 {
     Caption = 'Reduced WBS Posted Invoice Ledger Entries';
     Description = 'HOER83-101';

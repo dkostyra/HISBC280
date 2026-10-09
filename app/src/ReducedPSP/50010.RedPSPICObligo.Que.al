@@ -1,4 +1,4 @@
-query 50387 HISRedPSPICObligo
+query 50010 HISRedPSPICObligo
 {
     Caption = 'Reduced WBS IC Obligo Lines';
     Description = 'HOER83-101';

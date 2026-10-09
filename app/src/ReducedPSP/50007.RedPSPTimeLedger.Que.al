@@ -1,4 +1,4 @@
-query 50384 HISRedPSPTimeLedger
+query 50007 HISRedPSPTimeLedger
 {
     Caption = 'Reduced WBS Time Ledger Entries';
     Description = 'HOER83-101';

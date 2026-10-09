@@ -1,4 +1,4 @@
-query 50386 HISRedPSPStockLiabilityUsage
+query 50009 HISRedPSPStockLiabilityUsage
 {
     Caption = 'Reduced WBS Stock Commitment (Usage)';
     Description = 'HOER83-101: value entries with usage entry whose source value entry has a job, see CalcStockLiability on KVSPSAJobPSPLine';

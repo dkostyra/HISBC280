@@ -2,7 +2,7 @@
 // HIS page extension 50223 HISKVSPSAPSPLineswithBudget. The FlowFields of the WBS line are not shown directly, their values come
 // from HISReducedPSPMgt, which reads them with a few grouped queries when the page is opened. The page is opened without
 // recalculating the WBS (CalculatePSPLines), the sum lines are calculated in memory.
-page 50380 HISReducedPSPWithBudget
+page 50120 HISReducedPSPWithBudget
 {
     ApplicationArea = All;
     AutoSplitKey = true;
