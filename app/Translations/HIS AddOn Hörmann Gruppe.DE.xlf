@@ -18939,6 +18939,234 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISProdOrderCommentFactbox - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 652937477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Budget (without FlowFields)</source>
+          <target>Projektbudget (ohne FlowFields)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Method 3372236453 - NamedType 3905145139" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget lines should only be created for work packages that are not milestones.</source>
+          <target>Budgetzeilen bitte nur für Arbeitspakete anlegen, die nicht als Meilenstein markiert sind.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Method OnInsertRecord - NamedType NoBudgetLinesForMileStoneWorkPackagesErr</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created by Username</source>
+          <target>Erstellt von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Control HISCreatedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Control 2815156665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Modified by Username</source>
+          <target>Geändert von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Control HISModifiedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Control 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Type</source>
+          <target>Budgetart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Control Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <target>Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 917043945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Type &amp; No.</source>
+          <target>Art + Nr. ändern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ChangeTypeNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 1701855607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Work Package</source>
+          <target>Arbeitspaket wechseln</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ChangeWorkPackage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3461509312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Work Package Multiple</source>
+          <target>Arbeitspaket wechseln (für markierte)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ChangeWorkPackageMulti - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 1532773683 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode Assembly BOM</source>
+          <target>Montagestücklisten entfalten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ExplodeAssemblyBOM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 119942189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Split Line by Direct Unit Cost</source>
+          <target>Zeile bzgl. EK-Preis aufteilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action HISKVSSplitLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 2835298518 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Search for Attributes</source>
+          <target>Attributsuche</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action SearchByAttributes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3207829978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Sorting</source>
+          <target>Standardsortierung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action SetDefaultKey - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 227665064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Split Line</source>
+          <target>Zeile aufteilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action SplitLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 2912077235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Values from Distribution Entries</source>
+          <target>Werte aus Verteilungsposten übertragen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action TransferDistributionValues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 1201129692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Total Cost</source>
+          <target>Projektbudgetposten Einstandspreise aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action UpdateJobBudgetEntriesTotalCost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Related</source>
+          <target>Zugehörig</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Card</source>
+          <target>Karte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimensions</source>
+          <target>Dimensionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 472796716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution Entries</source>
+          <target>Verteilungsposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action DistributionEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 4201773078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>History</source>
+          <target>Historie</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action History - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 433560644 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earned Value Analysis</source>
+          <target>Earned Value Analyse</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action EarnedValueAnalysis - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 2991577828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earned Value History</source>
+          <target>Earned Value Historie</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action EarnedValueHistory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3035192297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Availability By</source>
+          <target>Artikelverfügbarkeit nach</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Item Availability by - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 2882465090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Low-Level Code</source>
+          <target>Stücklistenebene</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action BOM Level - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 1607332253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event</source>
+          <target>Ereignis</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ItemAvailabilityByEvent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3738078390 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location</source>
+          <target>Lagerort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ItemAvailabilityByLocation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3278026614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period</source>
+          <target>Periode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ItemAvailabilityByPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 4187750252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure</source>
+          <target>Einheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ItemAvailabilityByUnitOfMeasure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 4037909932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant</source>
+          <target>Variante</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ItemAvailabilityByVariant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 4230226825 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lot</source>
+          <target>Charge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Lot - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 493694581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the list of Bank Accounts which will be used for business transactions related to this line.</source>
+          <target>Öffnet die Liste der Bankkonten, welche für Geschäftsvorgänge dieser Zeile verwendet werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action JobBankAccounts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 493694581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Bank Accounts</source>
+          <target>Projektbankkonten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action JobBankAccounts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3937765457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Find entries in Line Activity...</source>
+          <target>Budgetaufgabe suchen...</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action TodoNavigate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 3504687331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resources</source>
+          <target>Ressourcen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Resources - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 2722334044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Planner</source>
+          <target>Ressourcen Planner</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ResourcePlanner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 578913415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service Package Qty</source>
+          <target>Dienstleistungspaket Mengen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action ResourceQtyValidation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 652937477 - Action 704058118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skills</source>
+          <target>Qualifikationen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPBudgetLinesNoFlowFields - Action Skills - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3918842529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>PSPCheck</source>
           <target>PSP Von-Bis Summenprüfung</target>
@@ -18980,6 +19208,504 @@
           <target>PSP anzeigen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Action HISShowPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Lines Incl. Budget Lines (without FlowFields)</source>
+          <target>PSP-Zeilen mit Budgetzeilen (ohne FlowFields)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Method 1547678658 - NamedType 858049899" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You need to reopen the %1 page for customizations to take effect.</source>
+          <target>Die Seite &apos;%1&apos; muss erneut geöffnet werden, damit die Anpassungen wirksam werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Current Page Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Method ThrowReopenPageError - NamedType ReopenPageMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Lines</source>
+          <target>PSP-Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Line Texts</source>
+          <target>Budgetzeilentexte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Control 638556122 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Info</source>
+          <target>PSP-Info</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Control KVSPSAJobPSPInfo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Control 3919422803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Line Texts</source>
+          <target>PSP-Zeilentexte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Control KVSPSATextLinesFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimensions</source>
+          <target>Dimensionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1499273057 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Formula Calculation</source>
+          <target>Formelberechnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action FormulaCalculation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 826761832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interaction Log Entries</source>
+          <target>Aktivitätenprotokollposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action InteractionLogEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 493694581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the list of Bank Accounts which will be used for business transactions related to this line.</source>
+          <target>Öffnet die Liste der Bankkonten, welche für Geschäftsvorgänge dieser Zeile verwendet werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action JobBankAccounts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 493694581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Bank Accounts</source>
+          <target>Projektbankkonten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action JobBankAccounts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4106336951 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning</source>
+          <target>Planung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Planning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 784839428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution Entries</source>
+          <target>Verteilungsposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Distribution Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2134626459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period Filters</source>
+          <target>Periodenfilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action OpenPeriodFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1026196716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast View</source>
+          <target>PSP-Prognose Ansicht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSP Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4105420616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast Budget View</source>
+          <target>PSP-Prognose Budget Ansicht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSP Forecast w. Budget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1894290863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS-Forecast Budget View (Open Work Packages)</source>
+          <target>PSP-Prognose mit Budget (offene Arbeitspakete)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSP Forecast w. Budget Open Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4168321042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Predecessors</source>
+          <target>Vorgänger</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PreCursors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2173297720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Card</source>
+          <target>Arbeitspaket Karte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSPWorkPackageCard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3433334823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Doc. Project Budget Change Log</source>
+          <target>VK-Beleg - Projektbudget Änd.-Protokoll</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action SalesDocJobBudgetChangingLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 704058118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skills</source>
+          <target>Qualifikationen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Skills - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2087658450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Successors</source>
+          <target>Nachfolger</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Successor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2839050074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Texts</source>
+          <target>Texte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Texts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1959855458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beginning Text</source>
+          <target>Vortext</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CallBeginningText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1095946532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Text</source>
+          <target>Nachtext</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CallEndingText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2295689151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Info</source>
+          <target>Arbeitspaket Info</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action WorkPackageInfo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1393024268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>(Advance) Payment Plans</source>
+          <target>(An)Zahlungspläne</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action AdvancePaymentPlans - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1171609771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Amount vs. Payment Plan</source>
+          <target>Verkaufsbetrag-Zahlungsplan-Vergleich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSA_CompareSalesPlanAmt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1294022350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Payment Plan</source>
+          <target>Zahlungsplan aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSA_CreatePayPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2605493539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Project Milestone Plan</source>
+          <target>Gesamtprojekt-Meilensteinzahlungsplan aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSA_CreatePayPlanMilestoneLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4127622172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Milestone Definition</source>
+          <target>Meilensteindefinition</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSA_MilestoneLinks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4077542608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <target>Zahlungsplan</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSA_ShowPmtPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1392988876 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Documents</source>
+          <target>Belege erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CreateDocuments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2488718597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Project Shipment</source>
+          <target>Projektlieferschein erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CreateJobShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1089763273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Project Vendor Shipment</source>
+          <target>Projektbeistellung erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CreateJobVendorShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3075327036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Purchase Document</source>
+          <target>Einkaufsbelege erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CreatePurchaseDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3633720517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Sales Document</source>
+          <target>Verkaufsbelege erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CreateSalesDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2960937900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Transfer Document</source>
+          <target>Umlagerungsbeleg erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CreateTransferDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3619064233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Line</source>
+          <target>Zeile Löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Delete Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <target>Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1569815859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Project Account Entries</source>
+          <target>Projektkontoposten aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CalcJobAccountEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3418051646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Predecessors</source>
+          <target>Vorgänger berechnen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CalculatePrecursors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1472227403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Dates</source>
+          <target>Datum wechseln</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action ChangeDates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 138647025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IC Definition</source>
+          <target>IC-Zuweisung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action ICDefinition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 123028139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renumber Lines</source>
+          <target>Zeilen neu nummerieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action RenumberLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 20228117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy from Budget</source>
+          <target>Werte aus Budget übertragen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action TransferCostfrombudget - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4129345514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Totals and Unbilled Work</source>
+          <target>Summen und n. abger. Leistungen aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action UpdateSumsnotinvoicedAmounts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert PSP Template for Steps</source>
+          <target>PSP Vorlage für Teilaktivitäten einfügen</target>
+          <note from="Developer" annotates="general" priority="2">PSP Vorlage für Teilaktivitäten einfügen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISCreatePSPLinesFromSteps - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 45439179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EPlan Stückliste Import</source>
+          <target>EPlan Stückliste Import</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISEPlanBOMImport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3545464831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export To Handyman</source>
+          <target>An Handyman exportieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISExportToHandyman - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3545464831 - Method 1377591017 - NamedType 2297568568" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Lines exported to Handyman</source>
+          <target>PSP-Zeilen wurden an Handyman exportiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3545464831 - Method 1377591017 - NamedType 402576527" size-unit="char" translate="yes" xml:space="preserve">
+          <source>None or not all PSP Lines could be exported, because the Order No %1 is longer than 20.</source>
+          <target>Keine oder nicht alle PSP-Zeilen konnten exportiert werden, da die Bestellnummer %1 länger als 20 ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISExportToHandyman - Method OnAction - NamedType PSPNotExportedLabel</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Handyman Export Status</source>
+          <target>Handyman Exportiert Status zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISResetHandymanStatusExported - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 869849068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create User Task</source>
+          <target>Benutzeraufgabe erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action KVSPSACreateNewUserTask - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 801648334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS</source>
+          <target>Projektstrukturplan</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSPFunctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2751713006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Line List</source>
+          <target>Budgetzeilenübersicht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action BudgetLinesList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2795848712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budgeted Resources</source>
+          <target>Budgetierte Ressourcen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action BudgetResources - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2233388297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign Position Nos.</source>
+          <target>Positionen nummerieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CarryOutPositionNumbering - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3138414051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Indentation</source>
+          <target>Einrückung bereinigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action ClearIndenationFromLinesAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3179172674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy WBS</source>
+          <target>PSP kopieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action CopyPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3324780168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Documents</source>
+          <target>Belege</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 452855074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode Block</source>
+          <target>Block Auflösen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action ExplodeBlock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1032360289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode BOM</source>
+          <target>Stückliste entfalten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action ExplodeBOM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3903278453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert New Template</source>
+          <target>Neue Projektvorlage einfügen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action InsertNewTemplate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2000884599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget vs. Actual</source>
+          <target>Plan-Ist-Vergleich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action JobBudgetActualComparison - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 121357209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Move Line</source>
+          <target>Zeile verschieben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action MoveLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2273534946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert New Line Below</source>
+          <target>Neue Zeile unten einfügen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action NewLineAfter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2901303205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Line</source>
+          <target>Neue Zeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action NewLineBefore - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 462963509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Scheduling</source>
+          <target>PSP-Terminplanung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action PSPScheduling - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2722334044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Planner</source>
+          <target>Ressourcen Planner</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action ResourcePlanner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 84074407 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Statistics</source>
+          <target>Statistik</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Statistics - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1201129692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Total Cost</source>
+          <target>Projektbudgetposten Einstandspreise aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action UpdateJobBudgetEntriesTotalCost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2910671017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Values from Distr. for marked Lines</source>
+          <target>Werte aus Vert. für mark. Zeilen übertragen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action TransferValuesFromDistribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2853913983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution</source>
+          <target>Verteilung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Category_Distribution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 694048328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast</source>
+          <target>Vorschau</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Category_Forecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 278110413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New</source>
+          <target>Neu</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Category_New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Vorgang</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reports</source>
+          <target>Berichte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Category_Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3893114503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Costs</source>
+          <target>Projektkosten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISJobCosts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 3893114503 - Method 1377591017 - NamedType 3875280313" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No PSP Header exists for Job %1.</source>
+          <target>Es konnte kein Projektstrukturplan für Projekt %1 gefunden werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISJobCosts - Method OnAction - NamedType HISNoPSPFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Reporting</source>
+          <target>Projektauswertung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action HISJobReporting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3139070544 - Action 1002420131 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print</source>
+          <target>Drucken</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPWithBudgetNoFlowFields - Action Print - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1297733691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Invoice Archives</source>
@@ -25118,6 +25844,18 @@
           <target>Bürgschaften</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HIS_GuaranteeStatements - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 3139070544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>Opens the WBS incl. budget view without recalculating the WBS and without the columns that are calculated from entries and documents.</source>
+          <target>Öffnet die PSP mit Budgetansicht ohne Neuberechnung des PSP und ohne die Spalten, die aus Posten und Belegen berechnet werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISPSPWithBudgetNoFlowFields - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 3139070544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>WBS Incl. Budget View (without FlowFields)</source>
+          <target>PSP mit Budgetansicht (ohne FlowFields)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISPSPWithBudgetNoFlowFields - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 554754129 - Action 2556612581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
           <source>Copy multiple Jobs</source>
@@ -35583,11 +36321,95 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - NamedType LoadingMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 3459660633 - NamedType 82660310" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field</source>
+          <target>Feld</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method AddComparisonHeader - NamedType FieldTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 3459660633 - NamedType 1866849693" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard</source>
+          <target>Standard</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method AddComparisonHeader - NamedType StandardTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 3459660633 - NamedType 3432756960" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced</source>
+          <target>Reduziert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method AddComparisonHeader - NamedType ReducedTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 3459660633 - NamedType 2342839881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Difference</source>
+          <target>Differenz</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method AddComparisonHeader - NamedType DifferenceTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 3596745267 - NamedType 2559827188" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Commitment (LCY)</source>
+          <target>Einkaufsobligo (MW)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method CompareLine - NamedType PurchaseCommitmentTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 3596745267 - NamedType 4210742757" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stock Commitment (LCY)</source>
+          <target>Lagerobligo (MW)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method CompareLine - NamedType StockCommitmentTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3343742957 - Method 2167364874 - NamedType 586611724" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to copy the values from the budget lines?</source>
           <target>Möchten Sie die Budgetwerte aus den Budgetzeilen übertragen?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method CopyFromBudget - NamedType TransferBudgetValuesQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 1337984219" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only Differences,All Values</source>
+          <target>Nur Abweichungen,Alle Werte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType ComparisonOptionsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 2583245849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Which values do you want to export?</source>
+          <target>Welche Werte möchten Sie exportieren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType ComparisonOptionsQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 3810368175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to recalculate the WBS first, as the standard pages do when they are opened? This takes as long as opening the standard page.</source>
+          <target>Möchten Sie den PSP vorher neu berechnen, wie es die Standardseiten beim Öffnen tun? Das dauert so lange wie das Öffnen der Standardseite.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType RecalculateQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 864238881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculating the WBS...</source>
+          <target>PSP wird neu berechnet...</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType RecalculatingMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 3188715893" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comparing WBS values...\Line #1###### of #2######</source>
+          <target>PSP-Werte werden verglichen...\Zeile #1###### von #2######</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType ComparingMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 1220691171" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comparison of standard and reduced WBS %1 %2 %3, Date Filter: %4</source>
+          <target>Vergleich Standard- und reduzierter PSP %1 %2 %3, Datumsfilter: %4</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Job No., %2 = Job Budget Name, %3 = Version No., %4 = Date Filter</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType ReportHeaderTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 1845236427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Comparison %1 %2.csv</source>
+          <target>PSP-Vergleich %1 %2.csv</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Job No., %2 = Version No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType FileNameTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3343742957 - Method 57664655 - NamedType 4126485763" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 WBS lines compared, %2 differences found.</source>
+          <target>%1 PSP-Zeilen verglichen, %2 Abweichungen gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Number of lines, %2 = Number of differences</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISReducedPSPMgt - Method ExportComparison - NamedType ComparisonResultMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 3343742957 - Method 1916830631 - NamedType 3805179781" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no WBS marked as Origin Budget for this Project.</source>
@@ -35810,6 +36632,18 @@
           <target>Vorgänger berechnen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action CalculatePrecursors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2935471889 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exports the values of all WBS lines to Excel, as the standard pages and as this page show them, with the differences.</source>
+          <target>Exportiert die Werte aller PSP-Zeilen nach Excel, wie sie die Standardseiten und diese Seite anzeigen, mit den Abweichungen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action HISExportComparison - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 732583310 - Action 2935471889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Compare with Standard WBS</source>
+          <target>Mit Standard-PSP vergleichen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPHeader - Action HISExportComparison - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 732583310 - Action 138647025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IC Definition</source>
@@ -36225,6 +37059,54 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control CommitmentLCY - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 750261647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</source>
+          <target>DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 750261647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB1</source>
+          <target>DB1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 3076077766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB1 % = DB1 / VK-Betrag x 100</source>
+          <target>DB1 % = DB1 / VK-Betrag x 100</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB1Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 3076077766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB1 %</source>
+          <target>DB1 %</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB1Pct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 2663351498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</source>
+          <target>DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 2663351498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB2</source>
+          <target>DB2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 3820473507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB2 % = DB2 / VK-Betrag x 100</source>
+          <target>DB2 % = DB2 / VK-Betrag x 100</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB2Pct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Control 3820473507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DB2 %</source>
+          <target>DB2 %</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Control HISDB2Pct - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4009908022 - Control 950059305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Stock Commitment (LCY)</source>
           <target>Lagerobligo (MW)</target>
@@ -36476,6 +37358,18 @@
           <target>Datum wechseln</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action ChangeDates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2935471889 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exports the values of all WBS lines to Excel, as the standard pages and as this page show them, with the differences.</source>
+          <target>Exportiert die Werte aller PSP-Zeilen nach Excel, wie sie die Standardseiten und diese Seite anzeigen, mit den Abweichungen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISExportComparison - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4009908022 - Action 2935471889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Compare with Standard WBS</source>
+          <target>Mit Standard-PSP vergleichen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISReducedPSPWithBudget - Action HISExportComparison - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4009908022 - Action 4092956569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reads the usage, commitment, sales and budget values of all WBS lines again, e.g. after documents were posted or created.</source>
@@ -36806,6 +37700,18 @@
           <target>Projektstrukturplan (reduziert)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISReducedPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 3139070544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>Opens the WBS incl. budget view without recalculating the WBS and without the columns that are calculated from entries and documents.</source>
+          <target>Öffnet die PSP mit Budgetansicht ohne Neuberechnung des PSP und ohne die Spalten, die aus Posten und Belegen berechnet werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISPSPWithBudgetNoFlowFields - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2848117283 - Action 3139070544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>WBS Incl. Budget View (without FlowFields)</source>
+          <target>PSP mit Budgetansicht (ohne FlowFields)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobCard - Action HISPSPWithBudgetNoFlowFields - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2848117283 - Action 4009908022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens the WBS incl. budget view without recalculating the WBS. The values are read in a few grouped queries when the page is opened.</source>

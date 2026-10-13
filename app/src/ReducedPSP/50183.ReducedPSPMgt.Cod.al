@@ -212,6 +212,23 @@ codeunit 50183 HISReducedPSPMgt
     end;
 
     /// <summary>
+    /// Opens the WBS incl. budget view without FlowFields. Same as KVSPSAShowPSPWithBudget on the job, but without CalculatePSPLines.
+    /// </summary>
+    procedure ShowPSPWithBudgetNoFlowFields(var Job: Record Job)
+    var
+        JobPSPHeader: Record KVSPSAJobPSPHeader;
+        JobPSPLine: Record KVSPSAJobPSPLine;
+    begin
+        GetActivePSPHeader(Job, JobPSPHeader);
+        JobPSPLine.FilterGroup(2);
+        JobPSPLine.SetRange("Job No.", JobPSPHeader."Job No.");
+        JobPSPLine.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+        JobPSPLine.SetRange("Version No.", JobPSPHeader."Version No.");
+        JobPSPLine.FilterGroup(0);
+        Page.Run(Page::HISPSPWithBudgetNoFlowFields, JobPSPLine);
+    end;
+
+    /// <summary>
     /// Opens the reduced WBS header page. Same as KVSPSAShowPSP on the job, but without CalculatePSPLines.
     /// </summary>
     procedure ShowReducedPSP(var Job: Record Job)
@@ -377,6 +394,353 @@ codeunit 50183 HISReducedPSPMgt
     begin
         exit((JobPSPLine.Type in [JobPSPLine.Type::"End-Total", JobPSPLine.Type::"Heading-Sum"]) and (JobPSPLine.Totaling <> ''));
     end;
+
+    #region Comparison with the standard pages
+    /// <summary>
+    /// Exports the values of all WBS lines of a version to a CSV file, once as the standard pages show them (FlowFields and
+    /// FillSumLinesForPage, optionally after recalculating the WBS like on opening the standard pages) and once as the reduced
+    /// pages show them, with the difference per value.
+    /// </summary>
+    procedure ExportComparison(JobPSPHeader: Record KVSPSAJobPSPHeader; DateFilter: Text)
+    var
+        Job: Record Job;
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        TempBlob: Codeunit "Temp Blob";
+        GeneralFunctionsPSA: Codeunit "KVSPSAGeneral Functions PSA";
+        ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+        Csv: TextBuilder;
+        BufferFieldNos: List of [Integer];
+        PSPFieldNos: List of [Integer];
+        FileInStream: InStream;
+        FileOutStream: OutStream;
+        OnlyDifferences: Boolean;
+        ByteOrderMark: Char;
+        LineCounter: Integer;
+        NoOfDifferences: Integer;
+        NoOfLines: Integer;
+        Selection: Integer;
+        FileName: Text;
+        Window: Dialog;
+        ComparisonOptionsTxt: Label 'Only Differences,All Values';
+        ComparisonOptionsQst: Label 'Which values do you want to export?';
+        RecalculateQst: Label 'Do you want to recalculate the WBS first, as the standard pages do when they are opened? This takes as long as opening the standard page.';
+        RecalculatingMsg: Label 'Recalculating the WBS...';
+        ComparingMsg: Label 'Comparing WBS values...\Line #1###### of #2######', Comment = '#1 = Current line, #2 = Number of lines';
+        ReportHeaderTxt: Label 'Comparison of standard and reduced WBS %1 %2 %3, Date Filter: %4', Comment = '%1 = Job No., %2 = Job Budget Name, %3 = Version No., %4 = Date Filter';
+        FileNameTxt: Label 'WBS Comparison %1 %2.csv', Comment = '%1 = Job No., %2 = Version No.';
+        ComparisonResultMsg: Label '%1 WBS lines compared, %2 differences found.', Comment = '%1 = Number of lines, %2 = Number of differences';
+    begin
+        Selection := StrMenu(ComparisonOptionsTxt, 1, ComparisonOptionsQst);
+        if Selection = 0 then
+            exit;
+        OnlyDifferences := Selection = 1;
+
+        // Same as CalculatePSPLines (internal), which the standard pages run when they are opened
+        Job.Get(JobPSPHeader."Job No.");
+        if not Job.KVSPSAManualUpdatePSPOnOpen then
+            if Confirm(RecalculateQst, false) then begin
+                if GuiAllowed() then
+                    Window.Open(RecalculatingMsg);
+                JobPSPHeader.SetFilter("Date Filter", DateFilter);
+                GeneralFunctionsPSA.UpdatePSP(JobPSPHeader);
+                if GuiAllowed() then
+                    Window.Close();
+            end;
+
+        AddComparisonFields(PSPFieldNos, BufferFieldNos);
+        Csv.AppendLine(CsvText(StrSubstNo(ReportHeaderTxt, JobPSPHeader."Job No.", JobPSPHeader."Job Budget Name", JobPSPHeader."Version No.", DateFilter)));
+        AddComparisonHeader(Csv);
+
+        JobPSPLine.SetRange("Job No.", JobPSPHeader."Job No.");
+        JobPSPLine.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+        JobPSPLine.SetRange("Version No.", JobPSPHeader."Version No.");
+        if DateFilter <> '' then
+            JobPSPLine.SetFilter("Date Filter", DateFilter);
+        // The FlowFields of the page controls, read together with the lines
+        JobPSPLine.SetAutoCalcFields(
+            "Usage Quantity (Base)", "Usage Total Cost (LCY)", "Usage Total Price (LCY)", "Usage Invoicing Qty.",
+            "Sale Quantity (Base)", "Sale - Total Cost (LCY)", "Sale - Total Price (LCY)", "Sale - Line Amount (LCY)",
+            "Sale - Discount Amount (LCY)", "Sales Quote Amount", "Sales Order Amount", "Sales Order Outstd. Amount",
+            "Sales Invoice Amount", "Total Cost (Budget LCY)", "Total Price (Budget LCY)", "Qty. (Job Budget)",
+            "Time Commitment", "Time Cost Commitment (LCY)", "Qty. IC Obligo (Base)", "Total Price IC Obligo (LCY)",
+            "Qty. post. Inv. Ledger", "Inv. Qty. post. Inv. Ledger", "HISCalc. Amount",
+            HISBudgetOverheadLevel1LCY, HISBudgetOverheadLevel2LCY, HISBudgetAdministrOhLCY, HISBudgetSalesOverheadLCY,
+            HISBudgetRiskOverheadLCY, HISBudgetInterestOverheadLCY, HISBudgetTotalCostWithOhL1LCY, HISBudgetTotalCostWithOhL2LCY,
+            HISUsageOverheadLevel1LCY, HISUsageOverheadLevel2LCY, HISUsageAdministrationOhLCY, HISUsageSalesOverheadLCY,
+            HISUsgRiskOverheadLCY, HISUsageInterestOverheadLCY, HISUsageTotalCostWithOhL1LCY, HISUsageTotalCostWithOhL2LCY,
+            HISCommitmentWithOHLvl1LCY, HISCommitmentWithOHLvl2LCY);
+        NoOfLines := JobPSPLine.Count();
+        if GuiAllowed() then begin
+            Window.Open(ComparingMsg);
+            Window.Update(2, NoOfLines);
+        end;
+        if JobPSPLine.FindSet() then
+            repeat
+                LineCounter += 1;
+                if GuiAllowed() then
+                    Window.Update(1, LineCounter);
+                NoOfDifferences += CompareLine(JobPSPLine, ReducedPSPMgt, PSPFieldNos, BufferFieldNos, OnlyDifferences, Csv);
+            until JobPSPLine.Next() = 0;
+        if GuiAllowed() then
+            Window.Close();
+
+        // UTF-8 with byte order mark, so Excel shows the umlauts
+        ByteOrderMark := 65279;
+        TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
+        FileOutStream.WriteText(Format(ByteOrderMark));
+        FileOutStream.WriteText(Csv.ToText());
+        TempBlob.CreateInStream(FileInStream, TextEncoding::UTF8);
+        FileName := StrSubstNo(FileNameTxt, JobPSPHeader."Job No.", JobPSPHeader."Version No.");
+        DownloadFromStream(FileInStream, '', '', '', FileName);
+
+        Message(ComparisonResultMsg, NoOfLines, NoOfDifferences);
+    end;
+
+    /// <summary>
+    /// Writes the compared values of one WBS line into the CSV text and returns the number of differences.
+    /// The FlowFields of the WBS line must already be calculated.
+    /// </summary>
+    local procedure CompareLine(JobPSPLine: Record KVSPSAJobPSPLine; var ReducedPSPMgt: Codeunit HISReducedPSPMgt; PSPFieldNos: List of [Integer]; BufferFieldNos: List of [Integer]; OnlyDifferences: Boolean; var Csv: TextBuilder) NoOfDifferences: Integer
+    var
+        ReducedJobPSPLine: Record KVSPSAJobPSPLine;
+        StandardJobPSPLine: Record KVSPSAJobPSPLine;
+        TempValues: Record HISReducedPSPBuffer temporary;
+        BufferRecRef: RecordRef;
+        ReducedRecRef: RecordRef;
+        StandardRecRef: RecordRef;
+        ReducedValue: Decimal;
+        StandardCommitment: Decimal;
+        StandardStockLiability: Decimal;
+        StandardValue: Decimal;
+        BufferFieldNo: Integer;
+        i: Integer;
+        PSPFieldNo: Integer;
+        FieldCaption: Text;
+        PurchaseCommitmentTxt: Label 'Purchase Commitment (LCY)';
+        StockCommitmentTxt: Label 'Stock Commitment (LCY)';
+        DB1Txt: Label 'DB1', Locked = true;
+        DB2Txt: Label 'DB2', Locked = true;
+    begin
+        // Reduced pages: values of HISReducedPSPMgt, written into the WBS line by ApplyToPSPLine
+        ReducedJobPSPLine.Copy(JobPSPLine);
+        ReducedPSPMgt.GetValues(ReducedJobPSPLine, TempValues);
+        ReducedPSPMgt.ApplyToPSPLine(ReducedJobPSPLine, TempValues);
+        ReducedRecRef.GetTable(ReducedJobPSPLine);
+        BufferRecRef.GetTable(TempValues);
+
+        // Standard pages: the same as in OnAfterGetRecord
+        StandardJobPSPLine.Copy(JobPSPLine);
+        if IsSumLine(StandardJobPSPLine) then begin
+            StandardJobPSPLine.FillSumLinesForPage();
+            StandardCommitment := StandardJobPSPLine."Subtotal Commitment (LCY)";
+        end else
+            StandardCommitment := StandardJobPSPLine.CalculatePurchaseLiabilityLCY();
+        StandardStockLiability := StandardJobPSPLine.CalcStockLiability();
+        StandardRecRef.GetTable(StandardJobPSPLine);
+
+        for i := 1 to PSPFieldNos.Count() do begin
+            PSPFieldNo := PSPFieldNos.Get(i);
+            BufferFieldNo := BufferFieldNos.Get(i);
+            case PSPFieldNo of
+                -1:
+                    begin
+                        FieldCaption := PurchaseCommitmentTxt;
+                        StandardValue := StandardCommitment;
+                        ReducedValue := TempValues."Commitment (LCY)";
+                    end;
+                -2:
+                    begin
+                        FieldCaption := StockCommitmentTxt;
+                        StandardValue := StandardStockLiability;
+                        ReducedValue := TempValues."Stock Liability (LCY)";
+                    end;
+                // DB1/DB2 of HISKVSPSAPSPLineswithBudget use the budget FlowFields as calculated before FillSumLinesForPage
+                -3:
+                    begin
+                        FieldCaption := DB1Txt;
+                        StandardValue := StandardJobPSPLine."Total Price (LCY)" - JobPSPLine.HISBudgetTotalCostWithOhL1LCY;
+                        ReducedValue := ReducedJobPSPLine."Total Price (LCY)" - TempValues.BudgetTotalCostWithOhL1LCY;
+                    end;
+                -4:
+                    begin
+                        FieldCaption := DB2Txt;
+                        StandardValue := StandardJobPSPLine."Total Price (LCY)" - JobPSPLine.HISBudgetTotalCostWithOhL2LCY;
+                        ReducedValue := ReducedJobPSPLine."Total Price (LCY)" - TempValues.BudgetTotalCostWithOhL2LCY;
+                    end;
+                else begin
+                    FieldCaption := StandardRecRef.Field(PSPFieldNo).Caption();
+                    StandardValue := StandardRecRef.Field(PSPFieldNo).Value();
+                    if BufferFieldNo = 0 then
+                        ReducedValue := ReducedRecRef.Field(PSPFieldNo).Value()
+                    else
+                        ReducedValue := BufferRecRef.Field(BufferFieldNo).Value();
+                end;
+            end;
+
+            if StandardValue <> ReducedValue then
+                NoOfDifferences += 1;
+            if (StandardValue <> ReducedValue) or (not OnlyDifferences) then
+                AddComparisonRow(Csv, JobPSPLine, FieldCaption, StandardValue, ReducedValue);
+        end;
+    end;
+    /// <summary>
+    /// The values shown on the reduced pages. Buffer field 0 means the value is read from the WBS line after ApplyToPSPLine,
+    /// the WBS line fields -1 to -4 are values that are calculated by the pages (commitment, stock commitment, DB1, DB2).
+    /// </summary>
+    local procedure AddComparisonFields(var PSPFieldNos: List of [Integer]; var BufferFieldNos: List of [Integer])
+    var
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        TempValues: Record HISReducedPSPBuffer temporary;
+    begin
+        // Stored fields, sums of the sum lines
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(Quantity), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Cost (LCY)"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Invoicing Quantity"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Line Discount Amount (LCY)"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Price (LCY)"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Price (ICY)"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Line Discount Amount (ICY)"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Cost (Act. + Pl.)"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Outstanding Sales Total Price"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(Profit), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Profit %"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Actual Profit"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Actual Profit Percent"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Posting Progress %"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Job Progress %"), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPOverheadLevel1LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPOverheadLevel2LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPAdministrationOhLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPSalesOverheadLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPRiskOverheadLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPInterestOverheadLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPTotalCostWithOhL1LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISPSPTotalCostWithOhL2LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCOverheadLevel1LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCOverheadLevel2LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCAdministrationOhLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCSalesOverheadLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCRiskOverheadLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCInterestOverheadLCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCTotalCostWithOhL1LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISFCTotalCostWithOhL2LCY), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISQuantityFC), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISTotalCostLCYFC), 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISTotalPriceLCYFC), 0);
+
+        // FlowFields, read with the queries
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Usage Quantity (Base)"), TempValues.FieldNo("Usage Quantity (Base)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Usage Total Cost (LCY)"), TempValues.FieldNo("Usage Total Cost (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Usage Total Price (LCY)"), TempValues.FieldNo("Usage Total Price (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Usage Invoicing Qty."), TempValues.FieldNo("Usage Invoicing Qty."));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sale Quantity (Base)"), TempValues.FieldNo("Sale Quantity (Base)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sale - Total Cost (LCY)"), TempValues.FieldNo("Sale - Total Cost (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sale - Total Price (LCY)"), TempValues.FieldNo("Sale - Total Price (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sale - Line Amount (LCY)"), TempValues.FieldNo("Sale - Line Amount (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sale - Discount Amount (LCY)"), TempValues.FieldNo("Sale - Discount Amount (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sales Quote Amount"), TempValues.FieldNo("Sales Quote Amount"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sales Order Amount"), TempValues.FieldNo("Sales Order Amount"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sales Order Outstd. Amount"), TempValues.FieldNo("Sales Order Outstd. Amount"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Sales Invoice Amount"), TempValues.FieldNo("Sales Invoice Amount"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Cost (Budget LCY)"), TempValues.FieldNo("Total Cost (Budget LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Price (Budget LCY)"), TempValues.FieldNo("Total Price (Budget LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Qty. (Job Budget)"), TempValues.FieldNo("Qty. (Job Budget)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Time Commitment"), TempValues.FieldNo("Time Commitment"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Time Cost Commitment (LCY)"), TempValues.FieldNo("Time Cost Commitment (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Qty. IC Obligo (Base)"), TempValues.FieldNo("Qty. IC Obligo (Base)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Total Price IC Obligo (LCY)"), TempValues.FieldNo("Total Price IC Obligo (LCY)"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Qty. post. Inv. Ledger"), TempValues.FieldNo("Qty. post. Inv. Ledger"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("Inv. Qty. post. Inv. Ledger"), TempValues.FieldNo("Inv. Qty. post. Inv. Ledger"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo("HISCalc. Amount"), TempValues.FieldNo("Calc. Amount"));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetOverheadLevel1LCY), TempValues.FieldNo(BudgetOverheadLevel1LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetOverheadLevel2LCY), TempValues.FieldNo(BudgetOverheadLevel2LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetAdministrOhLCY), TempValues.FieldNo(BudgetAdministrOhLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetSalesOverheadLCY), TempValues.FieldNo(BudgetSalesOverheadLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetRiskOverheadLCY), TempValues.FieldNo(BudgetRiskOverheadLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetInterestOverheadLCY), TempValues.FieldNo(BudgetInterestOverheadLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetTotalCostWithOhL1LCY), TempValues.FieldNo(BudgetTotalCostWithOhL1LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISBudgetTotalCostWithOhL2LCY), TempValues.FieldNo(BudgetTotalCostWithOhL2LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageOverheadLevel1LCY), TempValues.FieldNo(UsageOverheadLevel1LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageOverheadLevel2LCY), TempValues.FieldNo(UsageOverheadLevel2LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageAdministrationOhLCY), TempValues.FieldNo(UsageAdministrationOhLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageSalesOverheadLCY), TempValues.FieldNo(UsageSalesOverheadLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsgRiskOverheadLCY), TempValues.FieldNo(UsageRiskOverheadLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageInterestOverheadLCY), TempValues.FieldNo(UsageInterestOverheadLCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageTotalCostWithOhL1LCY), TempValues.FieldNo(UsageTotalCostWithOhL1LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISUsageTotalCostWithOhL2LCY), TempValues.FieldNo(UsageTotalCostWithOhL2LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISCommitmentWithOHLvl1LCY), TempValues.FieldNo(CommitmentWithOHLvl1LCY));
+        AddComparisonField(PSPFieldNos, BufferFieldNos, JobPSPLine.FieldNo(HISCommitmentWithOHLvl2LCY), TempValues.FieldNo(CommitmentWithOHLvl2LCY));
+
+        // Values calculated by the pages
+        AddComparisonField(PSPFieldNos, BufferFieldNos, -1, 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, -2, 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, -3, 0);
+        AddComparisonField(PSPFieldNos, BufferFieldNos, -4, 0);
+    end;
+
+    local procedure AddComparisonField(var PSPFieldNos: List of [Integer]; var BufferFieldNos: List of [Integer]; PSPFieldNo: Integer; BufferFieldNo: Integer)
+    begin
+        PSPFieldNos.Add(PSPFieldNo);
+        BufferFieldNos.Add(BufferFieldNo);
+    end;
+
+    local procedure AddComparisonHeader(var Csv: TextBuilder)
+    var
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        FieldTxt: Label 'Field';
+        StandardTxt: Label 'Standard';
+        ReducedTxt: Label 'Reduced';
+        DifferenceTxt: Label 'Difference';
+    begin
+        Csv.AppendLine(
+            CsvText(JobPSPLine.FieldCaption("Position No.")) + ';' +
+            CsvText(JobPSPLine.FieldCaption("Line No.")) + ';' +
+            CsvText(JobPSPLine.FieldCaption(Type)) + ';' +
+            CsvText(JobPSPLine.FieldCaption("No.")) + ';' +
+            CsvText(JobPSPLine.FieldCaption(Description)) + ';' +
+            CsvText(JobPSPLine.FieldCaption(Totaling)) + ';' +
+            CsvText(FieldTxt) + ';' +
+            CsvText(StandardTxt) + ';' +
+            CsvText(ReducedTxt) + ';' +
+            CsvText(DifferenceTxt));
+    end;
+
+    local procedure AddComparisonRow(var Csv: TextBuilder; JobPSPLine: Record KVSPSAJobPSPLine; FieldCaption: Text; StandardValue: Decimal; ReducedValue: Decimal)
+    begin
+        Csv.AppendLine(
+            CsvCode(JobPSPLine."Position No.") + ';' +
+            Format(JobPSPLine."Line No.", 0, 9) + ';' +
+            CsvText(Format(JobPSPLine.Type)) + ';' +
+            CsvCode(JobPSPLine."No.") + ';' +
+            CsvText(JobPSPLine.Description) + ';' +
+            CsvCode(JobPSPLine.Totaling) + ';' +
+            CsvText(FieldCaption) + ';' +
+            CsvDecimal(StandardValue) + ';' +
+            CsvDecimal(ReducedValue) + ';' +
+            CsvDecimal(ReducedValue - StandardValue));
+    end;
+
+    local procedure CsvText(Value: Text): Text
+    begin
+        exit('"' + Value.Replace('"', '""') + '"');
+    end;
+
+    /// <summary>
+    /// Written as formula, so Excel does not convert values like 4.1 or 1..10 into dates or numbers.
+    /// </summary>
+    local procedure CsvCode(Value: Text): Text
+    begin
+        if Value = '' then
+            exit('');
+        exit('="' + Value.Replace('"', '""').Replace(';', ',') + '"');
+    end;
+
+    local procedure CsvDecimal(Value: Decimal): Text
+    begin
+        // Decimal comma without thousands separator, as German Excel reads it
+        exit(Format(Value, 0, '<Sign><Integer><Decimals><Comma,,>'));
+    end;
+    #endregion
 
     #region Drill down
     procedure DrillDownStockLiability(JobPSPLine: Record KVSPSAJobPSPLine)
