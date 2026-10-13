@@ -438,6 +438,40 @@ page 50120 HISReducedPSPWithBudget
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
+                    field(HISDB1; HISDB1)
+                    {
+                        AutoFormatType = 1;
+                        BlankZero = true;
+                        Caption = 'DB1';
+                        Editable = false;
+                        StyleExpr = MySumStyle;
+                        ToolTip = 'DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1';
+                    }
+                    field(HISDB1Pct; HISDB1Pct)
+                    {
+                        BlankZero = true;
+                        Caption = 'DB1 %';
+                        DecimalPlaces = 2 : 2;
+                        Editable = false;
+                        ToolTip = 'DB1 % = DB1 / VK-Betrag x 100';
+                    }
+                    field(HISDB2; HISDB2)
+                    {
+                        AutoFormatType = 1;
+                        BlankZero = true;
+                        Caption = 'DB2';
+                        Editable = false;
+                        StyleExpr = MySumStyle;
+                        ToolTip = 'DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2';
+                    }
+                    field(HISDB2Pct; HISDB2Pct)
+                    {
+                        BlankZero = true;
+                        Caption = 'DB2 %';
+                        DecimalPlaces = 2 : 2;
+                        Editable = false;
+                        ToolTip = 'DB2 % = DB2 / VK-Betrag x 100';
+                    }
                     field(LineDiscountAmountLCY; Rec."Line Discount Amount (LCY)")
                     {
                         StyleExpr = MySumStyle;
@@ -1222,6 +1256,7 @@ page 50120 HISReducedPSPWithBudget
                     {
                         Editable = false;
                     }
+                    field(HISOrderCategoryCode; Rec.HISOrderCategoryCode) { }
                     field("HISInstallation Site"; Rec."HISInstallation Site")
                     {
                         trigger OnDrillDown()
@@ -2154,6 +2189,22 @@ page 50120 HISReducedPSPWithBudget
                         CurrPage.Update(false);
                     end;
                 }
+                action(HISExportComparison)
+                {
+                    Caption = 'Compare with Standard WBS';
+                    Image = CompareCOA;
+                    ToolTip = 'Exports the values of all WBS lines to Excel, as the standard pages and as this page show them, with the differences.';
+
+                    trigger OnAction()
+                    var
+                        JobPSPHeader: Record KVSPSAJobPSPHeader;
+                    begin
+                        JobPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
+                        ReducedPSPMgt.ExportComparison(JobPSPHeader, Rec.GetFilter("Date Filter"));
+                        ReducedPSPMgt.Invalidate();
+                        CurrPage.Update(false);
+                    end;
+                }
                 action(UpdateSumsnotinvoicedAmounts)
                 {
                     Caption = 'Update Totals and Unbilled Work';
@@ -2424,6 +2475,7 @@ page 50120 HISReducedPSPWithBudget
                 actionref(HISJobReporting_Promoted; HISJobReporting) { }
                 actionref(Print_Promoted; Print) { }
                 actionref(HISJobCosts_Promoted; HISJobCosts) { }
+                actionref(HISExportComparison_Promoted; HISExportComparison) { }
             }
             group(Category_Distribution)
             {
@@ -2511,6 +2563,7 @@ page 50120 HISReducedPSPWithBudget
         // Instead of FillSumLinesForPage and CalculatePurchaseLiabilityLCY of the standard page
         ReducedPSPMgt.GetValues(Rec, TempValues);
         ReducedPSPMgt.ApplyToPSPLine(Rec, TempValues);
+        CalcContributionMargins();
 
         MySumStyle := Rec.GetLineTypeStyle(true);
         MyLineStyle := Rec.GetLineTypeStyle(false);
@@ -2544,6 +2597,7 @@ page 50120 HISReducedPSPWithBudget
         if ReducedPSPMgt.RefreshBudgetValues(Rec) then begin
             ReducedPSPMgt.GetValues(Rec, TempValues);
             ReducedPSPMgt.ApplyToPSPLine(Rec, TempValues);
+            CalcContributionMargins();
         end;
     end;
 
@@ -2569,6 +2623,10 @@ page 50120 HISReducedPSPWithBudget
         GlobalTaskEditable: Boolean;
         GlobalTypeChosen: Boolean;
         GlobalShortcutDimCode: array[8] of Code[20];
+        HISDB1: Decimal;
+        HISDB1Pct: Decimal;
+        HISDB2: Decimal;
+        HISDB2Pct: Decimal;
         GlobalDescriptionIndent: Integer;
         MyLineStyle: Text;
         MySumStyle: Text;
@@ -2576,6 +2634,23 @@ page 50120 HISReducedPSPWithBudget
     local procedure SetControls()
     begin
         GlobalBudgetCalcEditable := Rec.Type in [Rec.Type::"Work Package", Rec.Type::"Begin-Total"];
+    end;
+
+    /// <summary>
+    /// Same as OnAfterGetRecord of HISKVSPSAPSPLineswithBudget, but with the budget overheads from the in-memory values
+    /// instead of the FlowFields, so sum lines use the summed overheads of their work packages.
+    /// </summary>
+    local procedure CalcContributionMargins()
+    begin
+        HISDB1 := Rec."Total Price (LCY)" - TempValues.BudgetTotalCostWithOhL1LCY;
+        HISDB2 := Rec."Total Price (LCY)" - TempValues.BudgetTotalCostWithOhL2LCY;
+        if Rec."Total Price (LCY)" <> 0 then begin
+            HISDB1Pct := HISDB1 / Rec."Total Price (LCY)" * 100;
+            HISDB2Pct := HISDB2 / Rec."Total Price (LCY)" * 100;
+        end else begin
+            HISDB1Pct := 0;
+            HISDB2Pct := 0;
+        end;
     end;
 
     local procedure SetActivityCodeEditable()

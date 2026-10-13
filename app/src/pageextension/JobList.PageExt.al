@@ -509,6 +509,21 @@ pageextension 50038 HISJobList extends "Job List"
                     ReducedPSPMgt.ShowReducedPSPWithBudget(Rec, true);
                 end;
             }
+            action(HISPSPWithBudgetNoFlowFields)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS Incl. Budget View (without FlowFields)';
+                Image = ProdBOMMatrixPerVersion;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS incl. budget view without recalculating the WBS and without the columns that are calculated from entries and documents.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowPSPWithBudgetNoFlowFields(Rec);
+                end;
+            }
         }
         addafter("KVSPSA PSP_Promoted")
         {
@@ -517,6 +532,7 @@ pageextension 50038 HISJobList extends "Job List"
         addafter("KVSPSA PSPWithBudget_Promoted")
         {
             actionref(HISReducedPSPWithBudget_Promoted; HISReducedPSPWithBudget) { }
+            actionref(HISPSPWithBudgetNoFlowFields_Promoted; HISPSPWithBudgetNoFlowFields) { }
         }
         addlast(Category_Report)
         {

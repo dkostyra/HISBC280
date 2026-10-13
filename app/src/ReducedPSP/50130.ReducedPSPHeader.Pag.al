@@ -554,6 +554,19 @@ page 50130 HISReducedPSPHeader
                         CurrPage.Update(false);
                     end;
                 }
+                action(HISExportComparison)
+                {
+                    Caption = 'Compare with Standard WBS';
+                    Image = CompareCOA;
+                    ToolTip = 'Exports the values of all WBS lines to Excel, as the standard pages and as this page show them, with the differences.';
+
+                    trigger OnAction()
+                    begin
+                        ReducedPSPMgt.ExportComparison(Rec, CurrPage.PSPLine.Page.GetDateFilter());
+                        CurrPage.PSPLine.Page.InvalidateValues();
+                        CurrPage.Update(false);
+                    end;
+                }
                 action(CalcJobAccountEntries)
                 {
                     ApplicationArea = KVSPSAJobAcc;
@@ -787,6 +800,7 @@ page 50130 HISReducedPSPHeader
                 actionref(HISJobReporting_Promoted; HISJobReporting) { }
                 actionref(Print_Promoted; Print) { }
                 actionref(ResourcePlanner_Promoted; ResourcePlanner) { }
+                actionref(HISExportComparison_Promoted; HISExportComparison) { }
             }
             group(Category_Forecast)
             {

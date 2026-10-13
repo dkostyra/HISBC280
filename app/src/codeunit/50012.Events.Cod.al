@@ -372,6 +372,13 @@ codeunit 50012 "HIS Events"
         OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(Rec, xRec);
     end;
 
+    // HOER83-101
+    [EventSubscriber(ObjectType::Page, Page::HISPSPWithBudgetNoFlowFields, OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterPSPWithBudgetNoFlowFieldsValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    begin
+        OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(Rec, xRec);
+    end;
+
     [EventSubscriber(ObjectType::Page, Page::"KVSPSAPSP Lines with Budget", OnAfterValidateEvent, 'HISApproved on', false, false)]
     local procedure OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
     var
