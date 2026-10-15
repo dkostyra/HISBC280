@@ -12597,6 +12597,90 @@
           <note from="Developer" annotates="general" priority="2">%1 = ResourceNo,%2 = EmployeeTVX.FieldCaption("Employee No. - Resource")</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInterfacePSATempVision - Method GetEmployeeNo - NamedType NoTVEmployeeFoundByResNoErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 3518219642 - NamedType 1533210742" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot select this sales line. The remaining invoice quantity is insufficient.</source>
+          <target>Die Auftragszeile hat nicht genügend Restmenge zu fakturieren und kann deshalb nicht ausgewählt werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method ChangeSalesOrderLine - NamedType NoOutstandingQtyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 3518219642 - NamedType 4076739458" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You can only change the sales line for work billed based on time and materials.</source>
+          <target>Das Wechseln von Auftragszeilen ist nur für Dienstleistungen nach Aufwand vorgesehen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method ChangeSalesOrderLine - NamedType OnlyForOnCostSalesLineErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 3518219642 - NamedType 3374098020" maxwidth="150" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit price stored with the project ledger entry was replaced with the unit price stored on the sales line.</source>
+          <target>Der VK-Preis des Projektpostens wurde auf den VK-Preis der Verkaufszeile geändert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method ChangeSalesOrderLine - NamedType SetSimilarUnitPriceTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 2269819451 - NamedType 1854188918" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Journal</source>
+          <target>Standard Buch.-Blatt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method CheckTemplateName - NamedType DefaultJournalTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 2269819451 - NamedType 1484253947" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DEFAULT</source>
+          <target>Standard</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method CheckTemplateName - NamedType DefaultLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 363954173 - NamedType 2564699377" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This function creates a suggestion for a billing cap. This might change the invoice quantity in some cases. Only entries set to billable will be included. Do you want to run the function?</source>
+          <target>Mit dieser Funktion wird ein Vorschlag zur Deckelung der Abrechnung erstellt. Bei Bedarf wird die Abrechnungsmenge in einzelnen Posten gekürzt bzw. auf 0 gesetzt, um die Deckelung nicht zu überschreiten. Dabei werden nur jene Posten berücksichtigt, die zur Abrechnung markiert sind. Möchten Sie die Funktion jetzt ausführen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method DeleminationSuggestion - NamedType CreateSuggestionForInvoiceDeliminationQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 363954173 - NamedType 3908158802" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of lines that have been changed to avoid exceeding the cap: %1.</source>
+          <target>Anzahl der Zeilen, die geändert wurden, um die Deckelung nicht zu überschreiten: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = MarkedLinesCounter</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method DeleminationSuggestion - NamedType FixDeliminationSuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 363954173 - NamedType 4203106238" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The invoice amount is smaller than the cap. No adjustment is necessary.</source>
+          <target>Der Abrechnungsbetrag ist innerhalb der Deckelung. Es sind somit keine Änderungen notwendig.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method DeleminationSuggestion - NamedType NoDeliminationChangeNecessaryMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 363954173 - NamedType 884566978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No entries have been selected for billing.</source>
+          <target>Es sind keine zur Abrechnung markierten Posten vorhanden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method DeleminationSuggestion - NamedType NoInvoiceSuggestionLinesFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 363954173 - NamedType 3812825616" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This function is only used for time &amp; materials projects that include a billing cap.</source>
+          <target>Funktion ist nur für Abrechnung nach Aufwand mit Abrechnungsdeckelung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method DeleminationSuggestion - NamedType WithDeliminationCaseOnlyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 3609692579 - NamedType 3368373277" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Order %1 no longer exists, Please run the function "Create Suggestion Lines" again.</source>
+          <target>Der Auftrag %1 ist nicht mehr vorhanden, bitte führen sie die Funktion “Vorschlagszeilen erstellen” erneut aus.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Sales Order No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method GetInvalidReferenceText - NamedType SalesHeaderNotExistLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 3609692579 - NamedType 1196159806" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reference for Order %1 deleted because it no longer exists.</source>
+          <target>Die Referenz zu Auftrag %1 wurde gelöscht, weil er nicht mehr existiert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Sales Order No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method GetInvalidReferenceText - NamedType SalesLineNotExistLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 987048540 - NamedType 2715485935" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Suggestion</source>
+          <target>Abrechnungsvorschlag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method TemplateSelection - NamedType InvoiceSuggestionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1299593339 - Method 987048540 - NamedType 1795658319" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
+          <source>INVSUGGEST</source>
+          <target>FaktVorsch</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInvoiceSuggestionMgt - Method TemplateSelection - NamedType InvSuggLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1450242751 - NamedType 3289074182" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is a filter on %1 with filter group %3, which has not been transferred to the addition entry: %2. (See Codeunit 50035)</source>
           <target>Es gibt einen Filter auf %1 mit Filtergruppe %3, der noch nicht auf den Zuschlagsposten übertragen wurde: %2. (Siehe Codeunit 50035)</target>
@@ -14858,6 +14942,114 @@
           <target>von %1</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISCDCClientAddinPostInv - NamedType PageText</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Sales Line Quantity</source>
+          <target>Auftragsmenge ändern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - NamedType 4212063134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You need to open the order first.</source>
+          <target>Auftrag bitte erst öffnen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - NamedType OpenDocumentMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Method 4177352842 - NamedType 3031072548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to release the document?</source>
+          <target>Möchten Sie den Beleg freigeben?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Method OnQueryClosePage - NamedType ReleaseDocumentQst</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1054553966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base Unit of Measure</source>
+          <target>Basiseinheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control BaseUnitofMeasure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1790167713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit</source>
+          <target>Einheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control BaseUnitCodeCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 4016542918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Qty.</source>
+          <target>Abrechnungsmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control DeductionQtyCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1498623415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Quantity</source>
+          <target>Auftragsmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control OrderQuantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 2526171333 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Outstanding Qty. (Base)</source>
+          <target>Restauftragsmenge (Basis)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control OutstandingQtyBase - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 2518642514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Unit of Measure</source>
+          <target>Verkaufseinheitencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control SalesUnit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1298343144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Qty.</source>
+          <target>Abrechnungsmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control DeductionQtySalesUnitCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1018659196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Quantity (Base)</source>
+          <target>Auftragsmenge (Basis)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control OrderQuantityBase - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1168707266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Outstanding Quantity</source>
+          <target>Restbestellungsmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control OutstandingQty - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 1354222690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit</source>
+          <target>Einheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control Unit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Control 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <target>Status</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Control Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Action 2947545438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Order</source>
+          <target>Status öffnen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Action OpenOrder - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Action 1861400242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Release Document</source>
+          <target>Beleg freigeben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Action ReleaseDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725816902 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Start</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISChangeSalesLine - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1184607192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Location Card</source>
@@ -17384,6 +17576,468 @@
           <target>Formatierung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISInsuranceTextPart - Action Editor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Suggestion (Optimized)</source>
+          <target>Abrechnungsvorschlag (optimiert)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - NamedType 873438131" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Name</source>
+          <target>Debitorenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - NamedType CustomerNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - NamedType 2898685577" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <target>Debitorennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - NamedType CustomerNoLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - NamedType 2856842045" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Description</source>
+          <target>Projektbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - NamedType JobDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - NamedType 985846416" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Activity Description</source>
+          <target>Aufgabenbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - NamedType ToDoDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - NamedType 488522654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Name</source>
+          <target>Arbeitspaketname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - NamedType WPNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 1357055540 - NamedType 1390311346" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to change the current project ledger entry and retransfer the entry to the invoice suggestion?</source>
+          <target>Möchten Sie den aktuellen Projektposten ändern und neu in den Abrechnungsvorschlag einlesen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method ChangeJobLedgerEntry - NamedType ChangeJobLedgerEntryQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 1357055540 - NamedType 893175520" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project ledger entry %1 could not be found.</source>
+          <target>Projektposten %1 wurde nicht gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = "Job Ledger Entry No."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method ChangeJobLedgerEntry - NamedType JobLedgerEntryNotFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 1357055540 - NamedType 926504196" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work package or project activity related to the project ledger entry has been changed. The invoice line can no longer be updated automatically. Please recreate the invoice suggestion.</source>
+          <target>Das Arbeitspaket und/oder die Aufgabe des Projektpostens haben sich geändert, weshalb die Abrechnungszeile nicht automatisch aktualisiert werden kann. Bitte den Abrechnungsvorschlag neu erstellen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method ChangeJobLedgerEntry - NamedType WorkPackageChangedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 1588326965 - NamedType 1196159806" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reference for Order %1 deleted because it no longer exists.</source>
+          <target>Die Referenz zu Auftrag %1 wurde gelöscht, weil er nicht mehr existiert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Sales Order No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method CheckSalesLineExist - NamedType SalesLineNotExistLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 3790955904 - NamedType 4219578881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The sales document has not been released.</source>
+          <target>Der Verkaufsbeleg wurde noch nicht freigegeben.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillInfoText - NamedType InfoSalesHeaderUnreleasedTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 3790955904 - NamedType 3368373277" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Order %1 no longer exists, Please run the function "Create Suggestion Lines" again.</source>
+          <target>Der Auftrag %1 ist nicht mehr vorhanden, bitte führen sie die Funktion “Vorschlagszeilen erstellen” erneut aus.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Sales Order No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillInfoText - NamedType SalesHeaderNotExistLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 866246299 - NamedType 451509232" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The fixed price has already been invoiced in full.</source>
+          <target>Festpreis wurde bereits komplett fakturiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillProblemText - NamedType CompleteInvoicedTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 866246299 - NamedType 298137254" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed-price positions require the same unit of measure on the sales line and the WBS line.</source>
+          <target>Mengeneinheit in VK-Zeile weicht von PSP-Zeile ab. Dies ist bei Festpreispositionen nicht möglich.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillProblemText - NamedType DifferentUnitOfMeasureTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 866246299 - NamedType 4155574187" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No valid sales line could be found.</source>
+          <target>Keine gültige Verkaufsauftragszeile gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillProblemText - NamedType NoSalesLineFoundTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 866246299 - NamedType 986789279" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>What is left on the sales line is insufficient. You need to increase the quantity.</source>
+          <target>Die Verkaufszeile hat nicht genügend Restmenge. Die Menge des Auftrags muss daher erhöht werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillProblemText - NamedType NotEnoughOutstandingQtyTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 866246299 - NamedType 4218876092" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The sales order reference was deleted manually.</source>
+          <target>Auftrag wurde manuell gelöst.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillProblemText - NamedType SalesOrderReferenceDeletedTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Method 866246299 - NamedType 2205018881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The type stored with the project ledger entry does not match the type found on the sales line.</source>
+          <target>Die Art des Projektpostens weicht von der Art der Verkaufsauftragszeile ab.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Method FillProblemText - NamedType TypeNotSameTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 3561154705 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency</source>
+          <target>Abrechnungswährung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control Currency - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1881986821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Name</source>
+          <target>Debitorenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control CustomerName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Description</source>
+          <target>Projektbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control JobDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 2213826060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Activity Description</source>
+          <target>Aufgabenbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control ToDoDescriptionFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 3513933602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WP Description</source>
+          <target>Arbeitspaketbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control WPNameFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1197806710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <target>Debitorennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control _CustomerNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1141171493 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Amount</source>
+          <target>Projektbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control JobAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 3778886756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Budget</source>
+          <target>Restbudget</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control BudgetLeftFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 2808923005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoiced</source>
+          <target>Abgerechnet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvoicedFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 540946060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget After Billing</source>
+          <target>Restbudget nach Abrechn.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvResult - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1617558188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Invoice on Order</source>
+          <target>Zur Auftragsabrechn. markiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control MarkedToInvoiceFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 2860467635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prepared for Billing</source>
+          <target>Abrechn. im Auftrag vorbereitet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control PrepInSalesLinetoInvPSPFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 420610326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Line Amount</source>
+          <target>VK-Zeilenbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control SalesLineAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1903600858 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Budget</source>
+          <target>Restbudget</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control BudgetLeftSalesLineFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 12788103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoiced</source>
+          <target>Abgerechnet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvoicedSalesLineFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1980577508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget After Billing</source>
+          <target>Restbudget nach Abrechn.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvResultSalesLineFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 227635522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Invoice on Order</source>
+          <target>Zur Auftragsabrechn. markiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control MarkedToInvoiceSalesLineFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 911970030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Line Qty.</source>
+          <target>VK-Zeilenmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control SalesLineQty - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 2761071630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Budget</source>
+          <target>Restbudget</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control BudgetLeftSalesLineQtyFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 3466500051 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoiced</source>
+          <target>Abgerechnet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvoicedSalesLineQtyFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1849347504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget After Billing</source>
+          <target>Restbudget nach Abrechn.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvResultSalesLineQtyFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 2937793350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Invoice on Order</source>
+          <target>Zur Auftragsabrechn. markiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control MarkedToInvoiceSalesLineQtyFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 3297060448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Suggestion Name</source>
+          <target>Vorschlagname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control CurrentJnlBatchNameFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 1273682928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Qty.</source>
+          <target>Abrechnungsmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control DeductionQuantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 4186615095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Line Amount</source>
+          <target>Rechnungsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvoiceAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 855772814 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Line,Budget Lines,Line Activities, ,Blank</source>
+          <target>PSP-Zeile,Budgetzeilen,Aufgaben, ,Leer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control InvoicingIntegration - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 3826228407 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unbilled Work</source>
+          <target>N. abgerechn. Leistungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control OutstandingSalesTotalPrice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Control 609988052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sell-to Customer No.</source>
+          <target>Verk. an Deb.-Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Control SellToCustomerNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 3200314109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Ledger Comment</source>
+          <target>Projektpostenbemerkung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CallJobLedgerComment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4125097576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the card of the customer, project, resource, item or G/L Account, depending on the indentation level of the record.</source>
+          <target>Öffnet die Karte des Debitoren, Projektes, der Ressource, des Artikels oder Sachkontos, basierend auf dem Einrückungslevel des Datensatzes.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action Card - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Card</source>
+          <target>Karte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 580309775 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the project ledger entry for the project, the wbs line, or the entry itself, depending on the indentation level of the record.</source>
+          <target>Zeigt die Projektposten für das Projekt, die PSP-Zeile oder den Posten selbst, basierend auf dem Einrückungslevel des Datensatzes.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action ShowJobLedgerEntry - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 580309775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Project Ledger Entry</source>
+          <target>Projektposten anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action ShowJobLedgerEntry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 3950567788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show WBS</source>
+          <target>PSP anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action ShowPSP - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4238622842 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Edit Project Ledger Entry</source>
+          <target>Projektposten bearbeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action ChangejobledgerentryAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 3039742420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Switch Order</source>
+          <target>Auftragszuordnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action ChangeOrder - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 2666770118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Close Entries Before Billing</source>
+          <target>Proj.-Posten o. Abrechn. schließen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CloseJobLederEntrywithoutinvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 2666770118 - Method 1377591017 - NamedType 1162910343" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to close the selected project ledger entries without billing them?</source>
+          <target>Sollen die markierten Projektposten ohne Abrechnung geschlossen werden?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CloseJobLederEntrywithoutinvoice - Method OnAction - NamedType CloseWithoutInvoiceQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 2666770118 - Method 1377591017 - NamedType 3893206449" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You have selected an invoice suggestion line with no relation to a project ledger entry. (Line No. %1 - %2).</source>
+          <target>Es wurde eine Abrechnungszeile markiert, die nicht auf einen Projektposten verweist. (Zeilennummer %1 - %2)</target>
+          <note from="Developer" annotates="general" priority="2">%1 = "Line No.",%2 = Description</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CloseJobLederEntrywithoutinvoice - Method OnAction - NamedType InvoiceSuggLineNotJobLedgerEntryErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 1155137290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Invoices</source>
+          <target>Abrechnung erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CreateInvoices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 1155137290 - Method 1377591017 - NamedType 2284684092" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Are you sure you want to create invoices?</source>
+          <target>Möchten Sie die Abrechnung(en) wirklich erzeugen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CreateInvoices - Method OnAction - NamedType CreateInvoicesQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 1759891320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Suggestion Lines</source>
+          <target>Vorschlagszeilen erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action CreateInvoiceSuggestionLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 1532466737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Level</source>
+          <target>Ebene Löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action DeleteLevel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 1532466737 - Method 1377591017 - NamedType 3571753590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletes the following active level, including any substructure: %1. Are you sure you want to continue?</source>
+          <target>Möchten Sie die aktuelle Ebene %1 mit Unterstruktur löschen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action DeleteLevel - Method OnAction - NamedType DeleteLevelWithSubStructureQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 261563210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Sales Order Ref.</source>
+          <target>Auftragszuordnung lösen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action DeleteSalesOrderRef - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 5339089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Billing Cap</source>
+          <target>Deckelungsvorschlag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action DeliminationSuggestion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4092956569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reads the usage quantities and the sales orders again, e.g. after usage was posted or an order was released while the page was open.</source>
+          <target>Liest die Verbrauchsmengen und die Verkaufsaufträge neu, z. B. wenn bei geöffneter Seite Verbrauch gebucht oder ein Auftrag freigegeben wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action HISRefreshValues - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4092956569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refresh Values</source>
+          <target>Werte aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action HISRefreshValues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4072450320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Increase Sales Line</source>
+          <target>Auftragszeile erhöhen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action IncreaseSalesOrderLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4072450320 - Method 1377591017 - NamedType 2919189015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A sales line has not been assigned.</source>
+          <target>Es wurde keine Verkaufszeile zugeteilt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action IncreaseSalesOrderLine - Method OnAction - NamedType NoCorrespondingSalesLineErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4072450320 - Method 1377591017 - NamedType 2700996742" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The sales order could not be found.</source>
+          <target>Der Verkaufsauftrag wurde nicht gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action IncreaseSalesOrderLine - Method OnAction - NamedType NoSalesLineErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 4072450320 - Method 1377591017 - NamedType 1223462484" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This function is only used for time &amp; materials billing.</source>
+          <target>Diese Funktion ist nur für Abrechnung nach Aufwand vorgesehen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action IncreaseSalesOrderLine - Method OnAction - NamedType OnlyForOnCostErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 256094141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Documents</source>
+          <target>Projektbelege</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action JobDocuments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 411334981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Report by Sales Order</source>
+          <target>Bericht nach Auftrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action ReportbySalesOrder - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 973737240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct Invoice Multiple</source>
+          <target>Direktrechn. setzen (für markierte)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action SetDirectInvoicefmarked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 2094129677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice on Order Multiple</source>
+          <target>Auftragsabrechn. setzen (für markierte)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action SetInvoiceSOLinefmarked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 2646488239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prepare for Billing Multiple</source>
+          <target>Abr.-Vorbereitung setzen (für markierte)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action SetPrepareSOfmarked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1093384889 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Start</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInvoiceSuggestion - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3574659412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Budget Change Log List</source>
@@ -24710,6 +25364,12 @@
           <target>Budgetzeilen per Aufwandstyp</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Query HISBudgetLinesPerEffortType - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 3540951973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Suggestion Usage Quantities</source>
+          <target>Abrechnungsvorschlag Verbrauchsmengen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query HISInvSugQtyUsage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3938071139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>WBS Field Totals with HIS Fields</source>
