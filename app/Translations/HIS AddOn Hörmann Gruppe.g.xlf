@@ -4273,10 +4273,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadXMLDefinitionFromFile - NamedType ErrXMLLoad</note>
         </trans-unit>
-        <trans-unit id="Table 2422338026 - Method 617914005 - NamedType 1143439836" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 2422338026 - Method 426790643 - NamedType 1143439836" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Excel Import/Export Definition found for page %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method RunExcelDefinition - NamedType ErrNoMappingFoundLabel</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method RunExcelDefinitionWithFilter - NamedType ErrNoMappingFoundLabel</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Method 4244920748 - NamedType 2003892702" size-unit="char" translate="yes" xml:space="preserve">
           <source>WHERE(%1=CONST(</source>
@@ -4617,6 +4617,16 @@
           <source>Offen,Freigegeben</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3053040044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If enabled, the filter of the calling page record is merged into the View Formula when running the mapping.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Use Page Filter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3053040044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Page Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Use Page Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2968160613 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %2=Parameter Value 2, %6=Date Filter Value, %7=Period Filter Value</source>
@@ -19927,6 +19937,11 @@
           <source>SUM(%1%2:%3%4)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method InsertMappedDetails - NamedType SumLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2645057153 - Method 709239512 - NamedType 1539270185" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The table of the passed record (%1) does not match the main table of mapping %2 (%3).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method SetViewFromRecord - NamedType TableMismatchErr</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Method 3315829157 - NamedType 3051314275" size-unit="char" translate="yes" xml:space="preserve">
           <source>SUM(%1%2:%3%4)</source>
