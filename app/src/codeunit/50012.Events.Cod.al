@@ -358,6 +358,27 @@ codeunit 50012 "HIS Events"
     // Stop HIS Ticket#200173512
 
     // Start HIS Ticket#200180866
+    // HOER83-101
+    [EventSubscriber(ObjectType::Page, Page::HISReducedPSPLineListPart, OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterReducedPSPLineListPartValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    begin
+        OnAfterKVSPSAJobPSPLineListPartValidateHisApprovedOn(Rec, xRec);
+    end;
+
+    // HOER83-101
+    [EventSubscriber(ObjectType::Page, Page::HISReducedPSPWithBudget, OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterReducedPSPWithBudgetValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    begin
+        OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(Rec, xRec);
+    end;
+
+    // HOER83-101
+    [EventSubscriber(ObjectType::Page, Page::HISPSPWithBudgetNoFlowFields, OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterPSPWithBudgetNoFlowFieldsValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    begin
+        OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(Rec, xRec);
+    end;
+
     [EventSubscriber(ObjectType::Page, Page::"KVSPSAPSP Lines with Budget", OnAfterValidateEvent, 'HISApproved on', false, false)]
     local procedure OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
     var
