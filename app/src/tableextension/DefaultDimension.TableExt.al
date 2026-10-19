@@ -1,4 +1,4 @@
-tableextension 50078 HISDefaultDimension extends "Default Dimension"
+tableextension 50333 HISDefaultDimension extends "Default Dimension"
 {
     keys
     {
