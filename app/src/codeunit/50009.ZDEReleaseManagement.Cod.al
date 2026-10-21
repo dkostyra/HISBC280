@@ -91,7 +91,9 @@ codeunit 50009 HISZDEReleaseManagement
             // find time entry for time account
             EmployeeFieldLineTVX.Reset();
             EmployeeFieldLineTVX.SetRange("W/Employee No.", EmployeeTVX."No.");
-            EmployeeFieldLineTVX.SetRange("W/From Date", PostingDate);
+            //EmployeeFieldLineTVX.SetRange("W/From Date", PostingDate);
+            EmployeeFieldLineTVX.SetFilter("W/From Date", '<=%1', PostingDate);
+            EmployeeFieldLineTVX.SetFilter("W/To Date", '>=%1', PostingDate);
             EmployeeFieldLineTVX.SetRange("W/Status Appl. Management", EmployeeFieldLineTVX."W/Status Appl. Management"::Approved);
             EmployeeFieldLineTVX.SetRange("W/Time Acc. No. - Miss. Day 1", TimeAccountTVX."No.");
             if not EmployeeFieldLineTVX.IsEmpty then
