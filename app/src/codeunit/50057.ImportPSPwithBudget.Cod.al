@@ -249,12 +249,12 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetEntry.Insert(true);
             KVSPSAJobBudgetEntry.Validate("Job No.");
             KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
-            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
+            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandsbetrag, 0.01));
 
             if PSPLine."Unit of Measure Code" = 'STD' then
                 KVSPSAJobBudgetEntry.Validate(Quantity, Round(KVSPSAJobBudgetEntry.Quantity, 1));
-            if Imp.Einstandsbetrag <> 0 then
-                KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandsbetrag / Imp.Menge, 0.01));
+            //if Imp.Einstandsbetrag <> 0 then
+            //    KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandsbetrag / Imp.Menge, 0.01));
             KVSPSAJobBudgetEntry.Modify(true);
             if Imp.Einstandsbetrag <> 0 then
                 KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", Round((Imp.Einstandsbetrag / Imp.Menge), 0.01));
