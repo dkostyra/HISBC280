@@ -215,18 +215,25 @@ tabledata "KVSPSA Job Budget Entry" = rm;
     begin
         if JobNo = '' then
             exit;
+        // HOER84-27: Job.Modify fires the global database triggers (change log, Aptean workflow) for every PSP line modification,
+        // so the job is only read partially and only modified when DB1/DB2 actually change
+        Job.SetLoadFields(HISDB1, HISDB2);
         if not Job.Get(JobNo) then
             exit;
 
         PSPLine.SetRange("Job No.", JobNo);
         PSPLine.SetRange(Active, true);
         PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
+        PSPLine.SetLoadFields("Total Price (LCY)", HISPSPTotalCostWithOhL1LCY, HISPSPTotalCostWithOhL2LCY);
         if PSPLine.FindSet(false) then
             repeat
                 TotalPriceLCY += PSPLine."Total Price (LCY)";
                 TotalCostOhL1LCY += PSPLine.HISPSPTotalCostWithOhL1LCY;
                 TotalCostOhL2LCY += PSPLine.HISPSPTotalCostWithOhL2LCY;
             until PSPLine.Next() = 0;
+
+        if (Job.HISDB1 = TotalPriceLCY - TotalCostOhL1LCY) and (Job.HISDB2 = TotalPriceLCY - TotalCostOhL2LCY) then
+            exit;
 
         Job.HISDB1 := TotalPriceLCY - TotalCostOhL1LCY;
         Job.HISDB2 := TotalPriceLCY - TotalCostOhL2LCY;
