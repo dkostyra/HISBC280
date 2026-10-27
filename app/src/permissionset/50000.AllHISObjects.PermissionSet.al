@@ -223,6 +223,7 @@ permissionset 50000 HISAllHISObjects
         codeunit HISContactEventSub = X,
         codeunit "HISConvert Advance Tags" = X,
         codeunit HISConvertEnum = X,
+        codeunit HISCopyPSPManualSubscribers = X,
         codeunit HISCopyPSPTemplateMgmt = X,
         codeunit HISCreateJobWithTemplate = X,
         codeunit HISCRKAccountPosting = X,

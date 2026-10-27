@@ -205,15 +205,20 @@ tabledata "KVSPSA Job Budget Entry" = rm;
         UpdateJobContribMargin(Rec."Job No.");
     end;
 
-    local procedure UpdateJobContribMargin(JobNo: Code[20])
+    internal procedure UpdateJobContribMargin(JobNo: Code[20])
     var
         Job: Record Job;
         PSPLine: Record KVSPSAJobPSPLine;
         TotalPriceLCY: Decimal;
         TotalCostOhL1LCY: Decimal;
         TotalCostOhL2LCY: Decimal;
+        IsHandled: Boolean;
     begin
         if JobNo = '' then
+            exit;
+        // HOER84-27: the WBS copy suspends the update per line and recalculates once at the end (HISCopyPSPManualSubscribers)
+        HISOnBeforeUpdateJobContribMargin(JobNo, IsHandled);
+        if IsHandled then
             exit;
         // HOER84-27: Job.Modify fires the global database triggers (change log, Aptean workflow) for every PSP line modification,
         // so the job is only read partially and only modified when DB1/DB2 actually change
@@ -238,6 +243,11 @@ tabledata "KVSPSA Job Budget Entry" = rm;
         Job.HISDB1 := TotalPriceLCY - TotalCostOhL1LCY;
         Job.HISDB2 := TotalPriceLCY - TotalCostOhL2LCY;
         Job.Modify(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure HISOnBeforeUpdateJobContribMargin(JobNo: Code[20]; var IsHandled: Boolean)
+    begin
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", OnAfterDeleteEvent, '', false, false)]
