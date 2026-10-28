@@ -86,6 +86,10 @@ table 50019 "HISDimension Mapping"
                 Resource: Record Resource;
                 Vendor: Record Vendor;
             begin
+                if rec."Responsible Code" = '' then begin
+                    "Responsible Name" := '';
+                    exit;
+                end;
                 case "Responsible Type" of
                     "Responsible Type"::Vendor:
                         begin

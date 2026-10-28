@@ -137,6 +137,16 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
         {
             Caption = 'Vendor Item No.';
             DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if Rec.Type <> Rec.Type::Item then
+                    exit;
+                if Rec."No." <> '' then
+                    exit;
+                if Rec."HISVendor Item No." = '' then
+                    exit;
+                Rec.validate("No.", GetItemByVendorItemNo(Rec."HISVendor Item No."));
+            end;
         }
         field(50011; "HISPurchase By Vendor Name"; Text[100])
         {
@@ -729,5 +739,39 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+    end;
+
+    local procedure GetItemByVendorItemNo(VendorItemNo: Text[100]): Code[20]
+    var
+        Item: record Item;
+        ItemList: page "Item List";
+    begin
+        if VendorItemNo = '' then
+            exit('');
+
+        if Rec.Type <> Rec.Type::Item then
+            exit('');
+
+        if Rec."No." <> '' then
+            exit('');
+
+        if Rec."HISVendor Item No." = '' then
+            exit('');
+        item.setrange("Vendor Item No.", VendorItemNo);
+        if Item.IsEmpty then
+            exit('');
+        item.FindSet();
+        if item.Count = 1 then
+            exit(item."No.")
+        else
+            if GuiAllowed then begin
+                ItemList.LookupMode := true;
+                Itemlist.SetTableView(item);
+                if Itemlist.RunModal() = Action::LookupOK then begin
+                    Itemlist.GetRecord(item);
+                    exit(item."No.");
+                end;
+            end else
+                exit(item."No.")
     end;
 }
