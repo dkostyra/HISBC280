@@ -1,12 +1,12 @@
-// HOER83-101: Copy of page 5026056 "KVSPSAPSP Lines with Budget" (KUMAVISION project 25.6, branch Hoermann-25.5) including the
-// HIS page extension 50223 HISKVSPSAPSPLineswithBudget. The FlowFields of the WBS line are not shown directly, their values come
-// from HISReducedPSPMgt, which reads them with a few grouped queries when the page is opened. The page is opened without
-// recalculating the WBS (CalculatePSPLines), the sum lines are calculated in memory.
-page 50120 HISReducedPSPWithBudget
+// HOER83-101: Copy of page 5026056 "HISKVSPSAPSP Lines with Budget" (KUMAVISION project 25.6, branch Hoermann-25.5) including the
+// HIS page extension 50223 HISKVSPSAPSPLineswithBudget, based on HISReducedPSPWithBudget. All controls of FlowFields of the WBS
+// line are removed, as BC 25 also calculates the FlowFields of hidden controls. The page is opened without recalculating the WBS
+// (CalculatePSPLines) and without FillSumLinesForPage and CalculatePurchaseLiabilityLCY, it shows the stored values of the lines.
+page 50131 HISPSPWithBudgetNoFlowFields
 {
     ApplicationArea = All;
     AutoSplitKey = true;
-    Caption = 'WBS Lines Incl. Budget Lines (Reduced)';
+    Caption = 'WBS Lines Incl. Budget Lines (without FlowFields)';
     DataCaptionExpression = GetCaption();
     DelayedInsert = true;
     DeleteAllowed = false;
@@ -41,11 +41,6 @@ page 50120 HISReducedPSPWithBudget
                         begin
                             MyLineStyle := Rec.GetLineTypeStyle(false);
                         end;
-                    }
-                    field(AssignedasMilestoneBase; Rec."Assigned as Milestone Base")
-                    {
-                        DrillDown = false;
-                        Visible = false;
                     }
                     field(Type; Rec.Type)
                     {
@@ -386,11 +381,6 @@ page 50120 HISReducedPSPWithBudget
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(JobInvoiceCurrencyCode; Rec."Job Invoice Currency Code")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-                    }
                     field(InvoiceCurrencyFactor; Rec."Invoice Currency Factor")
                     {
                         StyleExpr = MySumStyle;
@@ -438,40 +428,6 @@ page 50120 HISReducedPSPWithBudget
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(HISDB1; HISDB1)
-                    {
-                        AutoFormatType = 1;
-                        BlankZero = true;
-                        Caption = 'DB1';
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        ToolTip = 'DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1';
-                    }
-                    field(HISDB1Pct; HISDB1Pct)
-                    {
-                        BlankZero = true;
-                        Caption = 'DB1 %';
-                        DecimalPlaces = 2 : 2;
-                        Editable = false;
-                        ToolTip = 'DB1 % = DB1 / VK-Betrag x 100';
-                    }
-                    field(HISDB2; HISDB2)
-                    {
-                        AutoFormatType = 1;
-                        BlankZero = true;
-                        Caption = 'DB2';
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        ToolTip = 'DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2';
-                    }
-                    field(HISDB2Pct; HISDB2Pct)
-                    {
-                        BlankZero = true;
-                        Caption = 'DB2 %';
-                        DecimalPlaces = 2 : 2;
-                        Editable = false;
-                        ToolTip = 'DB2 % = DB2 / VK-Betrag x 100';
-                    }
                     field(LineDiscountAmountLCY; Rec."Line Discount Amount (LCY)")
                     {
                         StyleExpr = MySumStyle;
@@ -493,172 +449,6 @@ page 50120 HISReducedPSPWithBudget
                     field("Actual Profit Percent"; Rec."Actual Profit Percent")
                     {
                         StyleExpr = MySumStyle;
-                    }
-                    field(SalesQuoteAmount; TempValues."Sales Quote Amount")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sales Quote Amount");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesAmountField(0);
-                        end;
-                    }
-                    field(SalesOrderAmount; TempValues."Sales Order Amount")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sales Order Amount");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesAmountField(1);
-                        end;
-                    }
-                    field(SalesOrderOutstandingAmount; TempValues."Sales Order Outstd. Amount")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sales Order Outstd. Amount");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesAmountField(1);
-                        end;
-                    }
-                    field(SalesInvoiceAmount; TempValues."Sales Invoice Amount")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sales Invoice Amount");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesAmountField(2);
-                        end;
-                    }
-                    field(UsageQuantityBase; TempValues."Usage Quantity (Base)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Usage Quantity (Base)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownUsageField(true);
-                        end;
-                    }
-                    field(UsageTotalCostLCY; TempValues."Usage Total Cost (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Usage Total Cost (LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownUsageField();
-                        end;
-                    }
-                    field(HISUsageOverheadLevel1LCY; TempValues.UsageOverheadLevel1LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageOverheadLevel1LCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsageOverheadLevel2LCY; TempValues.UsageOverheadLevel2LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageOverheadLevel2LCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsgAdministrationOhLCY; TempValues.UsageAdministrationOhLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageAdministrationOhLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsageSalesOverheadLCY; TempValues.UsageSalesOverheadLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageSalesOverheadLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsgRiskOverheadLCY; TempValues.UsageRiskOverheadLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsgRiskOverheadLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsageInterestOverheadLCY; TempValues.UsageInterestOverheadLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageInterestOverheadLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsageTotalCostWithOhL1LCY; TempValues.UsageTotalCostWithOhL1LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageTotalCostWithOhL1LCY);
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(HISUsageTotalCostWithOhL2LCY; TempValues.UsageTotalCostWithOhL2LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISUsageTotalCostWithOhL2LCY);
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownUsageOverhead(Rec);
-                        end;
-                    }
-                    field(UsageInvoicingQty; TempValues."Usage Invoicing Qty.")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Usage Invoicing Qty.");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownUsageField(true);
-                        end;
-                    }
-                    field(UsageTotalPriceLCY; TempValues."Usage Total Price (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Usage Total Price (LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownUsageField();
-                        end;
                     }
                     field(ShortcutDimension1Code; Rec."Shortcut Dimension 1 Code")
                     {
@@ -766,22 +556,12 @@ page 50120 HISReducedPSPWithBudget
                             Rec.ValidateShortcutDimCode(8, GlobalShortcutDimCode[8]);
                         end;
                     }
-                    field(BeginningText; Rec."Previous Text")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-                    }
                     field(Blocked; Rec.Blocked)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
                     field(CalcOutstSalesPriceType; Rec."Calc. Outst. Sales Price Type")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-                    }
-                    field(Comment; Rec.Comment)
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
@@ -796,37 +576,10 @@ page 50120 HISReducedPSPWithBudget
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(EndingText; Rec."After Text")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-                    }
                     field(IgnorePaymPlaninInvSugg; Rec."Ignore Paym.-Plan in Inv-Sugg.")
                     {
                         StyleExpr = MySumStyle;
                         Visible = false;
-                    }
-                    field(NoofPrecursors; Rec."No. of Precursors")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.ShowTaskLinksToLine();
-                            CurrPage.Update(false);
-                        end;
-                    }
-                    field(NoofSuccessors; Rec."No. of Successors")
-                    {
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.ShowTaskLinksFromLine();
-                            CurrPage.Update(false);
-                        end;
                     }
                     field(PrecursorsField; Rec.Precursors)
                     {
@@ -855,295 +608,12 @@ page 50120 HISReducedPSPWithBudget
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field(QtyJobBudget; TempValues."Qty. (Job Budget)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Qty. (Job Budget)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownBudgetField();
-                        end;
-                    }
-                    field(QtyICObligoBase; TempValues."Qty. IC Obligo (Base)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Qty. IC Obligo (Base)");
-                        Editable = false;
-                        ApplicationArea = KVSPSAIC;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownICObligo(Rec);
-                        end;
-                    }
-                    field(SaleTotalCostLCY; TempValues."Sale - Total Cost (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sale - Total Cost (LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesField();
-                        end;
-                    }
-                    field(SaleTotalPriceLCY; TempValues."Sale - Total Price (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sale - Total Price (LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesField();
-                        end;
-                    }
-                    field(SaleDiscountAmountLCY; TempValues."Sale - Discount Amount (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sale - Discount Amount (LCY)");
-                        Editable = false;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesField();
-                        end;
-                    }
-                    field(SaleLineAmountLCY; TempValues."Sale - Line Amount (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sale - Line Amount (LCY)");
-                        Editable = false;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesField();
-                        end;
-                    }
-                    field(SaleQuantityBase; TempValues."Sale Quantity (Base)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Sale Quantity (Base)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownSalesField();
-                        end;
-                    }
-                    field(QtypostInvLedger; TempValues."Qty. post. Inv. Ledger")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Qty. post. Inv. Ledger");
-                        Editable = false;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownPostedInvoiceLedger(Rec);
-                        end;
-                    }
-                    field(InvQtypostInvLedger; TempValues."Inv. Qty. post. Inv. Ledger")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Inv. Qty. post. Inv. Ledger");
-                        Editable = false;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownPostedInvoiceLedger(Rec);
-                        end;
-                    }
-                    field(TotalCostBudgetLCY; TempValues."Total Cost (Budget LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Total Cost (Budget LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownBudgetField();
-                        end;
-                    }
-                    field(HISBudgetOverheadLevel1LCY; TempValues.BudgetOverheadLevel1LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetOverheadLevel1LCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetOverheadLevel2LCY; TempValues.BudgetOverheadLevel2LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetOverheadLevel2LCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetAdministrOhLCY; TempValues.BudgetAdministrOhLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetAdministrOhLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetSalesOverheadLCY; TempValues.BudgetSalesOverheadLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetSalesOverheadLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetRiskOverheadLCY; TempValues.BudgetRiskOverheadLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetRiskOverheadLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetInterestOverheadLCY; TempValues.BudgetInterestOverheadLCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetInterestOverheadLCY);
-                        Editable = false;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetTotalCostWithOhL1LCY; TempValues.BudgetTotalCostWithOhL1LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetTotalCostWithOhL1LCY);
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(HISBudgetTotalCostWithOhL2LCY; TempValues.BudgetTotalCostWithOhL2LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISBudgetTotalCostWithOhL2LCY);
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownBudgetOverhead(Rec);
-                        end;
-                    }
-                    field(TotalPriceBudgetLCY; TempValues."Total Price (Budget LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Total Price (Budget LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownBudgetField();
-                        end;
-                    }
-                    field(TotalPriceICObligoLCY; TempValues."Total Price IC Obligo (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Total Price IC Obligo (LCY)");
-                        Editable = false;
-                        ApplicationArea = KVSPSAIC;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownICObligo(Rec);
-                        end;
-                    }
-                    field(CommitmentLCY; TempValues."Commitment (LCY)")
-                    {
-                        Caption = 'Purchase Commitment (LCY)';
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownCommitment();
-                        end;
-                    }
-                    field(HISCommitmentwOHLvl1LCY; TempValues.CommitmentWithOHLvl1LCY)
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption(HISCommitmentWithOHLvl1LCY);
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownCommitmentWithOverhead(Rec);
-                        end;
-                    }
-                    field(StockLiability; TempValues."Stock Liability (LCY)")
-                    {
-                        Caption = 'Stock Commitment (LCY)';
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownStockLiability(Rec);
-                        end;
-                    }
-                    field(TimeCommitment; TempValues."Time Commitment")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Time Commitment");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownTimeCommitment(0);
-                        end;
-                    }
-                    field(TimeCostCommitmentLCY; TempValues."Time Cost Commitment (LCY)")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("Time Cost Commitment (LCY)");
-                        Editable = false;
-                        StyleExpr = MySumStyle;
-                        Visible = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            Rec.DrillDownTimeCommitment(1);
-                        end;
-                    }
                     field(SubprojectManager; Rec."Subproject Manager")
                     {
                         Visible = false;
                     }
-                    field(SubprojectManagerName; Rec."Subproject Manager Name")
-                    {
-                        Visible = false;
-                    }
                     field("Sell-to Customer No."; Rec."Sell-to Customer No.") { }
-                    field("Sell-to Customer Name"; Rec."Sell-to Customer Name") { }
                     field("Bill-to Customer No."; Rec."Bill-to Customer No.")
-                    {
-                        Editable = false;
-                        Visible = false;
-                    }
-                    field("Bill-to Customer Name"; Rec."Bill-to Customer Name")
                     {
                         Editable = false;
                         Visible = false;
@@ -1218,16 +688,6 @@ page 50120 HISReducedPSPWithBudget
                         StyleExpr = MySumStyle;
                         Visible = false;
                     }
-                    field("HISCalc. Amount"; TempValues."Calc. Amount")
-                    {
-                        CaptionClass = '3,' + Rec.FieldCaption("HISCalc. Amount");
-                        Editable = false;
-
-                        trigger OnDrillDown()
-                        begin
-                            ReducedPSPMgt.DrillDownCalcAmount(Rec);
-                        end;
-                    }
                     field(HISTotalCostLCYFC; Rec.HISTotalCostLCYFC)
                     {
                         StyleExpr = MySumStyle;
@@ -1284,7 +744,7 @@ page 50120 HISReducedPSPWithBudget
                 UpdatePropagation = Both;
                 Visible = GlobalPSPDistributionMatrixVisible;
             }
-            part(SubFormBudgLines; KVSPSAJobBudgetForPSPView)
+            part(SubFormBudgLines; HISPSPBudgetLinesNoFlowFields)
             {
                 SubPageLink =
                     "Job No." = field("Job No."),
@@ -1293,20 +753,7 @@ page 50120 HISReducedPSPWithBudget
                     "PSP Line No." = field("Line No.");
                 UpdatePropagation = Both;
             }
-            part(DistributionBudgetMatrix; KVSPSADistributionBudgetMatrix)
-            {
-                ApplicationArea = KVSPSARPDB;
-                Provider = SubFormBudgLines;
-                SubPageLink =
-                    "PSP Line No." = field("PSP Line No."),
-                    "Job No." = field("Job No."),
-                    "Version No." = field("Version No."),
-                    "Job Budget Name" = field("Job Budget Name"),
-                    "Line No." = field("Line No."),
-                    Quantity = field(Quantity);
-                UpdatePropagation = Both;
-                Visible = GlobalBudgetDistributionMatrixVisible;
-            }
+            // The part DistributionBudgetMatrix of the standard page is removed, it is linked to the FlowField Quantity of the budget line
         }
         area(FactBoxes)
         {
@@ -1820,7 +1267,6 @@ page 50120 HISReducedPSPWithBudget
 
                         JobPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         JobPSPHeader.AddNewPSPPartsFromTemplate();
-                        ReducedPSPMgt.Invalidate();
                     end;
                 }
                 action(CarryOutPositionNumbering)
@@ -2177,34 +1623,6 @@ page 50120 HISReducedPSPWithBudget
                         end;
                     end;
                 }
-                action(HISRefreshValues)
-                {
-                    Caption = 'Refresh Values';
-                    Image = RefreshLines;
-                    ToolTip = 'Reads the usage, commitment, sales and budget values of all WBS lines again, e.g. after documents were posted or created.';
-
-                    trigger OnAction()
-                    begin
-                        ReducedPSPMgt.Invalidate();
-                        CurrPage.Update(false);
-                    end;
-                }
-                action(HISExportComparison)
-                {
-                    Caption = 'Compare with Standard WBS';
-                    Image = CompareCOA;
-                    ToolTip = 'Exports the values of all WBS lines to Excel, as the standard pages and as this page show them, with the differences.';
-
-                    trigger OnAction()
-                    var
-                        JobPSPHeader: Record KVSPSAJobPSPHeader;
-                    begin
-                        JobPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
-                        ReducedPSPMgt.ExportComparison(JobPSPHeader, Rec.GetFilter("Date Filter"));
-                        ReducedPSPMgt.Invalidate();
-                        CurrPage.Update(false);
-                    end;
-                }
                 action(UpdateSumsnotinvoicedAmounts)
                 {
                     Caption = 'Update Totals and Unbilled Work';
@@ -2220,7 +1638,6 @@ page 50120 HISReducedPSPWithBudget
                         JobPSPHeader.Get(Rec."Job No.", Rec."Job Budget Name", Rec."Version No.");
                         JobPSPHeader.SetFilter("Date Filter", Rec.GetFilter("Date Filter"));
                         GeneralFunctionsPSA.UpdatePSP(JobPSPHeader);
-                        ReducedPSPMgt.Invalidate();
                         CurrPage.Update(false);
                     end;
                 }
@@ -2336,7 +1753,7 @@ page 50120 HISReducedPSPWithBudget
                             repeat
                                 OrderNoText := JobPSPLine."Job No." + '-' + JobPSPLine."HISInstallation Site";
                                 if StrLen(OrderNoText) <= 20 then
-                                    HandymanMgt.ExportToHandyman(JobPSPLine, Job)
+                                    HandymanMgt.CheckAndExportToHandyman(JobPSPLine, Job)
                                 else begin
                                     TooLongOrderNo := OrderNoText;
                                     TooLong := true;
@@ -2463,7 +1880,6 @@ page 50120 HISReducedPSPWithBudget
                 actionref(Statistics_Promoted; Statistics) { }
                 actionref(ResourcePlanner_Promoted; ResourcePlanner) { }
                 actionref(PSPScheduling_Promoted; PSPScheduling) { }
-                actionref(HISRefreshValues_Promoted; HISRefreshValues) { }
                 actionref(UpdateSumsnotinvoicedAmounts_Promoted; UpdateSumsnotinvoicedAmounts) { }
                 actionref(TransferCostFromBudget_Promoted; TransferCostfrombudget) { }
                 actionref(JobBankAccounts_Promoted; JobBankAccounts) { }
@@ -2475,7 +1891,6 @@ page 50120 HISReducedPSPWithBudget
                 actionref(HISJobReporting_Promoted; HISJobReporting) { }
                 actionref(Print_Promoted; Print) { }
                 actionref(HISJobCosts_Promoted; HISJobCosts) { }
-                actionref(HISExportComparison_Promoted; HISExportComparison) { }
             }
             group(Category_Distribution)
             {
@@ -2542,6 +1957,8 @@ page 50120 HISReducedPSPWithBudget
             GlobalOpenFromJobArchived := Job.KVSPSAArchived;
             if GlobalOpenFromJobArchived then
                 CurrPage.Editable := false;
+
+            CurrPage.SubFormBudgLines.Page.SetOpenFromJobArchived(GlobalOpenFromJobArchived);
         end;
 
         JobPSPLine.FilterGroup(0);
@@ -2560,10 +1977,7 @@ page 50120 HISReducedPSPWithBudget
         GlobalDescriptionIndent := Rec.Indentation;
         GlobalShowClearIndentation := Rec.Indentation > 0;
 
-        // Instead of FillSumLinesForPage and CalculatePurchaseLiabilityLCY of the standard page
-        ReducedPSPMgt.GetValues(Rec, TempValues);
-        ReducedPSPMgt.ApplyToPSPLine(Rec, TempValues);
-        CalcContributionMargins();
+        // FillSumLinesForPage and CalculatePurchaseLiabilityLCY of the standard page are omitted, they calculate FlowFields
 
         MySumStyle := Rec.GetLineTypeStyle(true);
         MyLineStyle := Rec.GetLineTypeStyle(false);
@@ -2592,24 +2006,11 @@ page 50120 HISReducedPSPWithBudget
         GlobalTypeChosen := Rec.Type = Rec.Type::"Work Package";
         GlobalShowClearIndentation := Rec.Indentation > 0;
         SetControls();
-
-        // Budget lines may have been changed in the subpage without modifying the WBS line
-        if ReducedPSPMgt.RefreshBudgetValues(Rec) then begin
-            ReducedPSPMgt.GetValues(Rec, TempValues);
-            ReducedPSPMgt.ApplyToPSPLine(Rec, TempValues);
-            CalcContributionMargins();
-        end;
-    end;
-
-    trigger OnModifyRecord(): Boolean
-    begin
-        ReducedPSPMgt.RestoreStoredFields(Rec);
     end;
 
     var
+        GlobalCaptionJob: Record Job;
         GlobalJobsSetup: Record "Jobs Setup";
-        TempValues: Record HISReducedPSPBuffer temporary;
-        ReducedPSPMgt: Codeunit HISReducedPSPMgt;
         GlobalBudgetCalcEditable: Boolean;
         GlobalBudgetDistributionMatrixVisible: Boolean;
         GlobalCalledByDistribution: Boolean;
@@ -2623,10 +2024,6 @@ page 50120 HISReducedPSPWithBudget
         GlobalTaskEditable: Boolean;
         GlobalTypeChosen: Boolean;
         GlobalShortcutDimCode: array[8] of Code[20];
-        HISDB1: Decimal;
-        HISDB1Pct: Decimal;
-        HISDB2: Decimal;
-        HISDB2Pct: Decimal;
         GlobalDescriptionIndent: Integer;
         MyLineStyle: Text;
         MySumStyle: Text;
@@ -2634,23 +2031,6 @@ page 50120 HISReducedPSPWithBudget
     local procedure SetControls()
     begin
         GlobalBudgetCalcEditable := Rec.Type in [Rec.Type::"Work Package", Rec.Type::"Begin-Total"];
-    end;
-
-    /// <summary>
-    /// Same as OnAfterGetRecord of HISKVSPSAPSPLineswithBudget, but with the budget overheads from the in-memory values
-    /// instead of the FlowFields, so sum lines use the summed overheads of their work packages.
-    /// </summary>
-    local procedure CalcContributionMargins()
-    begin
-        HISDB1 := Rec."Total Price (LCY)" - TempValues.BudgetTotalCostWithOhL1LCY;
-        HISDB2 := Rec."Total Price (LCY)" - TempValues.BudgetTotalCostWithOhL2LCY;
-        if Rec."Total Price (LCY)" <> 0 then begin
-            HISDB1Pct := HISDB1 / Rec."Total Price (LCY)" * 100;
-            HISDB2Pct := HISDB2 / Rec."Total Price (LCY)" * 100;
-        end else begin
-            HISDB1Pct := 0;
-            HISDB2Pct := 0;
-        end;
     end;
 
     local procedure SetActivityCodeEditable()
@@ -2719,9 +2099,11 @@ page 50120 HISReducedPSPWithBudget
 
     local procedure GetCaption(): Text
     begin
-        // Same caption as HISKVSPSAPSPLineswithBudget
-        Rec.CalcFields("HISJob Decription");
-        exit(StrSubstNo('%1 - %2 - %3', Rec."Job No.", Rec."HISJob Decription", Rec."Version No."));
+        // Same caption as HISKVSPSAPSPLineswithBudget, the job description is read once instead of the FlowField "HISJob Decription"
+        if GlobalCaptionJob."No." <> Rec."Job No." then
+            if not GlobalCaptionJob.Get(Rec."Job No.") then
+                Clear(GlobalCaptionJob);
+        exit(StrSubstNo('%1 - %2 - %3', Rec."Job No.", GlobalCaptionJob.Description, Rec."Version No."));
     end;
 
     local procedure ThrowReopenPageError()
