@@ -270,7 +270,7 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                             repeat
                                 OrderNoText := JobPSPLine."Job No." + '-' + JobPSPLine."HISInstallation Site";
                                 if StrLen(OrderNoText) <= 20 then
-                                    HandymanMgt.ExportToHandyman(JobPSPLine, Job)
+                                    HandymanMgt.CheckAndExportToHandyman(JobPSPLine, Job)
                                 else begin
                                     TooLongOrderNo := OrderNoText;
                                     TooLong := true;
