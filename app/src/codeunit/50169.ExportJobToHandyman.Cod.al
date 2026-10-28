@@ -1,5 +1,70 @@
 codeunit 50169 "HISExport Job To Handyman"
 {
+    procedure CheckAndExportToHandyman(var JobPSPLine: Record KVSPSAJobPSPLine; Job: Record Job)
+    var
+        OrderStatus: Integer;
+        UpdateConfirmLbl: Label 'An active order for project %1 already exists in Handyman. Do you want to update it?';
+        NewOrderConfirmLbl: Label 'A completed order for project %1 already exists in Handyman. Do you want to create a new order?';
+    begin
+        if not HandymanSetup.Get() then
+            exit;
+
+        OrderStatus := CheckHandymanOrderExists(Job."No.", Job."Sell-to Customer No.", JobPSPLine."HISInstallation Site");
+
+        case OrderStatus of
+            1:  // Active order exists -> ask user to confirm update
+                if not Confirm(UpdateConfirmLbl, false, Job."No.") then
+                    exit;
+            2:  // Completed order exists -> ask user to confirm new order
+                if not Confirm(NewOrderConfirmLbl, false, Job."No.") then
+                    exit;
+        // 0: no order exists -> proceed without confirmation
+        end;
+
+        ExportToHandyman(JobPSPLine, Job);
+    end;
+
+    local procedure CheckHandymanOrderExists(JobNo: Code[20]; CustomerNo: Code[20]; InstallationSite: Code[10]): Integer
+    // Returns: 0 = no order found, 1 = active order found, 2 = completed order found
+    begin
+        if GetHandymanOrdersForJob(JobNo, CustomerNo, InstallationSite, 1).Count > 0 then
+            exit(1);
+        if GetHandymanOrdersForJob(JobNo, CustomerNo, InstallationSite, 2).Count > 0 then
+            exit(2);
+        exit(0);
+    end;
+
+    local procedure GetHandymanOrdersForJob(JobNo: Code[20]; CustomerNo: Code[20]; InstallationSite: Code[10]; Status: Integer): JsonArray
+    var
+        GSGOrderAPIHandler: Codeunit "GSG Orders API Handler";
+        AllOrders: JsonArray;
+        FilteredOrders: JsonArray;
+        OrderToken: JsonToken;
+        OrderObject: JsonObject;
+        HeadToken: JsonToken;
+        HeadObject: JsonObject;
+        MainOrderToken: JsonToken;
+        Param: Text;
+        // TODO: Verify exact API parameter names with GSG before go-live
+        ParamLbl: Label 'status=%1&customerId=%2&installationId=%3', locked = true;
+    begin
+        // installationId corresponds to HISInstallation Site (Teilaktivität) in BC
+        Param := StrSubstNo(ParamLbl, Format(Status), CustomerNo, InstallationSite);
+        AllOrders := GSGOrderAPIHandler.GetAllOrdersJsonArray(Param);
+
+        foreach OrderToken in AllOrders do begin
+            OrderObject := OrderToken.AsObject();
+            if OrderObject.Get('OrderHead', HeadToken) then begin
+                HeadObject := HeadToken.AsObject();
+                if HeadObject.Get('MainOrder', MainOrderToken) then
+                    if MainOrderToken.AsValue().AsText() = JobNo then
+                        FilteredOrders.Add(OrderToken);
+            end;
+        end;
+
+        exit(FilteredOrders);
+    end;
+
     procedure ExportToHandyman(var JobPSPLine: Record KVSPSAJobPSPLine; Job: Record Job)
     var
         GroupedPSPLine: Record KVSPSAJobPSPLine;
@@ -62,8 +127,8 @@ codeunit 50169 "HISExport Job To Handyman"
 
     local procedure ExportBundledOrder(var JobPSPLine: Record KVSPSAJobPSPLine; Job: Record Job)
     var
-        OrderNo: Text[20];
         FirstLine: Record KVSPSAJobPSPLine;
+        OrderNo: Text[20];
     begin
         FirstLine.CopyFilters(JobPSPLine);
         FirstLine.FindFirst();
@@ -93,6 +158,7 @@ codeunit 50169 "HISExport Job To Handyman"
 
     local procedure BuildAndSendXml(var JobPSPLine: Record KVSPSAJobPSPLine; Job: Record Job; OrderNo: Text[20])
     var
+        FirstPSPLine: Record KVSPSAJobPSPLine;
         loginIdLOC: Text;
         apiAccessTokenLOC: Text;
         httpResponseStatusCodeLOC: Integer;
@@ -105,7 +171,6 @@ codeunit 50169 "HISExport Job To Handyman"
         tmpTxt: Text;
         customerBlockedLbl: Label '%1_%2', locked = true;
         languageCodeLbl: Label '[%1]', locked = true;
-        FirstPSPLine: Record KVSPSAJobPSPLine;
     begin
         XmlDocument.ReadFrom(XMLVersionLbl + '<OrderList/>', DocProj);
         DocProj.GetRoot(RootNode);
