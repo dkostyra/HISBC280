@@ -10603,6 +10603,16 @@
           <note from="Developer" annotates="general" priority="2">de-DE=Beim Senden der XML Datei an Handyman API Connect ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method BuildAndSendXml - NamedType erroroWhileSendingFileLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 1555212686 - NamedType 3395979963" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An active order for project %1 already exists in Handyman. Do you want to update it?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method CheckAndExportToHandyman - NamedType UpdateConfirmLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 1555212686 - NamedType 2838858366" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A completed order for project %1 already exists in Handyman. Do you want to create a new order?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method CheckAndExportToHandyman - NamedType NewOrderConfirmLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2420309202 - NamedType 1023188990" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).</source>
           <note from="Developer" annotates="general" priority="2"></note>
