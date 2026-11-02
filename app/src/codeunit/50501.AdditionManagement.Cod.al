@@ -205,22 +205,31 @@ tabledata "KVSPSA Job Budget Entry" = rm;
         UpdateJobContribMargin(Rec."Job No.");
     end;
 
-    local procedure UpdateJobContribMargin(JobNo: Code[20])
+    internal procedure UpdateJobContribMargin(JobNo: Code[20])
     var
         Job: Record Job;
         PSPLine: Record KVSPSAJobPSPLine;
         TotalPriceLCY: Decimal;
         TotalCostOhL1LCY: Decimal;
         TotalCostOhL2LCY: Decimal;
+        IsHandled: Boolean;
     begin
         if JobNo = '' then
             exit;
+        // HOER84-27: the WBS copy suspends the update per line and recalculates once at the end (HISCopyPSPManualSubscribers)
+        HISOnBeforeUpdateJobContribMargin(JobNo, IsHandled);
+        if IsHandled then
+            exit;
+        // HOER84-27: Job.Modify fires the global database triggers (change log, Aptean workflow) for every PSP line modification,
+        // so the job is only read partially and only modified when DB1/DB2 actually change
+        Job.SetLoadFields(HISDB1, HISDB2);
         if not Job.Get(JobNo) then
             exit;
 
         PSPLine.SetRange("Job No.", JobNo);
         PSPLine.SetRange(Active, true);
         PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
+        PSPLine.SetLoadFields("Total Price (LCY)", HISPSPTotalCostWithOhL1LCY, HISPSPTotalCostWithOhL2LCY);
         if PSPLine.FindSet(false) then
             repeat
                 TotalPriceLCY += PSPLine."Total Price (LCY)";
@@ -228,9 +237,17 @@ tabledata "KVSPSA Job Budget Entry" = rm;
                 TotalCostOhL2LCY += PSPLine.HISPSPTotalCostWithOhL2LCY;
             until PSPLine.Next() = 0;
 
+        if (Job.HISDB1 = TotalPriceLCY - TotalCostOhL1LCY) and (Job.HISDB2 = TotalPriceLCY - TotalCostOhL2LCY) then
+            exit;
+
         Job.HISDB1 := TotalPriceLCY - TotalCostOhL1LCY;
         Job.HISDB2 := TotalPriceLCY - TotalCostOhL2LCY;
         Job.Modify(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure HISOnBeforeUpdateJobContribMargin(JobNo: Code[20]; var IsHandled: Boolean)
+    begin
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", OnAfterDeleteEvent, '', false, false)]

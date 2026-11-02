@@ -226,27 +226,29 @@ page 50134 HISInvoiceSuggestion
                 field(ProblemID; Rec."Problem ID") { }
                 field(ProblemtextFld; Rec.Problemtext) { }
                 field(InfotextFld; Rec.Infotext) { }
+                // HOER84-27: Editable depends on the row itself. The former global variable was only set in OnAfterGetCurrRecord,
+                // so after CurrPage.Update all rows got the state of the current line (e.g. a sum line) and clicks were ignored.
                 field(PrepareSalesOrder; Rec."Prepare Sales Order")
                 {
-                    Editable = GlobalInvMarkerEditable;
+                    Editable = not Rec.SumLine;
 
                     trigger OnValidate()
                     begin
-                        UpdatePage();
+                        UpdatePageAfterMarkingLine();
                     end;
                 }
                 field(Invoicesalesorderline; Rec."Invoice sales order line")
                 {
-                    Editable = GlobalInvMarkerEditable;
+                    Editable = not Rec.SumLine;
 
                     trigger OnValidate()
                     begin
-                        UpdatePage();
+                        UpdatePageAfterMarkingLine();
                     end;
                 }
                 field(CreatedirectInvoiceline; Rec."Create direct Invoiceline")
                 {
-                    Editable = GlobalInvMarkerEditable;
+                    Editable = not Rec.SumLine;
 
                     trigger OnValidate()
                     begin
@@ -1017,7 +1019,6 @@ page 50134 HISInvoiceSuggestion
                 Enum::KVSPSAPspInvoicingType::"Package Invoice"]);
 
         GlobalDeductionQtyEditable := not Rec.SumLine;
-        GlobalInvMarkerEditable := not Rec.SumLine;
 
         FillProblemText();
         FillInfoText();
@@ -1042,7 +1043,6 @@ page 50134 HISInvoiceSuggestion
         GlobalDelimitationWarning: Boolean;
         GlobalDescriptionEditable: Boolean;
         GlobalHideValueInSumLine: Boolean;
-        GlobalInvMarkerEditable: Boolean;
         GlobalOpenedFromBatch: Boolean;
         GlobalCurrentJnlBatchName: Code[10];
         GlobalBudgetLeft: Decimal;
@@ -1605,6 +1605,27 @@ page 50134 HISInvoiceSuggestion
         GlobalInvoiceSuggestionMgt.UpdateSumLine(Rec);
         // Reloads the lines like the standard page, OnAfterGetRecord reads nothing from the database anymore
         CurrPage.Update();
+    end;
+
+    local procedure UpdatePageAfterMarkingLine()
+    begin
+        // HOER84-27: CurrPage.Update reloads and redraws the whole tree in the client, which took most of the time per click
+        // (server time ~0.2 s). Marking a single ledger entry line billed on cost only changes this line and the sum line of
+        // the work package, so the line is just saved. The sum line in the list is shown updated with the next refresh
+        // (e.g. "Refresh Values"), like after the actions "... Multiple"; the totals below the list are calculated at once.
+        // Work package lines and fixed price/milestone lines change other lines as well and still reload the page.
+        if (Rec.Indentation = 4) and not Rec.SumLine and
+            (Rec."KVSPSAInvoicing Type" = Enum::KVSPSAPspInvoicingType::"on Cost")
+        then begin
+            GlobalInvoiceSuggestionMgt.UpdateSumLine(Rec);
+            CurrPage.SaveRecord();
+            // The totals read the marked lines from the database, so they are calculated after saving the line
+            CalcInfoFields();
+            CalcSalesLineInfoFields();
+            exit;
+        end;
+
+        UpdatePage();
     end;
 
     [IntegrationEvent(false, false)]
