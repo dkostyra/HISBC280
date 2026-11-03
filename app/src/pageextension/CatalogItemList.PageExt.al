@@ -56,8 +56,10 @@ pageextension 50132 HISCatalogItemList extends "Catalog Item List"
                 trigger OnAction()
                 var
                     ExcelMappingHeader: Record "HISExcel Mapping Header";
+                    RecRef: RecordRef;
                 begin
-                    ExcelMappingHeader.RunExcelDefinition(Page::"Catalog Item Card");
+                    RecRef.GetTable(Rec);
+                    ExcelMappingHeader.RunExcelDefinitionWithFilter(Page::"Catalog Item Card", RecRef);
                 end;
             }
         }

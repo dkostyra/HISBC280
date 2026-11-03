@@ -196,6 +196,7 @@ page 50020 "HISExcel Mapping Card"
                 field("Pre-Processing Codeunit"; Rec."Pre-Processing Codeunit") { }
                 field("Post-Processing Codeunit"; Rec."Post-Processing Codeunit") { }
                 field("Page ID"; Rec."Page ID") { }
+                field("Use Page Filter"; Rec."Use Page Filter") { }
                 field(Company; Rec.Company) { }
             }
             group(HISImport)

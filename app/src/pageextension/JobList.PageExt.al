@@ -354,8 +354,10 @@ pageextension 50038 HISJobList extends "Job List"
                     trigger OnAction()
                     var
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
+                        RecRef: RecordRef;
                     begin
-                        ExcelMappingHeader.RunExcelDefinition(Page::"Job Card");
+                        RecRef.GetTable(Rec);
+                        ExcelMappingHeader.RunExcelDefinitionWithFilter(Page::"Job Card", RecRef);
                     end;
                 }
             }

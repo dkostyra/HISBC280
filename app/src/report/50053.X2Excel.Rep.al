@@ -89,7 +89,10 @@ report 50053 HISX2Excel
                     if CompName <> '' then
                         RecRef.ChangeCompany(CompName);
                     //MESSAGE(STRSUBSTNO(ExMapHeader."View Formula",ParameterValue,'','','','',DateFilterText,PeriodFilterText));
-                    RecRef.SetView(StrSubstNo(ExMapHeader."View Formula", ParameterValue, ParameterValue2, '', '', '', DateFilterText, PeriodFilterText));
+                    if OverrideViewText <> '' then
+                        RecRef.SetView(MergeViewFormulas(StrSubstNo(ExMapHeader."View Formula", ParameterValue, ParameterValue2, '', '', '', DateFilterText, PeriodFilterText), OverrideViewText))
+                    else
+                        RecRef.SetView(StrSubstNo(ExMapHeader."View Formula", ParameterValue, ParameterValue2, '', '', '', DateFilterText, PeriodFilterText));
                     if ExMapHeader."Key Index" <> 0 then
                         RecRef.CurrentKeyIndex(ExMapHeader."Key Index");
                     GlobalLanguage(1031);
@@ -422,6 +425,7 @@ report 50053 HISX2Excel
         CompName: Text;
         FieldClass, PeriodFilterText : Text[30];
         DateFilterText, DateFilterValueCaption, ParameterValue, ParameterValue2, ParameterValueCaption, ParameterValueCaption2 : Text[100];
+        OverrideViewText: Text;
 
     procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[100]; pParameterCaption: Text[100]; pParameter2: Text[100]; pParameterCaption2: Text[100])
     begin
@@ -437,6 +441,63 @@ report 50053 HISX2Excel
         DateFilterValueCaption := ExMapHeader."Date Filter Field Name";
         if (IsImport) and (ExMapHeader."Parameter Field No." = 0) then
             CurrReport.UseRequestPage(false);
+    end;
+
+    procedure SetViewFromRecord(pReportNo: Integer; var pRecRef: RecordRef)
+    var
+        TableMismatchErr: Label 'The table of the passed record (%1) does not match the main table of mapping %2 (%3).';
+    begin
+        ExMapHeader.Get(pReportNo);
+        if pRecRef.Number <> ExMapHeader."Main Table No." then
+            Error(TableMismatchErr, pRecRef.Number, pReportNo, ExMapHeader."Main Table No.");
+        // Store only the dynamic filter from the record; merge happens later in OnAfterGetRecord
+        // after RequestPage parameters (DateFilter, ParameterValue etc.) have been filled by the user
+        OverrideViewText := pRecRef.GetView(false);
+    end;
+
+    local procedure MergeViewFormulas(pStaticView: Text; pDynamicView: Text): Text
+    var
+        StaticWhere, DynamicWhere, StaticSorting, MergedWhere : Text;
+        WherePos: Integer;
+    begin
+        // Extract SORTING from static view (keep intentional sort order)
+        StaticSorting := '';
+        if StrPos(pStaticView, 'SORTING(') <> 0 then begin
+            WherePos := StrPos(pStaticView, ') WHERE(');
+            if WherePos <> 0 then
+                StaticSorting := CopyStr(pStaticView, 1, WherePos + 1)
+            else
+                StaticSorting := pStaticView;
+        end;
+
+        // Extract WHERE content from static view
+        StaticWhere := '';
+        WherePos := StrPos(pStaticView, 'WHERE(');
+        if WherePos <> 0 then
+            StaticWhere := CopyStr(pStaticView, WherePos + 6, StrLen(pStaticView) - WherePos - 6);
+
+        // Extract WHERE content from dynamic view (GetView result)
+        DynamicWhere := '';
+        WherePos := StrPos(pDynamicView, 'WHERE(');
+        if WherePos <> 0 then
+            DynamicWhere := CopyStr(pDynamicView, WherePos + 6, StrLen(pDynamicView) - WherePos - 6);
+
+        // Merge both WHERE parts
+        if (StaticWhere = '') and (DynamicWhere = '') then
+            exit(pStaticView);
+
+        if StaticWhere = '' then
+            MergedWhere := DynamicWhere
+        else
+            if DynamicWhere = '' then
+                MergedWhere := StaticWhere
+            else
+                MergedWhere := StaticWhere + ',' + DynamicWhere;
+
+        if StaticSorting <> '' then
+            exit(StaticSorting + ' WHERE(' + MergedWhere + ')')
+        else
+            exit('WHERE(' + MergedWhere + ')');
     end;
 
     local procedure AddTotals()

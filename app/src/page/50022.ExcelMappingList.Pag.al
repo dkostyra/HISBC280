@@ -39,6 +39,7 @@ page 50022 "HISExcel Mapping List"
                 {
                     Visible = false;
                 }
+                field("Use Page Filter"; Rec."Use Page Filter") { }
             }
         }
     }

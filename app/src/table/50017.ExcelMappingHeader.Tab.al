@@ -359,6 +359,11 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Call from Page ID';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Page));
         }
+        field(101; "Use Page Filter"; Boolean)
+        {
+            Caption = 'Use Page Filter';
+            ToolTip = 'If enabled, the filter of the calling page record is merged into the View Formula when running the mapping.';
+        }
     }
 
     keys
@@ -548,30 +553,34 @@ table 50017 "HISExcel Mapping Header"
                 if DetailFieldRef.Name = MainFieldRef.Name then begin
                     // Gemeinsames Feld gefunden
                     case RelatedFieldIdx of
-                        1: begin
-                            ExMapLine."Related to Field No." := DetailFieldRef.Number;
-                            ViewFormula := CopyStr(
-                                StrSubstNo(WhereConstLbl, DetailFieldRef.Name) + '%1)',
-                                1, MaxStrLen(ViewFormula));
-                        end;
-                        2: begin
-                            ExMapLine."Related to Field No. 2" := DetailFieldRef.Number;
-                            ViewFormula := CopyStr(
-                                ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%2)',
-                                1, MaxStrLen(ViewFormula));
-                        end;
-                        3: begin
-                            ExMapLine."Related to Field No. 3" := DetailFieldRef.Number;
-                            ViewFormula := CopyStr(
-                                ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%3)',
-                                1, MaxStrLen(ViewFormula));
-                        end;
-                        4: begin
-                            ExMapLine."Related to Field No. 4" := DetailFieldRef.Number;
-                            ViewFormula := CopyStr(
-                                ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%4)',
-                                1, MaxStrLen(ViewFormula));
-                        end;
+                        1:
+                            begin
+                                ExMapLine."Related to Field No." := DetailFieldRef.Number;
+                                ViewFormula := CopyStr(
+                                    StrSubstNo(WhereConstLbl, DetailFieldRef.Name) + '%1)',
+                                    1, MaxStrLen(ViewFormula));
+                            end;
+                        2:
+                            begin
+                                ExMapLine."Related to Field No. 2" := DetailFieldRef.Number;
+                                ViewFormula := CopyStr(
+                                    ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%2)',
+                                    1, MaxStrLen(ViewFormula));
+                            end;
+                        3:
+                            begin
+                                ExMapLine."Related to Field No. 3" := DetailFieldRef.Number;
+                                ViewFormula := CopyStr(
+                                    ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%3)',
+                                    1, MaxStrLen(ViewFormula));
+                            end;
+                        4:
+                            begin
+                                ExMapLine."Related to Field No. 4" := DetailFieldRef.Number;
+                                ViewFormula := CopyStr(
+                                    ViewFormula + StrSubstNo(ConstLbl, DetailFieldRef.Name) + '%4)',
+                                    1, MaxStrLen(ViewFormula));
+                            end;
                     end;
                     RelatedFieldIdx += 1;
                 end;
@@ -633,6 +642,15 @@ table 50017 "HISExcel Mapping Header"
 
     internal procedure RunExcelDefinition(PageToExportID: Integer)
     var
+        EmptyRecRef: RecordRef;
+    begin
+        RunExcelDefinitionWithFilter(PageToExportID, EmptyRecRef);
+    end;
+
+    internal procedure RunExcelDefinitionWithFilter(PageToExportID: Integer; var pSourceRecRef: RecordRef)
+    var
+        PageFilterRec: Record "HISExcel Mapping Header";
+        X2Excel: Report HISX2Excel;
         ExcelMappingList: Page "HISExcel Mapping List";
         ErrNoMappingFoundLabel: Label 'No Excel Import/Export Definition found for page %1.';
     begin
@@ -643,8 +661,30 @@ table 50017 "HISExcel Mapping Header"
         if not Rec.FindFirst() then
             Error(ErrNoMappingFoundLabel, PageToExportID);
 
-        ExcelMappingList.SetTableView(Rec);
-        ExcelMappingList.RunModal();
+        // Check how many mappings have Use Page Filter set
+        PageFilterRec.CopyFilters(Rec);
+        PageFilterRec.SetRange("Use Page Filter", true);
+        if (pSourceRecRef.Number <> 0) and (PageFilterRec.Count >= 1) then begin
+            if PageFilterRec.Count > 1 then begin
+                ExcelMappingList.SetTableView(PageFilterRec);
+                ExcelMappingList.LookupMode(true);
+                if ExcelMappingList.RunModal() <> Action::LookupOK then
+                    exit;
+                ExcelMappingList.GetRecord(Rec);
+            end else begin
+                PageFilterRec.FindFirst();
+                Rec := PageFilterRec;
+            end;
+            Rec.CalcFields("Parameter Field Name", "Parameter Field Name 2");
+            X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false,
+                Rec."Parameter Field Value", Rec."Parameter Field Name",
+                Rec."Parameter Field Value 2", Rec."Parameter Field Name 2");
+            X2Excel.SetViewFromRecord(Rec."Nr.", pSourceRecRef);
+            X2Excel.RunModal();
+        end else begin
+            ExcelMappingList.SetTableView(Rec);
+            ExcelMappingList.RunModal();
+        end;
     end;
 
     local procedure LocalImportExcelFileToExcelBuffer(TempExcelBuffer: Record "Excel Buffer" temporary)
