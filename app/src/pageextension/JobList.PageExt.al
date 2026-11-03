@@ -62,7 +62,7 @@ pageextension 50038 HISJobList extends "Job List"
                 Visible = false;
             }
             field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
-            field("HISBudgeted Cost PSP"; Rec."KVSPSABudgeted Cost PSP") { ApplicationArea = All; }
+            field("HISBudgeted Cost PSP"; Rec."HISBudgeted Cost PSP Active") { ApplicationArea = All; }
             field("HISPurch. Liability w. OH.L1(LCY)"; Rec."HISPurchLiability w OH.L1(LCY)") { ApplicationArea = All; }
             field("HISEnding Date"; Rec."Ending Date") { ApplicationArea = All; }
             field("HISClosing Invoice created"; Rec."KVSPSAClosing Invoice created") { ApplicationArea = All; }

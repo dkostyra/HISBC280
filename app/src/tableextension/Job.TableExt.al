@@ -338,6 +338,23 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = "HISBusiness Area";
         }
+        field(50016; "HISBudgeted Cost PSP Active"; Decimal)
+        {
+            AutoFormatType = 1;
+            CalcFormula = sum(KVSPSAJobPSPLine."Total Cost (LCY)" where(
+                "Job No." = field("No."),
+                "Version No." = field("KVSPSAActive Version No."),
+                "Job Budget Name" = field("KVSPSAPSP Job-Budgetfilter"),
+                Type = const("Work Package"),
+                "No." = field("KVSPSAWork Package Filter"),
+                "Phase Code" = field("KVSPSAPhase Filter"),
+                "Task Code" = field("KVSPSATask Filter"),
+                "Step Code" = field("KVSPSAStep Filter"),
+                "Starting Date" = field("Posting Date Filter")));
+            Caption = 'Budgeted Cost WBS (active)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(50041; HISDimensionsInPSPmissing; Boolean)
         {
             CalcFormula = exist(KVSPSAJobPSPLine where(
