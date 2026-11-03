@@ -107,6 +107,21 @@ tableextension 50008 HISVendor extends Vendor
             Description = 'Set by Sanction Check Mgt. Codeunit (from SAP)';
             Editable = false;
         }
+        field(50040; "HISCommercial Register No."; Text[50])
+        {
+            Caption = 'Commercial Register No.', Comment = 'DEU=Handelsregister-Nr.';
+            DataClassification = CustomerContent;
+        }
+        field(50041; "HISWEE Registration No. DE"; Text[30])
+        {
+            Caption = 'WEEE Registration No. DE', Comment = 'DEU=WEEE-Reg.-Nr. DE';
+            DataClassification = CustomerContent;
+        }
+        field(50042; "HISBattery Registration No. DE"; Text[30])
+        {
+            Caption = 'Battery Registration No. DE', Comment = 'DEU=Batt-Reg-Nr. DE';
+            DataClassification = CustomerContent;
+        }
         field(50060; "HISTemp Purchases Amount"; Decimal)
         {
             Caption = 'Temp Purchases Amount';
