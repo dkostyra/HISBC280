@@ -44,5 +44,11 @@ tableextension 50068 "HISGSGHandymanAddInSettings" extends "GSG Handyman Add-in 
             DataClassification = CustomerContent;
             TableRelation = "KVSPSAWork Package".Code;
         }
+        field(50007; HISCheckExistingOrders; boolean)
+        {
+            Caption = 'Check Existing Orders';
+            DataClassification = CustomerContent;
+        }
+
     }
 }

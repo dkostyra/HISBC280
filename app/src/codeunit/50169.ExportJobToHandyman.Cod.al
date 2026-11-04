@@ -13,6 +13,10 @@ codeunit 50169 "HISExport Job To Handyman"
     begin
         if not HandymanSetup.Get() then
             exit;
+        if not HandymanSetup.HISCheckExistingOrders then begin
+            ExportToHandyman(JobPSPLine, Job);
+            exit;
+        end;
 
         // Create API token before querying orders
         LoginId := Format(CreateGuid());
