@@ -76,7 +76,6 @@ codeunit 50148 HISSalesInvoiceEventSub
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
         MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
-
         case CompanyInformation.HISMasterDocLayoutVariant of
             CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
                 DocumentLineBuffer."Description 2" := '';
@@ -150,9 +149,8 @@ codeunit 50148 HISSalesInvoiceEventSub
         // Calc Total for Payment Terms
         DocumentHeader.CalcFields("KVSADVPrint Closing Invoice");
         if DocumentHeader."KVSADVPrint Closing Invoice" then
-            if HISMasterDocSingleInstMgt.GetShowAdvance() then
-                if CollectAdvCustLedgerEntriesClosingInv(TempCustLedgerEntry, DocumentHeader, AdvTotal, AdvTotalInclVAT) then
-                    KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvTotalInclVAT;
+            if CollectAdvCustLedgerEntriesClosingInv(TempCustLedgerEntry, DocumentHeader, AdvTotal, AdvTotalInclVAT) then
+                KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvTotalInclVAT;
 
         // print modified Payment Terms
         HISMasterDocReportMgt.AddPaymentTermsExtended(KVSKBADocumentHeaderBuffer, PaymentTerms, IsHandled2, DocumentHeader."Payment Terms Code", DocumentHeader."Language Code", DocumentHeader."Due Date", DocumentHeader."Pmt. Discount Date", KVSKBAMasterDoc);
@@ -187,7 +185,6 @@ codeunit 50148 HISSalesInvoiceEventSub
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
             TempDocHeaderBuffer."Doc No. Caption", TempDocHdgBuffer.FormatBoldWhiteSmoke(),
             DocHeader."No.", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '');
-
         if DocHeader."KVSPSAJob No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                 CopyStr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
@@ -196,17 +193,14 @@ codeunit 50148 HISSalesInvoiceEventSub
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
           TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
           DocHeader."Bill-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-
         if DocHeader."External Document No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               TempDocHeaderBuffer.GetYourOrderCaption(), TempDocHdgBuffer.FormatDefault(),
               DocHeader."External Document No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-
         if DocHeader."Your Reference" <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
               DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-
         if DocHeader."VAT Registration No." <> '' then
             // Start HIS Ticket#200179919  
             if (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics) then
@@ -236,17 +230,14 @@ codeunit 50148 HISSalesInvoiceEventSub
         MasterDoc.GetSalesPurchasePersonInformation(DocHeader.KVSKBAPrintSalesperson, DocHeader."Salesperson Code", DocHeader.KVSKBASalespersonCode2,
                                      DocHeader.KVSKBAAssignedUserID, SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
                                      SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
-
         if SalesPurchPerson_NameLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               TempDocHeaderBuffer.GetSalesPersonCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson_NameLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-
         if SalesPurchPerson2_NameLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               HISMasterDocReportMgt.GetContactPersonCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_NameLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-
         if SalesPurchPerson2_PhoneNoLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               TempDocHeaderBuffer.GetPhoneNoCaption(), TempDocHdgBuffer.FormatDefault(),
@@ -261,7 +252,6 @@ codeunit 50148 HISSalesInvoiceEventSub
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               TempDocHeaderBuffer.GetEmailCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_EmailLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-
         if TempDocHeaderBuffer.HISGetHomePage() <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                 TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
@@ -328,7 +318,6 @@ codeunit 50148 HISSalesInvoiceEventSub
             CustLedgerEntry.SetRange("KVSPSAJob No.", Job."No.");
             CustLedgerEntry.SetFilter("KVSADVAdvance Document Type", '%1|%2', CustLedgerEntry."KVSADVAdvance Document Type"::AdvInvoice, CustLedgerEntry."KVSADVAdvance Document Type"::"AdvCredit Memo");
             CustLedgerEntry.SetFilter("Posting Date", '..%1', DocumentHeader."Posting Date");
-
             if CustLedgerEntry.Find('-') then
                 repeat
                     CustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
@@ -356,7 +345,6 @@ codeunit 50148 HISSalesInvoiceEventSub
             CustLedgerEntry.SetRange("KVSADVAdvance Document Type", CustLedgerEntry."KVSADVAdvance Document Type"::"AdvClos. Credit Memo");
             CustLedgerEntry.SetRange("KVSPSAJob No.", Job."No.");
             CustLedgerEntry.SetFilter("Posting Date", '..%1', DocumentHeader."Posting Date");
-
             if CustLedgerEntry.Find('-') then
                 repeat
                     CustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
@@ -398,7 +386,6 @@ codeunit 50148 HISSalesInvoiceEventSub
         DocumentHeader.CalcFields("KVSADVPrint Closing Invoice");
         if not DocumentHeader."KVSADVPrint Closing Invoice" then
             exit;
-
         if TempCustLedgerEntry.FindSet(false) then begin
             // Collect CrMemos
             repeat
