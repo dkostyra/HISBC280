@@ -3,13 +3,26 @@ codeunit 50169 "HISExport Job To Handyman"
     procedure CheckAndExportToHandyman(var JobPSPLine: Record KVSPSAJobPSPLine; Job: Record Job)
     var
         OrderStatus: Integer;
+        LoginId: Text;
+        ApiAccessToken: Text;
+        HttpStatusCode: Integer;
+        ErrTxt: Text;
         UpdateConfirmLbl: Label 'An active order for project %1 already exists in Handyman. Do you want to update it?';
         NewOrderConfirmLbl: Label 'A completed order for project %1 already exists in Handyman. Do you want to create a new order?';
+        ErrorCreatingTokenLbl: Label 'Failed to create Handyman API token:\HTTP status code: %1\Error: %2';
     begin
         if not HandymanSetup.Get() then
             exit;
 
+        // Create API token before querying orders
+        LoginId := Format(CreateGuid());
+        if not HMAPIMgmtCu.CreateAccessToken(ApiAccessToken, HttpStatusCode, ErrTxt, LoginId) then
+            Error(ErrorCreatingTokenLbl, HttpStatusCode, ErrTxt);
+
         OrderStatus := CheckHandymanOrderExists(Job."No.", Job."Sell-to Customer No.", JobPSPLine."HISInstallation Site");
+
+        // Release token after query - ExportToHandyman will create its own token
+        HMAPIMgmtCu.ReleaseAccessToken(ApiAccessToken, HttpStatusCode, ErrTxt);
 
         case OrderStatus of
             1:  // Active order exists -> ask user to confirm update
@@ -45,11 +58,16 @@ codeunit 50169 "HISExport Job To Handyman"
         HeadObject: JsonObject;
         MainOrderToken: JsonToken;
         Param: Text;
-        // TODO: Verify exact API parameter names with GSG before go-live
-        ParamLbl: Label 'status=%1&customerId=%2&installationId=%3', locked = true;
+        // TODO: Verify if installationId must be numeric - HISInstallation Site in BC is Code[10] (text)
+        // For initial testing, installationId is omitted to isolate potential type mismatch issues
+        ParamLbl: Label 'status=%1&customerId=%2', locked = true;
+    //ParamLbl: Label 'includeSignatures=true&lastChanged=2026-09-01&status=1&installationId=333&syncStatus=1&customerId=133&createdFrom=2026-01-01&createdTo=2026-10-01&ids=3&ids=5&externalId=6526526', locked = true;
     begin
         // installationId corresponds to HISInstallation Site (Teilaktivität) in BC
-        Param := StrSubstNo(ParamLbl, Format(Status), CustomerNo, InstallationSite);
+        // TODO: Re-add &installationId=%3 once confirmed that the value format is correct
+        Param := StrSubstNo(ParamLbl, Format(Status), CustomerNo);
+        if Handymansetup."APIV2 Debug Mode" then
+            Message('Calling Handyman API with parameters: %1', Param);
         AllOrders := GSGOrderAPIHandler.GetAllOrdersJsonArray(Param);
 
         foreach OrderToken in AllOrders do begin

@@ -10623,6 +10623,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method CheckAndExportToHandyman - NamedType NewOrderConfirmLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 1555212686 - NamedType 1738777596" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Failed to create Handyman API token:\HTTP status code: %1\Error: %2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method CheckAndExportToHandyman - NamedType ErrorCreatingTokenLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2420309202 - NamedType 1023188990" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).</source>
           <note from="Developer" annotates="general" priority="2"></note>
