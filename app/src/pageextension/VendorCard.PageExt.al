@@ -38,12 +38,17 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         {
             field("HISOPP Advice Shipping Type"; Rec."OPP Advice Shipping Type") { ApplicationArea = All; }
         }
-        addlast(Receiving)
-        {
-            field("HISNACE Code"; Rec."HISNACE Code") { ApplicationArea = All; }
-        }
+
         addlast(content)
         {
+            group(HISRegistrations)
+            {
+                Caption = 'Registrations';
+                field("HISNACE Code"; Rec."HISNACE Code") { ApplicationArea = All; }
+                field("HISCommercial Register No."; Rec."HISCommercial Register No.") { ApplicationArea = All; }
+                field("HISWEE Registration No. DE"; Rec."HISWEE Registration No. DE") { ApplicationArea = All; }
+                field("HISBattery Registration No. DE"; Rec."HISBattery Registration No. DE") { ApplicationArea = All; }
+            }
             group("Hörmann Audit")
             {
                 Caption = 'Hörmann Audit';
