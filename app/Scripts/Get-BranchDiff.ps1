@@ -8,23 +8,29 @@ $onlyInDevelop = git log origin/main..origin/develop --merges --pretty=format:"%
 $onlyInMain = git log origin/develop..origin/main --merges --pretty=format:"%ad|%H|%s" --date=short --since="$since"
 
 $typeMap = @{
-    'Tab' = 'Table'; 'TabExt' = 'TableExtension'; 'Pag' = 'Page'; 'PagExt' = 'PageExtension'
-    'Cod' = 'Codeunit'; 'Rep' = 'Report'; 'RepExt' = 'ReportExtension'; 'Enum' = 'Enum'
-    'EnumExt' = 'EnumExtension'; 'Xml' = 'XmlPort'; 'Qry' = 'Query'; 'Pro' = 'Profile'
-    'Per' = 'PermissionSet'
+    'Tab' = 'Table'; 'TabExt' = 'TableExtension'; 'TableExt' = 'TableExtension'
+    'Pag' = 'Page'; 'PagExt' = 'PageExtension'; 'PageExt' = 'PageExtension'
+    'Cod' = 'Codeunit'; 'Rep' = 'Report'; 'RepExt' = 'ReportExtension'; 'ReportExt' = 'ReportExtension'
+    'Enum' = 'Enum'; 'EnumExt' = 'EnumExtension'
+    'Xml' = 'XmlPort'; 'Qry' = 'Query'; 'Pro' = 'Profile'; 'Per' = 'PermissionSet'
 }
 
 function Get-CommitDetails($commitHash) {
     $message = git log --pretty=format:"%s" "$commitHash^2" -1 2>$null
-    $files = git diff-tree --no-commit-id -r --name-only -m --first-parent $commitHash 2>$null
+    $files = git diff "$commitHash^1" $commitHash --name-only 2>$null
     $objects = foreach ($file in $files) {
-        $fileName = [System.IO.Path]::GetFileNameWithoutExtension($file)
-        if ($fileName -match '^(\d+)\.(.+)\.([^.]+)$') {
-            $typKey = $matches[3]
+        $fileName = [System.IO.Path]::GetFileName($file)
+        if ($fileName -match '^(\d+)\.(.+)\.([A-Za-z]+)\.al$') {
             [PSCustomObject]@{
-                Type   = if ($typeMap.ContainsKey($typKey)) { $typeMap[$typKey] } else { $typKey }
+                Type   = if ($typeMap.ContainsKey($matches[3])) { $typeMap[$matches[3]] } else { $matches[3] }
                 Number = $matches[1]
                 Name   = $matches[2]
+            }
+        } elseif ($fileName -match '^(.+)\.([A-Za-z]+)\.al$') {
+            [PSCustomObject]@{
+                Type   = if ($typeMap.ContainsKey($matches[2])) { $typeMap[$matches[2]] } else { $matches[2] }
+                Number = ''
+                Name   = $matches[1]
             }
         }
     }
