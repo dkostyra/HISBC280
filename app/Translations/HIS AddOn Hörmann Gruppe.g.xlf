@@ -25558,6 +25558,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISCalcNoOfAgreements - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1525114158 - Control 2505255036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
+          <source>Registrations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISRegistrations - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1525114158 - Control 1401942783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Hörmann Audit</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -26363,6 +26368,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISGroupAccountName - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 3538194134 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Check Existing Orders</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISCheckExistingOrders - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2330082382 - Field 2117264385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
           <source>Job Time Journal Template Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -26702,6 +26712,11 @@
           <source>Branch of Contact</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISBranch of Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 2230142086 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Budgeted Cost WBS (active)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISBudgeted Cost PSP Active - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 778633541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Business Area</source>
@@ -29173,6 +29188,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPostedJobDocumentHeader - Field HISYour order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 284085717 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2964960979">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPriceListLine - Field HISDescription 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 284085717 - Field 1501792397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2964960979">
           <source>Price imported</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30823,6 +30843,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISAverage School Grade - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 293690532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Battery Registration No. DE</source>
+          <note from="Developer" annotates="general" priority="2">DEU=Batt-Reg-Nr. DE</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISBattery Registration No. DE - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 161570140 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Commercial Register No.</source>
+          <note from="Developer" annotates="general" priority="2">DEU=Handelsregister-Nr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISCommercial Register No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2721309674 - Field 4276559197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
           <source>Min. Order Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -30872,6 +30902,11 @@
           <source>Temp Purchases Amount</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISTemp Purchases Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 3838610974 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>WEEE Registration No. DE</source>
+          <note from="Developer" annotates="general" priority="2">DEU=WEEE-Reg.-Nr. DE</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISWEE Registration No. DE - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 229196009 - Field 2593364724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 406314583">
           <source>On Hold (User ID)</source>
