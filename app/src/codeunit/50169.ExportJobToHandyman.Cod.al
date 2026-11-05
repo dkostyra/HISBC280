@@ -54,7 +54,10 @@ codeunit 50169 "HISExport Job To Handyman"
     local procedure GetHandymanOrdersForJob(JobNo: Code[20]; CustomerNo: Code[20]; InstallationSite: Code[10]; Status: Integer): JsonArray
     var
         GSGOrderAPIHandler: Codeunit "GSG Orders API Handler";
+        APIParamDebugInput: Page "HISAPIParamDebugInput";
+        XMLDebugPreview: Page "HISXMLDebugPreview";
         AllOrders: JsonArray;
+        AllOrdersJson: Text;
         FilteredOrders: JsonArray;
         OrderToken: JsonToken;
         OrderObject: JsonObject;
@@ -64,15 +67,26 @@ codeunit 50169 "HISExport Job To Handyman"
         Param: Text;
         // TODO: Verify if installationId must be numeric - HISInstallation Site in BC is Code[10] (text)
         // For initial testing, installationId is omitted to isolate potential type mismatch issues
-        ParamLbl: Label 'status=%1&customerId=%2', locked = true;
-    //ParamLbl: Label 'includeSignatures=true&lastChanged=2026-09-01&status=1&installationId=333&syncStatus=1&customerId=133&createdFrom=2026-01-01&createdTo=2026-10-01&ids=3&ids=5&externalId=6526526', locked = true;
-    begin
-        // installationId corresponds to HISInstallation Site (Teilaktivität) in BC
         // TODO: Re-add &installationId=%3 once confirmed that the value format is correct
+        ParamLbl: Label 'status=%1&customerId=%2', locked = true;
+    begin
         Param := StrSubstNo(ParamLbl, Format(Status), CustomerNo);
-        if Handymansetup."APIV2 Debug Mode" then
-            Message('Calling Handyman API with parameters: %1', Param);
+        if HandymanSetup.xmlDebugMode then begin
+            APIParamDebugInput.SetParam(Param);
+            APIParamDebugInput.LookupMode(true);
+            if APIParamDebugInput.RunModal() = Action::LookupOK then
+                Param := APIParamDebugInput.GetParam()
+            else
+                exit;
+        end;
         AllOrders := GSGOrderAPIHandler.GetAllOrdersJsonArray(Param);
+
+        if HandymanSetup.xmlDebugMode then begin
+            AllOrders.WriteTo(AllOrdersJson);
+            XMLDebugPreview.SetXMLContent(AllOrdersJson);
+            XMLDebugPreview.LookupMode(true);
+            XMLDebugPreview.RunModal();
+        end;
 
         foreach OrderToken in AllOrders do begin
             OrderObject := OrderToken.AsObject();
