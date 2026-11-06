@@ -16,12 +16,21 @@ page 50173 "HISAPIParamDebugInput"
                 Editable = true;
                 ShowCaption = true;
             }
+            field(ParamList; ParamList)
+            {
+                ApplicationArea = All;
+                Caption = 'API Parameter List';
+                MultiLine = true;
+                Editable = false;
+                ShowCaption = true;
+            }
         }
     }
 
     procedure SetParam(Param: Text)
     begin
         ParamValue := Param;
+        ParamList := 'includeSignatures,lastChanged,status,installationId,syncStatus,customerId,createdFrom,createdTo,ids,externalId';
     end;
 
     procedure GetParam(): Text
@@ -31,4 +40,5 @@ page 50173 "HISAPIParamDebugInput"
 
     var
         ParamValue: Text;
+        ParamList: Text;
 }
