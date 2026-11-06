@@ -15135,6 +15135,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIJobJournalLine - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 349592566 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Parameter (Debug)</source>
+          <target>API Parameter (Debug)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIParamDebugInput - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 349592566 - Control 2864785039 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Parameter List</source>
+          <target>API Parameterliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIParamDebugInput - Control ParamList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 349592566 - Control 2196646888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Parameters</source>
+          <target>API Parameter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIParamDebugInput - Control ParamValue - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4094358847 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Arch. Purch. Order Lines</source>
           <target>Archivierte Einkaufszeilen</target>
@@ -38801,7 +38819,7 @@
         </trans-unit>
         <trans-unit id="ReportExtension 486871279 - Control 2938216459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
           <source>Show Advance Entries</source>
-          <target>Anzahlungsposten anzeiegn</target>
+          <target>MWST-Betrag Spez. anzeigen</target>
           <note from="Developer" annotates="general" priority="2">Anzahlungsposten anzeigen</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISShowAdvanceField - Property Caption</note>
         </trans-unit>

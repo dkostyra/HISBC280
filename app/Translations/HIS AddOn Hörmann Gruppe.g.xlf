@@ -12613,6 +12613,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIJobJournalLine - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 349592566 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Parameter (Debug)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIParamDebugInput - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 349592566 - Control 2864785039 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Parameter List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIParamDebugInput - Control ParamList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 349592566 - Control 2196646888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Parameters</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAPIParamDebugInput - Control ParamValue - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4094358847 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Arch. Purch. Order Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
