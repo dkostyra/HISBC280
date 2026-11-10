@@ -109,6 +109,8 @@ codeunit 50057 "HISImport PSP with Budget"
             Commit();
             Numbering.FillTotallingAndPositionNumberingForPSPHeader(PSPHeader, true);
             PSPHeader.KVSPSACalculatePrecursor();
+            Job.Get(PSPHeader."Job No.");
+            Job."KVSPSAActive Job Budget Name" := PSPHeader."Job Budget Name";
             Job."KVSPSAActive Version No." := NextVersionNo;
             Job.Modify();
             Commit();
