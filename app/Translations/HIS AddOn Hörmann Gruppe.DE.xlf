@@ -4305,6 +4305,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part - Field Hidden - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2726904846 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <target>Zeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part - Field Line No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2726904846 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No.</source>
           <target>Nr.</target>
