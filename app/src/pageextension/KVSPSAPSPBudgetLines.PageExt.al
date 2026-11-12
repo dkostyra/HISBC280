@@ -127,6 +127,8 @@ pageextension 50202 HISKVSPSAPSPBudgetLines extends "KVSPSAPSP Budget Lines"
         end else begin
             HISDB1Pct := 0;
             HISDB2Pct := 0;
+            HISDB1 := 0;
+            HISDB2 := 0;
         end;
     end;
 
