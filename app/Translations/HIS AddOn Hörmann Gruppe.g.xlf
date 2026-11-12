@@ -3603,6 +3603,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part - Field Quantity - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2474824958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Spare Part Staging</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 1827518031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equipment No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field Equipment No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 3949660550 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hidden</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field Hidden - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2474824958 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment Spare Part Stg - Field Quantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3813099050 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Test Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
