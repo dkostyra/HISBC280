@@ -199,6 +199,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISTransferOrderArchiveLine" = RIMD,
         table "HISOrder Category" = X,
         tabledata "HISOrder Category" = RIMD,
+        table "HISEquipment Spare Part Stg" = X,
+        tabledata "HISEquipment Spare Part Stg" = RIMD,
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,
         codeunit HISAdditionManualSubscribers = X,
