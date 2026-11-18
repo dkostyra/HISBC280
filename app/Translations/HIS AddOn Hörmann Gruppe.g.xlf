@@ -7538,6 +7538,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Budgetzeile - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 412767865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DBI</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field DBI - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 3804735722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DBII</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field DBII - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 3551443812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>DecSort</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7652,6 +7662,11 @@
           <source>Position No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Position No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 4273749634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Projektergebnis</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Projektergebnis - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 2629670011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Projektnummer</source>
@@ -10672,6 +10687,11 @@
           <source>Failed to create Handyman API token:\HTTP status code: %1\Error: %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method CheckAndExportToHandyman - NamedType ErrorCreatingTokenLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 3065605487 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mark PSP line %1 as exported to Handyman?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method MarkPSPLineExported - NamedType ConfirmLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2420309202 - NamedType 1023188990" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).</source>
