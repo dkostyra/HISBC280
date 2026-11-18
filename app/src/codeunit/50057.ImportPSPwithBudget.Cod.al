@@ -51,8 +51,10 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPHeader."Job Budget Name" := 'PROJEKT';
             PSPHeader."Version No." := NextVersionNo;
             PSPHeader.Insert(true);
-            PSPHeader.Validate(Active, true);
-            PSPHeader.Modify();
+            if not IsJobQuote(Job) then begin
+                PSPHeader.Validate(Active, true);
+                PSPHeader.Modify();
+            end;
             CurrAPCode := Imp."Hierarchy1 Description";
             CurrLevel := 0;
             CurrH1 := Imp.IntSortH1;
@@ -110,8 +112,15 @@ codeunit 50057 "HISImport PSP with Budget"
             Numbering.FillTotallingAndPositionNumberingForPSPHeader(PSPHeader, true);
             PSPHeader.KVSPSACalculatePrecursor();
             Job.Get(PSPHeader."Job No.");
-            Job."KVSPSAActive Job Budget Name" := PSPHeader."Job Budget Name";
-            Job."KVSPSAActive Version No." := NextVersionNo;
+            if not IsJobQuote(Job) then begin
+                Job."KVSPSAActive Job Budget Name" := PSPHeader."Job Budget Name";
+                Job."KVSPSAActive Version No." := NextVersionNo;
+            end else begin
+                Job.HISDB1 := Imp.DBII;
+                Job.HISDB2 := Imp.Projektergebnis;
+                Imp.CALCSUMS("Verkaufsbetrag adjust");
+                Job."HISQuote Value (LCY)" := Imp."Verkaufsbetrag adjust";
+            end;
             Job.Modify();
             Commit();
         end;
@@ -144,6 +153,11 @@ codeunit 50057 "HISImport PSP with Budget"
         NewAPCode: Text[50];
         DescrEndSum1: Text[100];
         DescrEndSum2: Text[100];
+
+    local procedure IsJobQuote(Job: Record Job): Boolean
+    begin
+        exit(CopyStr(Job."No.", 1, 1) = '1');
+    end;
 
     local procedure GetNextBudgetLineNo(): Integer
     var
