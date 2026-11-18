@@ -82,6 +82,21 @@ page 50044 HISKNAVPSPImportSheet
                 field("Verkaufsbetrag calc"; Rec."Verkaufsbetrag calc") { }
                 field(Verkaufspreis; Rec.Verkaufspreis) { }
                 field(Zuschlagsfaktor; Rec.Zuschlagsfaktor) { }
+                field(Projektergebnis; Rec.Projektergebnis)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field(DBI; Rec.DBI)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field(DBII; Rec.DBII)
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
                 field(Indentation; Rec.Indentation) { }
                 field(Hierarchy1; Rec.Hierarchy1) { }
                 field("Hierarchy1 Description"; Rec."Hierarchy1 Description") { }

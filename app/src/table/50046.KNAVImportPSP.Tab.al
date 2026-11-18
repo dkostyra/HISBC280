@@ -95,6 +95,18 @@ table 50046 "HISK-NAV Import PSP"
         {
             Caption = 'Budgetart';
         }
+        field(23; Projektergebnis; Decimal)
+        {
+            Caption = 'Projektergebnis';
+        }
+        field(24; DBI; Decimal)
+        {
+            Caption = 'DBI';
+        }
+        field(25; DBII; Decimal)
+        {
+            Caption = 'DBII';
+        }
         field(100; "Sorting"; Code[10])
         {
             Caption = 'Sorting';
