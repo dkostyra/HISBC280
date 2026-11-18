@@ -437,9 +437,12 @@ codeunit 50169 "HISExport Job To Handyman"
     end;
 
     local procedure MarkPSPLineExported(var JobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        ConfirmLbl: Label 'Mark PSP line %1 as exported to Handyman?';
     begin
         if HandymanSetup.xmlDebugMode then
-            exit;
+            if not Confirm(ConfirmLbl, false, JobPSPLine."Line No.") then
+                exit;
         JobPSPLine.HISExported := true;
         JobPSPLine."HISExport to Handyman" := false;
         JobPSPLine.Modify();
