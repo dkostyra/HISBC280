@@ -1,4 +1,4 @@
-table 50188 "HISX2API Log"
+table 53701 "HISX2API Log"
 {
     Caption = 'X2API Log';
     DataClassification = CustomerContent;

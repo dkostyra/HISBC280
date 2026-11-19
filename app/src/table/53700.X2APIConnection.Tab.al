@@ -1,4 +1,4 @@
-table 50187 "HISX2API Connection"
+table 53700 "HISX2API Connection"
 {
     Caption = 'X2API Connection';
     DataClassification = CustomerContent;
