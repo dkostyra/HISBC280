@@ -646,5 +646,9 @@ permissionset 50000 HISAllHISObjects
         xmlport "HISImport General Ledger Data" = X,
         xmlport "HISImport HR Cockpit Data" = X,
         xmlport "HISImport TE Accounting" = X,
-        xmlport "HISImport TE Accounting HLG" = X;
+        xmlport "HISImport TE Accounting HLG" = X,
+        table "HISIncoming Invoice Buffer" = X,
+        tabledata "HISIncoming Invoice Buffer" = RI,
+        page "HISIncoming Invoice API" = X,
+        page "HISIncoming Invoice List" = X;
 }
