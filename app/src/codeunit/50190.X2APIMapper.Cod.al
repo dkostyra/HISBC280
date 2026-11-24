@@ -115,6 +115,8 @@ codeunit 50190 HISX2APIMapper
         RecordJson: JsonObject;
         ChangedFields: Integer;
     begin
+        // MapHeader and ExMap are always read from the current (source) company.
+        // ChangeCompany applies only to the target data table inside ApplyJsonObjectToRecord.
         MapHeader.Get(pMappingNo);
         CheckApiEnabled(MapHeader, MapHeader."HISAPI Direction"::Import);
 
@@ -166,7 +168,7 @@ codeunit 50190 HISX2APIMapper
         i: Integer;
     begin
         ExMap.SetRange("Report No.", pMapHeader."Nr.");
-        ExMap.SetRange("HISAPI Skip", false);
+        ExMap.SetFilter("HISAPI Skip", '<>%1', true);
         if not ExMap.FindSet() then
             exit;
 
@@ -366,6 +368,7 @@ codeunit 50190 HISX2APIMapper
     var
         ExMap: Record "HISExcel Mapping";
         RecRef: RecordRef;
+        KeyRef: KeyRef;
         FieldRef: FieldRef;
         KeyValues: array[7] of Text[250];
         PropName: Text[80];
@@ -373,33 +376,49 @@ codeunit 50190 HISX2APIMapper
         CellValue: Text[250];
         ChangedFields: Integer;
         IsNew: Boolean;
+        i: Integer;
     begin
-        // --- Collect key values from JSON using the main key field mapping lines ---
-        ExMap.SetCurrentKey("Import Order");
-        ExMap.SetRange("Report No.", pMapHeader."Nr.");
-        ExMap.SetRange("HISAPI Skip", false);
-        ExMap.SetRange("Field Type", ExMap."Field Type"::Input);
-
-        // Identify the record by its key fields
+        // --- Step 1: collect key values from the JSON payload ---
         BuildKeyValuesFromJson(pMapHeader, pRecordJson, KeyValues);
 
+        // Safety check: if the primary key value could not be resolved from the
+        // JSON, do not proceed – setting no filter would match every record in the
+        // table and silently corrupt data.
+        if KeyValues[1] = '' then
+            exit(0);
+
+        // --- Step 2: open the target table in the correct company ---
         RecRef.Open(pMapHeader."Main Table No.");
         if pCompanyName <> '' then
             RecRef.ChangeCompany(pCompanyName);
 
-        // Try to find existing record
-        RecRef.SetView(
-            StrSubstNo(ExMap."View Formula",
-                KeyValues[1], KeyValues[2], KeyValues[3], KeyValues[4],
-                KeyValues[5], KeyValues[6], KeyValues[7]));
+        // --- Step 3: locate the existing record via primary key fields ---
+        // We set filter values directly on the primary key fields instead of
+        // relying on a View Formula from ExMap, which is not set up for this purpose.
+        KeyRef := RecRef.KeyIndex(1);
+        for i := 1 to KeyRef.FieldCount do begin
+            if KeyValues[i] <> '' then begin
+                FieldRef := KeyRef.FieldIndex(i);
+                FieldRef.SetFilter(KeyValues[i]);
+            end;
+        end;
 
         if RecRef.IsEmpty then begin
             if pMapHeader."Import Only" then begin
-                RecRef.Reset();
+                // New record – reset filters, re-open in correct company, then Init
+                RecRef.Close();
                 RecRef.Open(pMapHeader."Main Table No.");
                 if pCompanyName <> '' then
                     RecRef.ChangeCompany(pCompanyName);
                 RecRef.Init();
+                // Pre-fill primary key fields so Insert can succeed
+                KeyRef := RecRef.KeyIndex(1);
+                for i := 1 to KeyRef.FieldCount do begin
+                    if KeyValues[i] <> '' then begin
+                        FieldRef := KeyRef.FieldIndex(i);
+                        FieldRef.Value := KeyValues[i];
+                    end;
+                end;
                 IsNew := true;
             end else begin
                 RecRef.Close();
@@ -407,11 +426,13 @@ codeunit 50190 HISX2APIMapper
             end;
         end;
 
-        // --- Apply each Input field from the JSON object ---
+        // --- Step 4: apply each Input field from the JSON object ---
+        // ExMap is read from the current (source) company – mappings always live there.
+        // RecRef already points to the target company via ChangeCompany above.
         ExMap.Reset();
         ExMap.SetCurrentKey("Import Order");
         ExMap.SetRange("Report No.", pMapHeader."Nr.");
-        ExMap.SetRange("HISAPI Skip", false);
+        ExMap.SetFilter("HISAPI Skip", '<>%1', true);
         ExMap.SetRange("Field Type", ExMap."Field Type"::Input);
         if not ExMap.FindSet() then begin
             RecRef.Close();
@@ -430,10 +451,12 @@ codeunit 50190 HISX2APIMapper
             end;
         until ExMap.Next() = 0;
 
+        // --- Step 5: persist ---
         if IsNew then
             RecRef.Insert(pMapHeader."Run Insert Trigger")
         else
-            RecRef.Modify(true);
+            if ChangedFields > 0 then
+                RecRef.Modify(true);
 
         RecRef.Close();
         exit(ChangedFields);
@@ -452,21 +475,69 @@ codeunit 50190 HISX2APIMapper
         for i := 1 to 7 do
             pKeys[i] := '';
 
-        // Find the mapping line that corresponds to each main key field
-        // and read its value from the JSON
+        // ExMap is read from the current (source) company.
+        // Mappings are always defined in the company where the SyncRunner executes.
+        //
+        // For each key field we try property name candidates in order:
+        //   1. HISJSON Property Name / Headline from the ExMap line
+        //   2. German BC field caption  (GlobalLanguage 1031)
+        //   3. English BC field caption (GlobalLanguage 1033)
         for i := 1 to 7 do begin
-            if GetMainFieldNo(pMapHeader, i) <> 0 then begin
-                ExMap.Reset();
-                ExMap.SetRange("Report No.", pMapHeader."Nr.");
-                ExMap.SetRange("Source Table No.", pMapHeader."Main Table No.");
-                ExMap.SetRange("Source Field No.", GetMainFieldNo(pMapHeader, i));
-                if ExMap.FindFirst() then begin
-                    PropName := GetJsonPropertyName(ExMap);
-                    if pRecordJson.Get(PropName, JsonToken) then
-                        pKeys[i] := CopyStr(JsonToken.AsValue().AsText(), 1, 250);
-                end;
-            end;
+            if GetMainFieldNo(pMapHeader, i) = 0 then
+                pKeys[i] := ''
+            else
+                pKeys[i] := ResolveKeyValueFromJson(
+                                pMapHeader,
+                                pRecordJson,
+                                GetMainFieldNo(pMapHeader, i));
         end;
+    end;
+
+    local procedure ResolveKeyValueFromJson(
+        var pMapHeader: Record "HISExcel Mapping Header";
+        var pRecordJson: JsonObject;
+        pFieldNo: Integer): Text[250]
+    var
+        ExMap: Record "HISExcel Mapping";
+        TempRecRef: RecordRef;
+        FieldRef: FieldRef;
+        JsonToken: JsonToken;
+        PropName: Text[80];
+        Result: Text[250];
+    begin
+        Result := '';
+
+        // Try 1: configured JSON Property Name or Headline from the mapping line
+        ExMap.Reset();
+        ExMap.SetRange("Report No.", pMapHeader."Nr.");
+        ExMap.SetRange("Source Table No.", pMapHeader."Main Table No.");
+        ExMap.SetRange("Source Field No.", pFieldNo);
+        if ExMap.FindFirst() then begin
+            PropName := GetJsonPropertyName(ExMap);
+            if pRecordJson.Get(PropName, JsonToken) then
+                exit(CopyStr(JsonToken.AsValue().AsText(), 1, 250));
+        end;
+
+        // Try 2 + 3: BC field caption in German then English
+        TempRecRef.Open(pMapHeader."Main Table No.");
+        FieldRef := TempRecRef.Field(pFieldNo);
+
+        GlobalLanguage(1031);
+        PropName := CopyStr(FieldRef.Caption, 1, 80);
+        GlobalLanguage(1033);
+        if (PropName <> '') and pRecordJson.Get(PropName, JsonToken) then begin
+            Result := CopyStr(JsonToken.AsValue().AsText(), 1, 250);
+            TempRecRef.Close();
+            exit(Result);
+        end;
+
+        PropName := CopyStr(FieldRef.Caption, 1, 80);
+        GlobalLanguage(1031);
+        if (PropName <> '') and pRecordJson.Get(PropName, JsonToken) then
+            Result := CopyStr(JsonToken.AsValue().AsText(), 1, 250);
+
+        TempRecRef.Close();
+        exit(Result);
     end;
 
     /// <summary>
@@ -632,10 +703,13 @@ codeunit 50190 HISX2APIMapper
         NotEnabledErr: Label 'Mapping %1 (%2) is not enabled for API use. Set "API Enabled" = true on the mapping header.';
         WrongDirectionErr: Label 'Mapping %1 (%2) does not allow direction %3. Current setting: %4.';
     begin
-        if not pMapHeader."HISAPI Enabled" then
+        // "HISAPI Enabled" can be NULL on records created before the extension
+        // was deployed – treat NULL as false.
+        if not (pMapHeader."HISAPI Enabled" = true) then
             Error(NotEnabledErr, pMapHeader."Nr.", pMapHeader.Description);
 
-        // Direction::Both (2) always passes
+        // Direction option: Export=0, Import=1, Both=2.
+        // NULL is treated as 0 (Export) by AL option fields – Both (2) always passes.
         if pMapHeader."HISAPI Direction" = 2 then
             exit;
         if pMapHeader."HISAPI Direction" <> pRequiredDirection then

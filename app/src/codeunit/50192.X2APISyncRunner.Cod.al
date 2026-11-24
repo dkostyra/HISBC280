@@ -55,10 +55,12 @@ codeunit 50192 HISX2APISyncRunner
             Error(NoMappingErr, 'Source Mapping No.', pConnectionCode);
 
         // --- STEP 1: Export – read source records into JsonArray ---
+        // Source is always the current company (where the SyncRunner executes).
+        // Target Company applies only to the import step (Step 3).
         Mapper.ReadRecordsToJson(
             Connection."Source Mapping No.",
-            '', '', '',                          // Parameter values – extend here if needed
-            Connection."Target Company",
+            '', '', '',
+            '',
             ExportData);
 
         RecordCount := ExportData.Count;
