@@ -65,6 +65,7 @@ page 50058 "HISEPlan BOM Import"
                 {
                     Editable = false;
                 }
+                field(RequestedDeliveryDate; Rec."Requested Receipt Date") { }
                 field(Length; Rec.Length) { }
                 field(DeviceName; Rec.DeviceName) { }
                 field(Discontinued; Rec.Discontinued) { }

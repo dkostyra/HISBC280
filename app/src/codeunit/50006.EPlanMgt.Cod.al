@@ -460,6 +460,8 @@ codeunit 50006 "HISEPlan Mgt"
                             rBudgetLine."HISShip-to Vendor No." := rEPlanBOM."Ship-to Vendor No.";
                             rBudgetLine."HISShip-to Vendor Address" := rEPlanBOM."Ship-to Vendor Address";
                             rBudgetLine."HISShip-to Job Address" := rEPlanBOM."Ship-to Job Address";
+                            if rEplanBom."Requested Receipt Date" <> 0D then
+                                rBudgetLine.Validate("HISRequested Receipt Date", rEplanBom."Requested Receipt Date");
                             rBudgetLine.Modify(true);
 
                             JobBudgetEntryLoc.Reset();

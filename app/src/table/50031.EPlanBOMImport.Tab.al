@@ -104,6 +104,10 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Work Package Code';
         }
+        field(25; "Requested Receipt Date"; Date)
+        {
+            Caption = 'Requested Receipt Date';
+        }
         field(100; Direction; Enum HISEplanDirection)
 
         {
