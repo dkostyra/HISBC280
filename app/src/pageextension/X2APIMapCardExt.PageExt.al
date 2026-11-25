@@ -1,10 +1,10 @@
-pageextension 50269 "HISX2API MapCard Ext" extends "HISExcel Mapping Card"
+pageextension 50555 "HISX2API MapCard Ext" extends "HISExcel Mapping Card"
 {
     layout
     {
         addlast(Content)
         {
-            group(APISettings)
+            group(HISAPISettings)
             {
                 Caption = 'API Settings';
 

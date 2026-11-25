@@ -1,4 +1,4 @@
-pageextension 50296 "HISX2API MapSubpage Ext" extends "HISExcel Mapping Subpage"
+pageextension 50556 "HISX2API MapSubpage Ext" extends "HISExcel Mapping Subpage"
 {
     layout
     {

@@ -2028,6 +2028,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEPlan BOM Import - Field Qty. Available - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3779926523 - Field 1602222300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requested Receipt Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEPlan BOM Import - Field Requested Receipt Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3779926523 - Field 2922226186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ship-to Customer Address</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5687,6 +5692,66 @@
           <source>Record ID</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming HR Data Error Log - Field Record ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incoming Invoice Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 1812944613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adresskürzel</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Address Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 2570673311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Erstellt am</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Created At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bezeichnung</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lfd.-Nr.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 3852983238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sachkonto</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field G/L Account No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 4286292223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsdatum</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Invoice Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 2378998104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ID der Eingangsrechnung</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Invoice ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 166038250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsnummer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 2555715240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buchungsbetrag</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Posting Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 646290153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vorgangsbezug</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Transaction Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Kreditorennummer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Vendor No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3436965224 - Field 1651921640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Department</source>
@@ -15322,6 +15387,66 @@
           <source>Error Message</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming HR Data Error List - Control GetErrorMessage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 2883920637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adresskürzel</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control addressCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 2475235959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Erstellt am</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control createdAt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 4232699882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bezeichnung</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 2683860767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lfd.-Nr.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control entryNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1776223629 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sachkonto</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control glAccountNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 304051935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsdatum</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control invoiceDate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1465565208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ID der Eingangsrechnung</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control invoiceId - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1108393212 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsnummer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control invoiceNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 3354689968 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buchungsbetrag</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control postingAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 3550673745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vorgangsbezug</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control transactionReference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1764391503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Kreditorennummer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control vendorNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 796057369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Eingehende Eingangsrechnungen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2485361476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming SAP G/L Data List</source>
@@ -26143,10 +26268,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Control HISBal. Account - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3955040463 - Control 2429883871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+        <trans-unit id="Page 3955040463 - Control 1949983089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
           <source>API Settings</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control APISettings - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPISettings - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Control 2124377916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
           <source>When enabled, the outgoing payload and the raw API response are shown in a preview dialog before import. Use during setup to verify data before it is written to BC.</source>
