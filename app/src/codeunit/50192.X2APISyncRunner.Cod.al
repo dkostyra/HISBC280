@@ -12,12 +12,30 @@
 /// </summary>
 codeunit 50192 HISX2APISyncRunner
 {
-    TableNo = "HISX2API Connection";
+    // No TableNo – the Job Queue passes the Connection Code via Parameter String.
+    // Direct calls use RunSync(Code) explicitly.
 
-    // Called by Job Queue – pRec is the connection to process
     trigger OnRun()
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+        ConnectionCode: Code[20];
     begin
-        RunSync(Rec."Code");
+        // When triggered by the Job Queue, read the Connection Code from
+        // Parameter String. The Job Queue Entry record is not directly
+        // accessible here, so we use the system filter that the job queue
+        // sets on the codeunit's owning record. Since there is no TableNo,
+        // we rely on Parameter String being set correctly on the JQE.
+        // This trigger is only reached via Job Queue – direct calls go to RunSync().
+        JobQueueEntry.SetRange("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+        JobQueueEntry.SetRange("Object ID to Run", 50192);
+        JobQueueEntry.SetRange(Status, JobQueueEntry.Status::"In Process");
+        if JobQueueEntry.FindFirst() then
+            ConnectionCode := CopyStr(JobQueueEntry."Parameter String", 1, 20);
+
+        if ConnectionCode <> '' then
+            RunSync(ConnectionCode)
+        else
+            Error(NoParameterErr);
     end;
 
     // -----------------------------------------------------------------------
@@ -32,16 +50,23 @@ codeunit 50192 HISX2APISyncRunner
     procedure RunSync(pConnectionCode: Code[20])
     var
         Connection: Record "HISX2API Connection";
+        MapHeader: Record "HISExcel Mapping Header";
         LogEntry: Record "HISX2API Log";
         Mapper: Codeunit HISX2APIMapper;
         APIClient: Codeunit HISX2APIClient;
+        Transformer: Codeunit HISX2APIFlatTransformer;
+        DebugPreview: Page "HISXMLDebugPreview";
         ExportData: JsonArray;
         ResponseToken: JsonToken;
         ResponseArray: JsonArray;
         PayloadText: Text;
+        RawResponseText: Text;
         ChangedFields: Integer;
         RecordCount: Integer;
         StartTime: DateTime;
+        NeedTransform: Boolean;
+        DebugMode: Boolean;
+        ContinueImport: Boolean;
     begin
         Connection.Get(pConnectionCode);
 
@@ -50,9 +75,13 @@ codeunit 50192 HISX2APISyncRunner
 
         StartTime := CurrentDateTime;
 
-        // --- Validate that at least one mapping is configured ---
         if Connection."Source Mapping No." = 0 then
             Error(NoMappingErr, 'Source Mapping No.', pConnectionCode);
+
+        // Read mapping header to check transform and debug settings
+        MapHeader.Get(Connection."Source Mapping No.");
+        NeedTransform := MapHeader."HISAPI JSON Transform" <> MapHeader."HISAPI JSON Transform"::None;
+        DebugMode := MapHeader."HISAPI Debug Mode" = true;
 
         // --- STEP 1: Export – read source records into JsonArray ---
         // Source is always the current company (where the SyncRunner executes).
@@ -64,30 +93,79 @@ codeunit 50192 HISX2APISyncRunner
             ExportData);
 
         RecordCount := ExportData.Count;
-
         ExportData.WriteTo(PayloadText);
+
+        // Debug: show outgoing payload before sending
+        if DebugMode then begin
+            DebugPreview.SetXMLContent(FormatDebugJson('OUTGOING PAYLOAD', PayloadText));
+            DebugPreview.LookupMode(true);
+            if DebugPreview.RunModal() <> Action::LookupOK then
+                exit;
+        end;
 
         // --- STEP 2: Transport ---
         if Connection."Base URL" <> '' then begin
-            // External system: POST the JSON array to the target URL
-            APIClient.SendPost(
-                Connection."Base URL",
-                PayloadText,
-                pConnectionCode,
-                ResponseToken);
+            // External system – decide GET vs POST based on whether we have export data
+            if NeedTransform or (RecordCount = 0) then begin
+                // GET: we are fetching data to import (e.g. exchange rates)
+                APIClient.SendGet(
+                    Connection."Base URL",
+                    pConnectionCode,
+                    ResponseToken);
+                ResponseToken.WriteTo(RawResponseText);
+            end else begin
+                // POST: we are pushing BC data to the target system
+                APIClient.SendPost(
+                    Connection."Base URL",
+                    PayloadText,
+                    pConnectionCode,
+                    ResponseToken);
+                ResponseToken.WriteTo(RawResponseText);
+            end;
 
-            // Try to interpret response as array for the import step
-            if ResponseToken.IsArray then
-                ResponseArray := ResponseToken.AsArray()
-            else begin
-                // Single object or empty – wrap so import step can iterate
-                Clear(ResponseArray);
-                if not ResponseToken.IsValue then
-                    ResponseArray.Add(ResponseToken);
+            // Debug: show raw response before transforming/importing
+            if DebugMode then begin
+                DebugPreview.SetXMLContent(FormatDebugJson('RAW API RESPONSE', RawResponseText));
+                DebugPreview.LookupMode(true);
+                ContinueImport := DebugPreview.RunModal() = Action::LookupOK;
+                if not ContinueImport then
+                    exit;
+            end;
+
+            // Transform nested response into flat array if configured
+            if NeedTransform then begin
+                MapHeader.Get(Connection."Target Mapping No.");
+                Transformer.Transform(MapHeader, RawResponseText, ResponseArray);
+            end else begin
+                if ResponseToken.IsArray then
+                    ResponseArray := ResponseToken.AsArray()
+                else begin
+                    Clear(ResponseArray);
+                    if not ResponseToken.IsValue then
+                        ResponseArray.Add(ResponseToken);
+                end;
             end;
         end else begin
             // Same-instance / company-to-company: skip HTTP, use payload directly
             ResponseArray := ExportData;
+
+            // Debug: show what will be written (same as outgoing in this mode)
+            if DebugMode then begin
+                ResponseArray.WriteTo(RawResponseText);
+                DebugPreview.SetXMLContent(FormatDebugJson('IMPORT PAYLOAD (same-instance)', RawResponseText));
+                DebugPreview.LookupMode(true);
+                if DebugPreview.RunModal() <> Action::LookupOK then
+                    exit;
+            end;
+        end;
+
+        // Debug: show final flat array before writing to BC
+        if DebugMode and (Connection."Base URL" <> '') then begin
+            ResponseArray.WriteTo(RawResponseText);
+            DebugPreview.SetXMLContent(FormatDebugJson('FLAT ARRAY → BC', RawResponseText));
+            DebugPreview.LookupMode(true);
+            if DebugPreview.RunModal() <> Action::LookupOK then
+                exit;
         end;
 
         // --- STEP 3: Import – write data to target ---
@@ -97,7 +175,8 @@ codeunit 50192 HISX2APISyncRunner
                 ResponseArray,
                 Connection."Target Company");
 
-        // --- STEP 4: Log success ---
+        // --- STEP 4: Log ---
+        ResponseArray.WriteTo(RawResponseText);
         WriteLog(
             Connection,
             LogEntry.Direction::Both,
@@ -105,9 +184,8 @@ codeunit 50192 HISX2APISyncRunner
             ChangedFields,
             LogEntry.Status::Success,
             '',
-            PayloadText);
+            RawResponseText);
 
-        // Update the connection header with last-run info
         Connection."Last Sync At" := CurrentDateTime;
         Connection."Last Sync Status" := Connection."Last Sync Status"::Success;
         Connection."Last Sync Message" :=
@@ -118,6 +196,16 @@ codeunit 50192 HISX2APISyncRunner
     // -----------------------------------------------------------------------
     // Private
     // -----------------------------------------------------------------------
+
+    local procedure FormatDebugJson(pLabel: Text; pJson: Text): Text
+    begin
+        exit('=== ' + pLabel + ' ===' + NewLine() + pJson);
+    end;
+
+    local procedure NewLine(): Text
+    begin
+        exit(Format(10, 0, '<Integer>'));  // LF character
+    end;
 
     local procedure WriteLog(
         var pConnection: Record "HISX2API Connection";
@@ -149,4 +237,5 @@ codeunit 50192 HISX2APISyncRunner
     var
         NoMappingErr: Label 'Field "%1" is not set on connection %2.';
         SyncOkMsg: Label '%1 records processed, %2 fields changed.';
+        NoParameterErr: Label 'No Connection Code found. Set the Connection Code in the "Parameter String" field of the Job Queue Entry.';
 }
