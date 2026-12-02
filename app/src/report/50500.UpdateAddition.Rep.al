@@ -81,12 +81,12 @@ report 50500 HISUpdateAddition
                         LockTable();
                     end;
 
-                    trigger OnAfterGetRecord()
-                    begin
-                        if Type = Type::"Work Package" then
-                            Validate("Direct Unit Cost (LCY)");
-                        Modify(false);
-                    end;
+                    //trigger OnAfterGetRecord()
+                    //begin
+                    //    if Type = Type::"Work Package" then
+                    //        Validate("Direct Unit Cost (LCY)");
+                    //    Modify(false);
+                    //end;
                 }
                 dataitem("PSA Job Budget Line"; "KVSPSA Job Budget Line")
                 {

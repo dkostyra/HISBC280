@@ -1,11 +1,13 @@
 page 50013 HISJobCockpit
 {
-    /*
     ApplicationArea = All;
     Caption = 'Job Controling';
     PageType = List;
     SourceTable = Job;
     UsageCategory = Lists;
+    InsertAllowed = false;
+    DeleteAllowed = false;
+
 
     layout
     {
@@ -20,10 +22,39 @@ page 50013 HISJobCockpit
 
                     trigger OnValidate()
                     begin
-                        if UseDateFilter then
-                            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today)
-                        else
-                            Rec.SetFilter("Posting Date Filter", '%1..%2', Rec."Starting Date", Rec."Ending Date");
+                        if UseDateFilter then begin
+                            DateFilterFrom := CalcDate('<-1M>', Today);
+                            DateFilterTo := Today;
+                            Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+                        end else begin
+                            DateFilterFrom := 0D;
+                            DateFilterTo := 0D;
+                            Rec.SetFilter("Posting Date Filter", '%1..%2', GetEffectiveStartingDate(Rec), GetEffectiveEndingDate(Rec));
+                        end;
+                        SetAddFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field(DateFilterFrom; DateFilterFrom)
+                {
+                    Caption = 'Date Filter From';
+                    Editable = UseDateFilter;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+                        SetAddFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field(DateFilterTo; DateFilterTo)
+                {
+                    Caption = 'Date Filter To';
+                    Editable = UseDateFilter;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
                         SetAddFilter();
                         CurrPage.Update();
                     end;
@@ -940,9 +971,6 @@ page 50013 HISJobCockpit
                     Image = InteractionLog;
                     RunObject = page "Interaction Log Entries";
                     RunPageLink = "KVSPSAJob No." = field("No.");
-#pragma warning disable AL0254
-                    RunPageView = sorting("KVSPSAJob No.", Date);
-#pragma warning restore AL0254
                 }
                 action(Documents)
                 {
@@ -1364,8 +1392,11 @@ page 50013 HISJobCockpit
         Rec.KVSPSASetSecurityFilterOnRespCenter();
         Rec.SetFilter(Status, '<>%1', Enum::"Job Status"::Completed);
         Rec.SetRange(HISLost, false);
-        if UseDateFilter then
-            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today);
+        if UseDateFilter then begin
+            DateFilterFrom := CalcDate('<-1M>', Today);
+            DateFilterTo := Today;
+            Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+        end;
     end;
 
     trigger OnAfterGetRecord()
@@ -1374,19 +1405,18 @@ page 50013 HISJobCockpit
     begin
         JobReportingSetup.Get();
         if not UseDateFilter then
-            Rec.SetFilter("Posting Date Filter", '%1..%2', Rec."Starting Date", Rec."Ending Date")
+            Rec.SetFilter("Posting Date Filter", '%1..%2', GetEffectiveStartingDate(Rec), GetEffectiveEndingDate(Rec))
         else
-            Rec.SetFilter("Posting Date Filter", Rec.GetFilter("Posting Date Filter"));
-        if Rec.GetRangeMax("Posting Date Filter") = 0D then
-            Rec.SetFilter("Posting Date Filter", Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3))));
+            Rec.SetFilter("Posting Date Filter", '%1..%2', DateFilterFrom, DateFilterTo);
+
         SetAddFilter();
         Rec.KVSPSACalcIndicators();
 
         EntryNo := 1;
-        EffortRangeBuffer.DeleteAll(false);
-        EffortTypeInternalBuffer.DeleteAll(false);
-        EffortTypeExternalBuffer.DeleteAll(false);
-        EffortTypeTravelCostBuffer.DeleteAll(false);
+        TempEffortRangeBuffer.DeleteAll(false);
+        TempEffortTypeInternalBuffer.DeleteAll(false);
+        TempEffortTypeExternalBuffer.DeleteAll(false);
+        TempEffortTypeTravelCostBuffer.DeleteAll(false);
 
         // Auftragseingang
         OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec, Enum::HISOrderValueAmountType::Base, DateFilter);
@@ -1421,14 +1451,14 @@ page 50013 HISJobCockpit
             // HIS062.dako--
             CalcResult(ActualOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc);
 
-        ForecastCalculations.CalcForecastValues(Rec, ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc, DateFilterWoStartingDate);
+        //    ForecastCalculations.CalcForecastValues(Rec, ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc, DateFilterWoStartingDate);
 
         CreateSoPBuffer(Rec);
         CreateEffortBuffers(Rec);
         Commitment := -Rec."HISPurchLiability w OH.L2(LCY)";
         PlannedCommitment := CalcPlannedCommitment(Rec);
-        EffortRangeBuffer.SetRange(Type, Enum::HISPerformanceType::SectionOfPerformance);
-        EffortRangeBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
+        TempEffortRangeBuffer.SetRange(Type, Enum::HISPerformanceType::SectionOfPerformance);
+        TempEffortRangeBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
             "Plan Total Cost (LCY)",
             "Actual Qty.",
             "Actual Unit Cost (LCY)",
@@ -1436,15 +1466,15 @@ page 50013 HISJobCockpit
             "Forecast Qty.",
             "Forecast Unit Cost (LCY)",
             "Forecast Total Cost (LCY)");
-        PlanQty_SoP := EffortRangeBuffer."Plan Qty.";
-        PlanTotalPriceLCY_SoP := EffortRangeBuffer."Plan Total Cost (LCY)";
-        ActualQty_SoP := EffortRangeBuffer."Actual Qty.";
-        ActualTotalPriceLCY_SoP := EffortRangeBuffer."Actual Total Cost (LCY)";
-        ForecastQty_SoP := EffortRangeBuffer."Forecast Qty.";
-        ForecastTotalPriceLCY_SoP := EffortRangeBuffer."Forecast Total Cost (LCY)";
+        PlanQty_SoP := TempEffortRangeBuffer."Plan Qty.";
+        PlanTotalPriceLCY_SoP := TempEffortRangeBuffer."Plan Total Cost (LCY)";
+        ActualQty_SoP := TempEffortRangeBuffer."Actual Qty.";
+        ActualTotalPriceLCY_SoP := TempEffortRangeBuffer."Actual Total Cost (LCY)";
+        ForecastQty_SoP := TempEffortRangeBuffer."Forecast Qty.";
+        ForecastTotalPriceLCY_SoP := TempEffortRangeBuffer."Forecast Total Cost (LCY)";
 
-        EffortTypeInternalBuffer.SetRange(Type, Enum::HISPerformanceType::InHouseEffort);
-        EffortTypeInternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
+        TempEffortTypeInternalBuffer.SetRange(Type, Enum::HISPerformanceType::InHouseEffort);
+        TempEffortTypeInternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
             "Plan Total Cost (LCY)",
             "Actual Qty.",
             "Actual Unit Cost (LCY)",
@@ -1452,24 +1482,24 @@ page 50013 HISJobCockpit
             "Forecast Qty.",
             "Forecast Unit Cost (LCY)",
             "Forecast Total Cost (LCY)");
-        PlanQty_IntEff := EffortTypeInternalBuffer."Plan Qty.";
-        PlanTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Total Cost (LCY)";
-        ActualQty_IntEff := EffortTypeInternalBuffer."Actual Qty.";
-        ActualTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Total Cost (LCY)";
-        ForecastQty_IntEff := EffortTypeInternalBuffer."Forecast Qty.";
-        ForecastTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Total Cost (LCY)";
+        PlanQty_IntEff := TempEffortTypeInternalBuffer."Plan Qty.";
+        PlanTotalPriceLCY_IntEff := TempEffortTypeInternalBuffer."Plan Total Cost (LCY)";
+        ActualQty_IntEff := TempEffortTypeInternalBuffer."Actual Qty.";
+        ActualTotalPriceLCY_IntEff := TempEffortTypeInternalBuffer."Actual Total Cost (LCY)";
+        ForecastQty_IntEff := TempEffortTypeInternalBuffer."Forecast Qty.";
+        ForecastTotalPriceLCY_IntEff := TempEffortTypeInternalBuffer."Forecast Total Cost (LCY)";
 
-        EffortTypeExternalBuffer.SetRange(Type, Enum::HISPerformanceType::ExternalEffort);
-        EffortTypeExternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
+        TempEffortTypeExternalBuffer.SetRange(Type, Enum::HISPerformanceType::ExternalEffort);
+        TempEffortTypeExternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
                    "Plan Total Cost (LCY)",
                    "Actual Total Cost (LCY)",
                    "Forecast Total Cost (LCY)");
-        ForeignPlanLCY_ExtEff := EffortTypeExternalBuffer."Plan Total Cost (LCY)";
-        ForeignActualLCY_ExtEff := EffortTypeExternalBuffer."Actual Total Cost (LCY)";
-        ForecastLCY_ExtEff := EffortTypeExternalBuffer."Forecast Total Cost (LCY)";
+        ForeignPlanLCY_ExtEff := TempEffortTypeExternalBuffer."Plan Total Cost (LCY)";
+        ForeignActualLCY_ExtEff := TempEffortTypeExternalBuffer."Actual Total Cost (LCY)";
+        ForecastLCY_ExtEff := TempEffortTypeExternalBuffer."Forecast Total Cost (LCY)";
 
-        EffortTypeTravelCostBuffer.SetRange(Type, Enum::HISPerformanceType::TravelCost);
-        EffortTypeTravelCostBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
+        TempEffortTypeTravelCostBuffer.SetRange(Type, Enum::HISPerformanceType::TravelCost);
+        TempEffortTypeTravelCostBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
             "Plan Total Cost (LCY)",
             "Actual Qty.",
             "Actual Unit Cost (LCY)",
@@ -1477,14 +1507,15 @@ page 50013 HISJobCockpit
             "Forecast Qty.",
             "Forecast Unit Cost (LCY)",
             "Forecast Total Cost (LCY)");
-        PlanQty_TravCost := EffortTypeTravelCostBuffer."Plan Qty.";
-        PlanTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Total Cost (LCY)";
-        ActualQty_TravCost := EffortTypeTravelCostBuffer."Actual Qty.";
-        ActualTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Total Cost (LCY)";
-        ForecastQty_TravCost := EffortTypeTravelCostBuffer."Forecast Qty.";
-        ForecastTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
+        PlanQty_TravCost := TempEffortTypeTravelCostBuffer."Plan Qty.";
+        PlanTotalPriceLCY_TravCost := TempEffortTypeTravelCostBuffer."Plan Total Cost (LCY)";
+        ActualQty_TravCost := TempEffortTypeTravelCostBuffer."Actual Qty.";
+        ActualTotalPriceLCY_TravCost := TempEffortTypeTravelCostBuffer."Actual Total Cost (LCY)";
+        ForecastQty_TravCost := TempEffortTypeTravelCostBuffer."Forecast Qty.";
+        ForecastTotalPriceLCY_TravCost := TempEffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
 
         CalcAccSchedule();
+
         SetGLIntegration(Rec."No.");
     end;
 
@@ -1494,13 +1525,15 @@ page 50013 HISJobCockpit
     end;
 
     var
-        EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
+        TempEffortRangeBuffer, TempEffortTypeExternalBuffer, TempEffortTypeInternalBuffer, TempEffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         JobReportingSetup: Record HISJobReportingSetup;
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
         UseDateFilter: Boolean;
+        DateFilterFrom: Date;
+        DateFilterTo: Date;
         ActualBonusValueLCY: Decimal;
         ActualCostsLCY: Decimal;
         ActualOrderValueLCY: Decimal;
@@ -1571,85 +1604,85 @@ page 50013 HISJobCockpit
     var
         ForecastCalculations: Codeunit HISForecastCalculations;
     begin
-        EffortTypeExternalBuffer.Init();
-        EffortTypeExternalBuffer."Entry No." := EntryNo;
-        EffortTypeExternalBuffer.Validate(EffortTypeCode, EffortTypePar.Code);
+        TempEffortTypeExternalBuffer.Init();
+        TempEffortTypeExternalBuffer."Entry No." := EntryNo;
+        TempEffortTypeExternalBuffer.Validate(EffortTypeCode, EffortTypePar.Code);
 
-        EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmount;
-        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
+        TempEffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmount;
+        CalcPriceByQtyTotal(TempEffortTypeExternalBuffer."Plan Qty.", TempEffortTypeExternalBuffer."Plan Total Cost (LCY)", TempEffortTypeExternalBuffer."Plan Unit Cost (LCY)");
 
-        EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmount;
-        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
+        TempEffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmount;
+        CalcPriceByQtyTotal(TempEffortTypeExternalBuffer."Actual Qty.", TempEffortTypeExternalBuffer."Actual Total Cost (LCY)", TempEffortTypeExternalBuffer."Actual Unit Cost (LCY)");
 
-        ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
+        //      ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, TempEffortTypeExternalBuffer."Forecast Qty.", TempEffortTypeExternalBuffer."Forecast Unit Cost (LCY)", TempEffortTypeExternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
 
         if EffortTypePar."Use Diff. in Rem Budget" then
-            EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)"
+            TempEffortTypeExternalBuffer."Difference (LCY)" := TempEffortTypeExternalBuffer."Plan Total Cost (LCY)" - TempEffortTypeExternalBuffer."Actual Total Cost (LCY)"
         else
-            EffortTypeExternalBuffer."Difference (LCY)" := 0;
+            TempEffortTypeExternalBuffer."Difference (LCY)" := 0;
 
-        EffortTypeExternalBuffer.Insert(true);
+        TempEffortTypeExternalBuffer.Insert(true);
     end;
 
     local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     var
         ForecastCalculations: Codeunit HISForecastCalculations;
     begin
-        EffortTypeInternalBuffer.Init();
-        EffortTypeInternalBuffer."Entry No." := EntryNo;
-        EffortTypeInternalBuffer.Validate(EffortTypeCode, EffortTypePar.Code);
+        TempEffortTypeInternalBuffer.Init();
+        TempEffortTypeInternalBuffer."Entry No." := EntryNo;
+        TempEffortTypeInternalBuffer.Validate(EffortTypeCode, EffortTypePar.Code);
 
-        EffortTypeInternalBuffer."Plan Qty." := PlanQtyPar;
-        EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
+        TempEffortTypeInternalBuffer."Plan Qty." := PlanQtyPar;
+        TempEffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(TempEffortTypeInternalBuffer."Plan Qty.", TempEffortTypeInternalBuffer."Plan Total Cost (LCY)", TempEffortTypeInternalBuffer."Plan Unit Cost (LCY)");
 
-        EffortTypeInternalBuffer."Actual Qty." := ActualQtyPar;
-        EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
+        TempEffortTypeInternalBuffer."Actual Qty." := ActualQtyPar;
+        TempEffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(TempEffortTypeInternalBuffer."Actual Qty.", TempEffortTypeInternalBuffer."Actual Total Cost (LCY)", TempEffortTypeInternalBuffer."Actual Unit Cost (LCY)");
 
-        ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
-        EffortTypeInternalBuffer.Insert(true);
+        //      ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, TempEffortTypeInternalBuffer."Forecast Qty.", TempEffortTypeInternalBuffer."Forecast Unit Cost (LCY)", TempEffortTypeInternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
+        TempEffortTypeInternalBuffer.Insert(true);
     end;
 
     local procedure AddSoP(EffortRangePar: Record HISEffortRange; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     var
         ForecastCalculations: Codeunit HISForecastCalculations;
     begin
-        EffortRangeBuffer.Init();
-        EffortRangeBuffer."Entry No." := EntryNo;
-        EffortRangeBuffer.Validate(EffortRangeCode, EffortRangePar.Code);
+        TempEffortRangeBuffer.Init();
+        TempEffortRangeBuffer."Entry No." := EntryNo;
+        TempEffortRangeBuffer.Validate(EffortRangeCode, EffortRangePar.Code);
 
-        EffortRangeBuffer."Plan Qty." := PlanQtyPar;
-        EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortRangeBuffer."Plan Qty.", EffortRangeBuffer."Plan Total Cost (LCY)", EffortRangeBuffer."Plan Unit Cost (LCY)");
+        TempEffortRangeBuffer."Plan Qty." := PlanQtyPar;
+        TempEffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(TempEffortRangeBuffer."Plan Qty.", TempEffortRangeBuffer."Plan Total Cost (LCY)", TempEffortRangeBuffer."Plan Unit Cost (LCY)");
 
-        EffortRangeBuffer."Actual Qty." := ActualQtyPar;
-        EffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
+        TempEffortRangeBuffer."Actual Qty." := ActualQtyPar;
+        TempEffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(TempEffortRangeBuffer."Actual Qty.", TempEffortRangeBuffer."Actual Total Cost (LCY)", TempEffortRangeBuffer."Actual Unit Cost (LCY)");
 
-        ForecastCalculations.CalcForeCastSOP(Rec, EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
-        EffortRangeBuffer.Insert(true);
+        //     ForecastCalculations.CalcForeCastSOP(Rec, EffortRangePar, TempEffortRangeBuffer."Forecast Qty.", TempEffortRangeBuffer."Forecast Unit Cost (LCY)", TempEffortRangeBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
+        TempEffortRangeBuffer.Insert(true);
     end;
 
     local procedure AddTravelCosts(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     var
         ForecastCalculations: Codeunit HISForecastCalculations;
     begin
-        EffortTypeTravelCostBuffer.Init();
-        EffortTypeTravelCostBuffer."Entry No." := EntryNo;
-        EffortTypeTravelCostBuffer.Validate(EffortTypeCode, EffortTypePar.Code);
+        TempEffortTypeTravelCostBuffer.Init();
+        TempEffortTypeTravelCostBuffer."Entry No." := EntryNo;
+        TempEffortTypeTravelCostBuffer.Validate(EffortTypeCode, EffortTypePar.Code);
         if not EffortTypePar."Print Amount Only" then
-            EffortTypeTravelCostBuffer."Plan Qty." := PlanQtyPar;
-        EffortTypeTravelCostBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Plan Qty.", EffortTypeTravelCostBuffer."Plan Total Cost (LCY)", EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)");
+            TempEffortTypeTravelCostBuffer."Plan Qty." := PlanQtyPar;
+        TempEffortTypeTravelCostBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(TempEffortTypeTravelCostBuffer."Plan Qty.", TempEffortTypeTravelCostBuffer."Plan Total Cost (LCY)", TempEffortTypeTravelCostBuffer."Plan Unit Cost (LCY)");
 
         if not EffortTypePar."Print Amount Only" then
-            EffortTypeTravelCostBuffer."Actual Qty." := ActualQtyPar;
-        EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
+            TempEffortTypeTravelCostBuffer."Actual Qty." := ActualQtyPar;
+        TempEffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(TempEffortTypeTravelCostBuffer."Actual Qty.", TempEffortTypeTravelCostBuffer."Actual Total Cost (LCY)", TempEffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
 
-        ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
-        EffortTypeTravelCostBuffer.Insert(true);
+        //    ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, TempEffortTypeTravelCostBuffer."Forecast Qty.", TempEffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", TempEffortTypeTravelCostBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
+        TempEffortTypeTravelCostBuffer.Insert(true);
     end;
 
     local procedure CalcAccSchedule()
@@ -1943,18 +1976,27 @@ page 50013 HISJobCockpit
         exit(ActivationAmtLoc);
     end;
 
+    local procedure GetEffectiveStartingDate(JobPar: Record Job): Date
+    begin
+        if JobPar."Starting Date" <> 0D then
+            exit(JobPar."Starting Date");
+        exit(DMY2Date(01, 01, Date2DMY(WorkDate(), 3)));
+    end;
+
+    local procedure GetEffectiveEndingDate(JobPar: Record Job): Date
+    begin
+        if JobPar."Ending Date" <> 0D then
+            exit(JobPar."Ending Date");
+        exit(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
+    end;
+
     local procedure SetAddFilter()
     begin
         if not UseDateFilter then
-            DateFilter := Rec.GetFilter("Starting Date")
+            DateFilter := Format(GetEffectiveStartingDate(Rec)) + '..' + Format(GetEffectiveEndingDate(Rec))
         else
             DateFilter := Rec.GetFilter("Posting Date Filter");
-        if Rec.GetRangeMax("Posting Date Filter") = 0D then
-            DateFilter := Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
-        if Rec.GetRangeMax("Posting Date Filter") <> 0D then
-            DateFilterWoStartingDate := '..' + Format(Rec.GetRangeMax("Posting Date Filter"))
-        else
-            DateFilterWoStartingDate := '';
+        DateFilterWoStartingDate := '..' + Format(GetEffectiveEndingDate(Rec));
     end;
 
     local procedure SetGLIntegration(pJobNo: Code[20])
@@ -1982,5 +2024,4 @@ page 50013 HISJobCockpit
                     i += 1;
             until GLIntegration.Next() = 0;
     end;
-    */
 }

@@ -374,34 +374,44 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
     end;
 
     // START HIS Ticket#200186086
-    procedure CopyKFZDimension(var PurchLine: Record "Purchase Line"; OldDimSetID: Integer)
+    procedure SetPurchLineKFZDimension(var PurchLine: Record "Purchase Line"; KFZCode: Code[20]): Boolean
     var
         TempDimSetEntry: Record "Dimension Set Entry" temporary;
-        OldDimSetEntry: Record "Dimension Set Entry";
+        DimensionValue: Record "Dimension Value";
         DimMgt: Codeunit DimensionManagement;
+        NewDimensionSetID: Integer;
     begin
-        OldDimSetEntry.SetRange("Dimension Set ID", OldDimSetID);
-        OldDimSetEntry.SetRange("Dimension Code", 'KFZ');
+        if not DimensionValue.Get('KFZ', KFZCode) then
+            exit(false);
 
-        if not OldDimSetEntry.FindFirst() then
-            exit;
+        if DimensionValue.Blocked then
+            exit(false);
 
-        DimMgt.GetDimensionSet(TempDimSetEntry, Rec."Dimension Set ID");
+        DimMgt.GetDimensionSet(
+            TempDimSetEntry,
+            PurchLine."Dimension Set ID");
 
         TempDimSetEntry.SetRange("Dimension Code", 'KFZ');
         if TempDimSetEntry.FindFirst() then
-            TempDimSetEntry.Delete();
+            exit(false);
 
         TempDimSetEntry.Reset();
 
         TempDimSetEntry.Init();
-        TempDimSetEntry."Dimension Code" := 'KFZ';
-        TempDimSetEntry."Dimension Value Code" := OldDimSetEntry."Dimension Value Code";
-        TempDimSetEntry."Dimension Value ID" := OldDimSetEntry."Dimension Value ID";
+        TempDimSetEntry."Dimension Set ID" := PurchLine."Dimension Set ID";
+        TempDimSetEntry.Validate("Dimension Code", 'KFZ');
+        TempDimSetEntry.Validate("Dimension Value Code", KFZCode);
         TempDimSetEntry.Insert();
 
-        Rec."Dimension Set ID" :=
+        NewDimensionSetID :=
             DimMgt.GetDimensionSetID(TempDimSetEntry);
+
+        if NewDimensionSetID = PurchLine."Dimension Set ID" then
+            exit(false);
+
+        PurchLine.Validate("Dimension Set ID", NewDimensionSetID);
+
+        exit(true);
     end;
     // STOP HIS Ticket#200186086
 }

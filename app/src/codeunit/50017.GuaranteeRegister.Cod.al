@@ -65,13 +65,9 @@ codeunit 50017 "HISGuarantee - Register"
     internal procedure ShowAfterRegister(var Document: Record "CDC Document")
     var
         GuaranteeStatementLoc: Record "HISGuarantee Statement";
-        WebClientMgt: Codeunit "CDC Web Client Management";
     begin
-        GuaranteeStatementLoc.Get(Document."Created Doc. No.");
-        if WebClientMgt.IsWebClient() then
+        if GuaranteeStatementLoc.Get(Document."Created Doc. No.") then
             Page.Run(Page::"HISGuarantee Statement Card", GuaranteeStatementLoc)
-        else
-            Page.RunModal(Page::"HISGuarantee Statement Card", GuaranteeStatementLoc);
     end;
 
     internal procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "HISGuarantee Statement")

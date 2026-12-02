@@ -6,12 +6,12 @@ codeunit 50400 "HISCheck Performance Date"
 
     local procedure AskUser(SalesHeaderPar: Record "Sales Header")
     begin
-        if SalesHeaderPar."KVSPSAEfficiency Period" <> '' then
+        if SalesHeaderPar."KVSPSAEfficiencyPeriod" <> '' then
             exit;
 
-        if Confirm(C_ProceedWithoutEfficiencyPeriodQst, false, SalesHeaderPar."Document Type", SalesHeaderPar."No.", SalesHeaderPar.FieldCaption(SalesHeaderPar."KVSPSAEfficiency Period")) then
+        if Confirm(C_ProceedWithoutEfficiencyPeriodQst, false, SalesHeaderPar."Document Type", SalesHeaderPar."No.", SalesHeaderPar.FieldCaption(SalesHeaderPar."KVSPSAEfficiencyPeriod")) then
             exit;
-        SalesHeaderPar.TestField(SalesHeaderPar."KVSPSAEfficiency Period");
+        SalesHeaderPar.TestField(SalesHeaderPar."KVSPSAEfficiencyPeriod");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnCheckSalesPostRestrictions, '', false, false)]

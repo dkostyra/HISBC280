@@ -9,13 +9,6 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
 {
     layout
     {
-        /*
-        modify(ShipToJobAdressCtrl)
-        {
-            Description = 'KVS/HIS: Visible FALSE';
-            Visible = false;
-        }
-        */
         modify(PurchaseByVendor)
         {
             Description = 'KVS Enabled, visible, Editable FALSE, hide value true';
@@ -53,6 +46,7 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address") { ApplicationArea = All; }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address") { ApplicationArea = All; }
             field(HISShipmentMethodCode; Rec.HISShipmentMethodCode) { ApplicationArea = All; }
+            field("HISRequested Receipt Date"; Rec."HISRequested Receipt Date") { ApplicationArea = All; }
         }
         addafter(Description)
         {

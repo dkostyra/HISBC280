@@ -5,7 +5,14 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
         modify(DocHeader)
         {
             trigger OnBeforePreDataItem()
+            var
+                SalesSetup: Record "Sales & Receivables Setup";
             begin
+                if not HISMasterDocSingleInsteMgt.GetRequestPageInitialized() then begin
+                    SalesSetup.Get();
+                    if SalesSetup."HISShow Proforma Caption Bool" then
+                        HISHideBundleComponents := true;
+                end;
                 HISMasterDocSingleInsteMgt.SetPrintInvoicedPositionsOnly(HISPrintInvoicedPositionsOnly);
                 HISMasterDocSingleInsteMgt.SetShowAdvance(HISShowAdvance);
                 HISMasterDocSingleInsteMgt.SetHideBundleComponents(HISHideBundleComponents);
@@ -64,6 +71,7 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
             ShowHideBundleComponents := SalesSetup."HISShow Proforma Caption Bool";
             CompanyInformation.GetRecordOnce();
             HISShowAdvanceVisible := CompanyInformation.HISEnableAdvEntriesOnInv;
+            HISMasterDocSingleInsteMgt.SetRequestPageInitialized(true);
         end;
 
         trigger OnClosePage()

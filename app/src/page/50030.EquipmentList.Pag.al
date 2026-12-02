@@ -493,8 +493,10 @@ page 50030 "HISEquipment List"
                     trigger OnAction()
                     var
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
+                        RecRef: RecordRef;
                     begin
-                        ExcelMappingHeader.RunExcelDefinition(Page::"HISEquipment Card");
+                        RecRef.GetTable(Rec);
+                        ExcelMappingHeader.RunExcelDefinitionWithFilter(Page::"HISEquipment Card", RecRef);
                     end;
                 }
                 action(UpcomingTests)

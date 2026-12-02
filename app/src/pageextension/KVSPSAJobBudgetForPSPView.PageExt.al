@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-07-31  AnMa    200189875   Neues Feld "Requested Receipt Date"
 pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPView
 {
     layout
@@ -34,6 +40,7 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
             }
             field("HISVendor Item No."; Rec."HISVendor Item No.") { ApplicationArea = All; }
             field("HISExpected Rcpt. Date"; Rec."HISExpected Rcpt. Date") { ApplicationArea = All; }
+            field("HISRequested Receipt Date"; Rec."HISRequested Receipt Date") { ApplicationArea = All; }
         }
         addafter(QtyinPurchaseOrderBase)
         {
@@ -48,6 +55,45 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
             {
                 ApplicationArea = All;
                 Editable = false;
+            }
+        }
+        addafter(TotalPriceLCY)
+        {
+            field(HISDB1; HISDB1)
+            {
+                ApplicationArea = All;
+                AutoFormatType = 1;
+                BlankZero = true;
+                Caption = 'DB1';
+                Editable = false;
+                ToolTip = 'DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1';
+            }
+            field(HISDB1Pct; HISDB1Pct)
+            {
+                ApplicationArea = All;
+                BlankZero = true;
+                Caption = 'DB1 %';
+                DecimalPlaces = 2 : 2;
+                Editable = false;
+                ToolTip = 'DB1 % = DB1 / VK-Betrag x 100';
+            }
+            field(HISDB2; HISDB2)
+            {
+                ApplicationArea = All;
+                AutoFormatType = 1;
+                BlankZero = true;
+                Caption = 'DB2';
+                Editable = false;
+                ToolTip = 'DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2';
+            }
+            field(HISDB2Pct; HISDB2Pct)
+            {
+                ApplicationArea = All;
+                BlankZero = true;
+                Caption = 'DB2 %';
+                DecimalPlaces = 2 : 2;
+                Editable = false;
+                ToolTip = 'DB2 % = DB2 / VK-Betrag x 100';
             }
         }
         addafter(TotalCostLCY)
@@ -100,6 +146,45 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
                 ApplicationArea = All;
                 Visible = false;
             }
+            // Ticket#200188890 Start
+            field(HISTransferOrderNo; Rec.HISTransferOrderNo)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+
+                trigger OnDrillDown()
+                var
+                    TransferHeader: Record "Transfer Header";
+                    TransferOrderPage: Page "Transfer Order";
+                begin
+                    Rec.CalcFields(HISTransferOrderNo);
+                    if Rec.HISTransferOrderNo = '' then
+                        exit;
+                    TransferHeader.Get(Rec.HISTransferOrderNo);
+                    TransferOrderPage.SetRecord(TransferHeader);
+                    TransferOrderPage.Run();
+                end;
+            }
+            field(HISTransferOrderArchNo; Rec.HISTransferOrderArchNo)
+            {
+                ApplicationArea = All;
+                DrillDown = true;
+
+                trigger OnDrillDown()
+                var
+                    TransferHeaderArch: Record HISTransferOrderArchiveHeader;
+                    TransferOrderArchList: Page HISTransferOrderArchiveList;
+                begin
+                    Rec.CalcFields(HISTransferOrderArchNo);
+                    if Rec.HISTransferOrderArchNo = '' then
+                        exit;
+                    TransferHeaderArch.Setrange("No.", Rec.HISTransferOrderArchNo);
+                    if TransferHeaderArch.Findlast() then
+                        TransferOrderArchList.SetRecord(TransferHeaderArch);
+                    TransferOrderArchList.Run();
+                end;
+            }
+            // Ticket#200188890 End
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 ApplicationArea = All;
@@ -139,6 +224,20 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
         }
     }
 
+    trigger OnAfterGetRecord()
+    begin
+        Rec.CalcFields(HISBudgetTotalCostWithOhL1LCY, HISBudgetTotalCostWithOhL2LCY);
+        HISDB1 := Rec."Total Price (LCY)" - Rec.HISBudgetTotalCostWithOhL1LCY;
+        HISDB2 := Rec."Total Price (LCY)" - Rec.HISBudgetTotalCostWithOhL2LCY;
+        if Rec."Total Price (LCY)" <> 0 then begin
+            HISDB1Pct := HISDB1 / Rec."Total Price (LCY)" * 100;
+            HISDB2Pct := HISDB2 / Rec."Total Price (LCY)" * 100;
+        end else begin
+            HISDB1Pct := 0;
+            HISDB2Pct := 0;
+        end;
+    end;
+
     local procedure GetNameOfCreatedBy(): Text
     var
         User: Record User;
@@ -158,4 +257,10 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
         else
             exit('n/a');
     end;
+
+    var
+        HISDB1: Decimal;
+        HISDB1Pct: Decimal;
+        HISDB2: Decimal;
+        HISDB2Pct: Decimal;
 }

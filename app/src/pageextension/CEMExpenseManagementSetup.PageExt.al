@@ -2,7 +2,7 @@ pageextension 50136 HISCEMExpenseManagementSetup extends "CEM Expense Management
 {
     layout
     {
-        addlast(PerDiem)
+        addlast(Integration)
         {
             field(HISPayTypeExpenseAllowance; Rec.HISPayTypeExpenseAllowance) { ApplicationArea = All; }
         }

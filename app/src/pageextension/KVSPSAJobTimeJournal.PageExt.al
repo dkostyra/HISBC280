@@ -10,7 +10,7 @@ pageextension 50179 HISKVSPSAJobTimeJournal extends "KVSPSAJob-Time Journal"
     }
     actions
     {
-        addlast(FunctionGrp)
+        addlast(Processing)
         {
             action(HISKWPImport)
             {

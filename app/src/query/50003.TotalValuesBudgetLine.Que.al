@@ -14,7 +14,6 @@ query 50003 HISTotalValuesBudgetLine
             filter(Job_Budget_Name; "Job Budget Name") { }
             filter(Version_No_; "Version No.") { }
             filter(PSP_Line_No_; "PSP Line No.") { }
-            filter(Date_Filter; "Date Filter") { }
 
             dataitem(KVSPSA_Job_Budget_Entry; "KVSPSA Job Budget Entry")
             {
@@ -23,9 +22,11 @@ query 50003 HISTotalValuesBudgetLine
                     "Job Budget Name" = KVSPSA_Job_Budget_Line."Job Budget Name",
                     "Version No." = KVSPSA_Job_Budget_Line."Version No.",
                     "PSP Line No." = KVSPSA_Job_Budget_Line."PSP Line No.",
-                    "Line No." = KVSPSA_Job_Budget_Line."Line No.",
-                    date = KVSPSA_Job_Budget_Line."Date Filter";
+                    "Line No." = KVSPSA_Job_Budget_Line."Line No.";
                 DataItemTableFilter = "Sales Budget" = const(false);
+
+                // Date filter is applied directly on the entry date (a FlowFilter cannot be used in DataItemLink)
+                filter(Date_Filter; Date) { }
 
                 column(Total_Cost__LCY_; "Total Cost (LCY)") { Method = Sum; }
                 column(Total_Price__LCY_; "Total Price (LCY)") { Method = Sum; }

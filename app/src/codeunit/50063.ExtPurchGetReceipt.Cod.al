@@ -11,7 +11,8 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
     begin
         if PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Invoice then begin
             CDCPurchaseLineRelationshipLoc.Init();
-            CDCPurchaseLineRelationshipLoc."Document Type" := HISConvertEnum.ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseLine."Document Type");
+            //CDCPurchaseLineRelationshipLoc."Document Type" := HISConvertEnum.ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseLine."Document Type");
+            CDCPurchaseLineRelationshipLoc."Document Type" := PurchaseLine."Document Type";
             CDCPurchaseLineRelationshipLoc."Document No." := PurchaseLine."Document No.";
             CDCPurchaseLineRelationshipLoc."Document Line No." := PurchaseLine."Line No.";
             CDCPurchaseLineRelationshipLoc."Related Document Type" := CDCPurchaseLineRelationshipLoc."Document Type"::Order;

@@ -11,7 +11,7 @@ codeunit 50133 HISExtAdvanceDocCreationSales
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSADVAdvanceDocCreationSales, OnAfterTransferAdvPlanToDocumentHeader, '', false, false)]
     local procedure SetEfficiencyPeriodOnAfterTransferAdvPlanToDocumentHeader(var DocumentHeader: Record "Sales Header"; AdvPlanLine: Record "KVSADVAdvance Planning Entry")
     begin
-        DocumentHeader."KVSPSAEfficiency Period" := Format(AdvPlanLine."Date of Invoice");
+        DocumentHeader."KVSPSAEfficiencyPeriod" := Format(AdvPlanLine."Date of Invoice");
         if AdvPlanLine."HISCustomer Reference No." <> '' then
             DocumentHeader."Your Reference" := AdvPlanLine."HISCustomer Reference No.";
     end;

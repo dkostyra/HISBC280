@@ -62,7 +62,7 @@ pageextension 50038 HISJobList extends "Job List"
                 Visible = false;
             }
             field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
-            field("HISBudgeted Cost PSP"; Rec."KVSPSABudgeted Cost PSP") { ApplicationArea = All; }
+            field("HISBudgeted Cost PSP"; Rec."HISBudgeted Cost PSP Active") { ApplicationArea = All; }
             field("HISPurch. Liability w. OH.L1(LCY)"; Rec."HISPurchLiability w OH.L1(LCY)") { ApplicationArea = All; }
             field("HISEnding Date"; Rec."Ending Date") { ApplicationArea = All; }
             field("HISClosing Invoice created"; Rec."KVSPSAClosing Invoice created") { ApplicationArea = All; }
@@ -354,8 +354,10 @@ pageextension 50038 HISJobList extends "Job List"
                     trigger OnAction()
                     var
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
+                        RecRef: RecordRef;
                     begin
-                        ExcelMappingHeader.RunExcelDefinition(Page::"Job Card");
+                        RecRef.GetTable(Rec);
+                        ExcelMappingHeader.RunExcelDefinitionWithFilter(Page::"Job Card", RecRef);
                     end;
                 }
             }
@@ -457,6 +459,82 @@ pageextension 50038 HISJobList extends "Job List"
         addafter("KVSPSA CreateNewVersion_Promoted")
         {
             actionref(HISForecastCreationBatchPromoted; HISForecastCreationBatch) { }
+        }
+        // HOER83-101
+        addafter("KVSPSA PSP")
+        {
+            action(HISReducedPSP)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS (Reduced)';
+                Image = ResourcePlanning;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS without recalculating it. The values are read in a few grouped queries when the page is opened.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowReducedPSP(Rec);
+                end;
+            }
+        }
+        addafter("KVSPSA PSPWithBudgetOpenWorkPackage")
+        {
+            action(HISReducedPSPWithBudget)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS Incl. Budget View (Reduced)';
+                Image = ProdBOMMatrixPerVersion;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS incl. budget view without recalculating the WBS. The values are read in a few grouped queries when the page is opened.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowReducedPSPWithBudget(Rec, false);
+                end;
+            }
+            action(HISReducedPSPWithBudgetOpenWP)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS Incl. Budget (Open WPs, Reduced)';
+                Image = ProdBOMMatrixPerVersion;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS incl. budget view with the open work packages without recalculating the WBS.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowReducedPSPWithBudget(Rec, true);
+                end;
+            }
+            action(HISPSPWithBudgetNoFlowFields)
+            {
+                ApplicationArea = All;
+                Caption = 'WBS Incl. Budget View (without FlowFields)';
+                Image = ProdBOMMatrixPerVersion;
+                Scope = Repeater;
+                ToolTip = 'Opens the WBS incl. budget view without recalculating the WBS and without the columns that are calculated from entries and documents.';
+
+                trigger OnAction()
+                var
+                    ReducedPSPMgt: Codeunit HISReducedPSPMgt;
+                begin
+                    ReducedPSPMgt.ShowPSPWithBudgetNoFlowFields(Rec);
+                end;
+            }
+        }
+        addafter("KVSPSA PSP_Promoted")
+        {
+            actionref(HISReducedPSP_Promoted; HISReducedPSP) { }
+        }
+        addafter("KVSPSA PSPWithBudget_Promoted")
+        {
+            actionref(HISReducedPSPWithBudget_Promoted; HISReducedPSPWithBudget) { }
+            actionref(HISPSPWithBudgetNoFlowFields_Promoted; HISPSPWithBudgetNoFlowFields) { }
         }
         addlast(Category_Report)
         {

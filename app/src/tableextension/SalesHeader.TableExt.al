@@ -14,7 +14,7 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
                 end;
             end;
         }
-        modify("KVSPSAEfficiency Period")
+        modify("KVSPSAEfficiencyPeriod")
         {
             // TODO: Translation: DEU=Liefer- / Leistungsdatum
             Caption = 'Efficiency Period', Comment = 'DEU=Liefer- / Leistungsdatum';
@@ -27,12 +27,18 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
             var
                 JobsSetup: Record "Jobs Setup";
                 Job: Record Job;
+                SalesOrderType: Record KVSKBASalesOrderType;
             begin
                 JobsSetup.Get();
-                if JobsSetup.HISUseJobSalespersonSales then
-                    if Job.Get(Rec."KVSPSAJob No.") then
+                if Job.Get(Rec."KVSPSAJob No.") then begin
+
+                    if JobsSetup.HISUseJobSalespersonSales then
                         if Job."KVSPSASalesperson Code" <> '' then
                             Rec.Validate("Salesperson Code", Job."KVSPSASalesperson Code");
+                    SalesOrderType.SetRange(HISKVSPSAJobType, Job."KVSPSAJob Type");
+                    if SalesOrderType.FindFirst() then
+                        Rec.Validate(KVSKBASalesOrderType, SalesOrderType.Code);
+                end;
 
             end;
         }

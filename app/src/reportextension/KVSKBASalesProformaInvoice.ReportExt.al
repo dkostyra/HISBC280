@@ -5,7 +5,14 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
         modify(DocHeader)
         {
             trigger OnBeforePreDataItem()
+            var
+                SalesSetup: Record "Sales & Receivables Setup";
             begin
+                if not SingleInstanceMgt.GetRequestPageInitialized() then begin
+                    SalesSetup.Get();
+                    if SalesSetup."HISShow Proforma Caption Bool" then
+                        HideBundleComponents := true;
+                end;
                 SingleInstanceMgt.SetPrintInvoicedPositionsOnly(PrintInvoicedPositionsOnly);
                 SingleInstanceMgt.SetQuantityType(GlobalQuantityType);
                 SingleInstanceMgt.SetPrintCustomCaption(PrintStandardCaption);
@@ -49,6 +56,7 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
         begin
             SalesSetup.Get();
             ShowHWSOptionFields := SalesSetup."HISShow Proforma Caption Bool";
+            SingleInstanceMgt.SetRequestPageInitialized(true);
         end;
     }
 

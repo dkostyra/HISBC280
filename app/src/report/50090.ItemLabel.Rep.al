@@ -3,7 +3,7 @@ report 50090 "HISItem Label"
     ApplicationArea = All;
     Caption = 'Item Label';
     DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/ItemLabel.rdlc';
+    RDLCLayout = './src/layout/Artikeletikett (ZF 3474New).rdlc';
     UsageCategory = ReportsAndAnalysis;
 
     dataset
@@ -62,6 +62,7 @@ report 50090 "HISItem Label"
                 column(NoBarcode; TempItem."HIS Item Barcode") { }
                 column(OutputNo; Number) { }
                 column(RowNo; RowNo) { }
+                column(LocationCode; BinContent."Location Code") { }
 
                 trigger OnPreDataItem()
                 begin

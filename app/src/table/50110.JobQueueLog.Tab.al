@@ -1,4 +1,4 @@
-table 56326 "HISJob Queue Log"
+table 50110 "HISJob Queue Log"
 {
     fields
     {

@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-07-31  AnMa    200189875   Neues Feld "Gewünschtes Wareneingangsdatum"
 tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 {
     fields
@@ -7,6 +13,7 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             trigger OnAfterValidate()
             begin
                 FillEffortType();
+                CheckWorkPackage();
             end;
         }
         // Ticket#200189116 — gesperrte Artikel bei Einkaufsbeleg erstellen im PSP
@@ -18,7 +25,7 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             begin
                 if rec."Variant Code" = '' then
                     exit;
-                if ItemVariant.Get(rec."Variant Code") then
+                if ItemVariant.Get(rec."No.", rec."Variant Code") then
                     ItemVariant.TestField(Blocked, false);
             end;
         }
@@ -130,6 +137,16 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
         {
             Caption = 'Vendor Item No.';
             DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if Rec.Type <> Rec.Type::Item then
+                    exit;
+                if Rec."No." <> '' then
+                    exit;
+                if Rec."HISVendor Item No." = '' then
+                    exit;
+                Rec.validate("No.", GetItemByVendorItemNo(Rec."HISVendor Item No."));
+            end;
         }
         field(50011; "HISPurchase By Vendor Name"; Text[100])
         {
@@ -163,6 +180,13 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             Editable = false;
             FieldClass = FlowField;
         }
+        // Start HIS Ticket#200189875 
+        field(50023; "HISRequested Receipt Date"; Date)
+        {
+            Caption = 'Requested Receipt Date';
+            DataClassification = CustomerContent;
+        }
+        // Stop HIS Ticket#200189875 
         field(50030; "HISCauser of Demand"; Code[50])
         {
             Caption = 'Causer of Demand Code';
@@ -555,10 +579,46 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
             Editable = false;
             FieldClass = FlowField;
         }
+        // Start HIS Ticket#200188890
+#pragma warning disable AL0615
+        field(50618; HISTransferOrderNo; Code[20])
+        {
+            CalcFormula = max("Transfer Line"."Document No." where(
+                "KVSPSAJob No." = field("Job No."),
+                "KVSPSABudget Line No." = field("Line No.")));
+            Caption = 'Transfer Order No. (UAUF-Nr.)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+#pragma warning restore AL0615
+#pragma warning disable AL0615
+        field(50619; HISTransferOrderArchNo; Code[20])
+        {
+            CalcFormula = max(HISTransferOrderArchiveLine."Document No." where(
+                "KVSPSAJobNo" = field("Job No."),
+                "KVSPSABudgetLineNo" = field("Line No.")));
+            Caption = 'Transfer Order Archive No. (UAUF-Nr.)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+#pragma warning restore AL0615
+        // Stop HIS Ticket#200188890
     }
 
     var
         GlobalJobSetup: Record "Jobs Setup";
+
+    internal procedure CheckWorkPackage()
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        if not WorkPackage.Get(Rec."Work Package Code") then
+            exit;
+        if WorkPackage.HISNoSalesPriceInBudget then begin
+            Rec.Validate("Manual Sales Price", true);
+            Rec.Validate("Unit price (LCY)", 0);
+        end
+    end;
 
     internal procedure FindPlanVersion()
     begin
@@ -679,5 +739,39 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+    end;
+
+    local procedure GetItemByVendorItemNo(VendorItemNo: Text[100]): Code[20]
+    var
+        Item: record Item;
+        ItemList: page "Item List";
+    begin
+        if VendorItemNo = '' then
+            exit('');
+
+        if Rec.Type <> Rec.Type::Item then
+            exit('');
+
+        if Rec."No." <> '' then
+            exit('');
+
+        if Rec."HISVendor Item No." = '' then
+            exit('');
+        item.setrange("Vendor Item No.", VendorItemNo);
+        if Item.IsEmpty then
+            exit('');
+        item.FindSet();
+        if item.Count = 1 then
+            exit(item."No.")
+        else
+            if GuiAllowed then begin
+                ItemList.LookupMode := true;
+                Itemlist.SetTableView(item);
+                if Itemlist.RunModal() = Action::LookupOK then begin
+                    Itemlist.GetRecord(item);
+                    exit(item."No.");
+                end;
+            end else
+                exit(item."No.")
     end;
 }

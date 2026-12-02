@@ -67,8 +67,8 @@ codeunit 50130 HISExtDimensionMgt
         exit(DimVal."HISJob No.");
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob&Resource Subscribers", KVSPSAOnBeforeInsertDimValueOnUpsertIntegrationDim, '', false, false)]
-    local procedure AddAdministrationOnBeforeInsertDimValueOnUpsertIntegrationDim(var DimensionValue: Record "Dimension Value"; TableID: Integer; DimensionNo: Code[20])
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAIntegrationDimensionMgt, KVSPSAOnBeforeInsertDimValueOnCreateIntegrationDimensionAndAddToDefaultDimension, '', false, false)]
+    local procedure KVSPSAOnBeforeInsertDimValueOnUpsertIntegrationDim(var DimensionValue: Record "Dimension Value"; TableID: Integer; DimensionNo: Code[20])
     var
         Job: Record Job;
         JobTemplate: Record "KVSPSAJob Template";

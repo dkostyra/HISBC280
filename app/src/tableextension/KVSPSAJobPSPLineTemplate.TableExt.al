@@ -15,6 +15,7 @@ tableextension 50134 HISKVSPSAJobPSPLineTemplate extends "KVSPSA Job PSP Line Te
 
                 KVSPSAWorkPackage.Get(Rec."No.");
                 Rec."HISDiffer. Budget Calculation" := KVSPSAWorkPackage."HISDiffer. Budget Calculation";
+                Rec.HISOrderCategoryCode := KVSPSAWorkPackage.HISOrderCategoryCode;
             end;
         }
         field(50005; "HISPrint Order No. Addition"; Boolean)
@@ -37,6 +38,12 @@ tableextension 50134 HISKVSPSAJobPSPLineTemplate extends "KVSPSA Job PSP Line Te
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;
+        }
+        field(50900; HISOrderCategoryCode; Code[20])
+        {
+            Caption = 'Order Category', Comment = 'Auftragskategorie';
+            DataClassification = CustomerContent;
+            TableRelation = "HISOrder Category";
         }
     }
 }

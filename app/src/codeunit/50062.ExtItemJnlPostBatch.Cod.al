@@ -52,5 +52,6 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
             if Item."Common Item No." <> '' then
                 NewItemLedgEntry."HISCommon Item No." := Item."Common Item No.";
         end;
+        NewItemLedgEntry."HISTo-Do No." := ItemJournalLine."KVSPSATo-Do No.";
     end;
 }

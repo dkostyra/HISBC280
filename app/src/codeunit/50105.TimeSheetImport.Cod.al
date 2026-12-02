@@ -89,6 +89,8 @@ codeunit 50105 "HISTimeSheet Import"
     end;
 
     local procedure CreateMappingEntry(pData: Record "HISTimeSheet Import"; pType: Enum HISTimeSheetImportType)
+    var
+        NextEntryNo: Integer;
     begin
 
         Map.Reset();
@@ -107,7 +109,12 @@ codeunit 50105 "HISTimeSheet Import"
             exit;
         end;
         Map.Reset();
+        if Map.FindLast() then
+            NextEntryNo := Map."Entry No." + 1
+        else
+            NextEntryNo := 1;
         Map.Init();
+        Map."Entry No." := NextEntryNo;
         Map.Type := pType;
         case pType of
             pType::Employee:

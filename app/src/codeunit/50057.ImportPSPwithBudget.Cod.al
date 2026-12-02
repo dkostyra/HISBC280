@@ -51,8 +51,10 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPHeader."Job Budget Name" := 'PROJEKT';
             PSPHeader."Version No." := NextVersionNo;
             PSPHeader.Insert(true);
-            PSPHeader.Validate(Active, true);
-            PSPHeader.Modify();
+            if not IsJobQuote(Job) then begin
+                PSPHeader.Validate(Active, true);
+                PSPHeader.Modify();
+            end;
             CurrAPCode := Imp."Hierarchy1 Description";
             CurrLevel := 0;
             CurrH1 := Imp.IntSortH1;
@@ -109,7 +111,16 @@ codeunit 50057 "HISImport PSP with Budget"
             Commit();
             Numbering.FillTotallingAndPositionNumberingForPSPHeader(PSPHeader, true);
             PSPHeader.KVSPSACalculatePrecursor();
-            Job."KVSPSAActive Version No." := NextVersionNo;
+            Job.Get(PSPHeader."Job No.");
+            if not IsJobQuote(Job) then begin
+                Job."KVSPSAActive Job Budget Name" := PSPHeader."Job Budget Name";
+                Job."KVSPSAActive Version No." := NextVersionNo;
+            end else begin
+                Job.HISDB1 := Imp.DBII;
+                Job.HISDB2 := Imp.Projektergebnis;
+                Imp.CALCSUMS("Verkaufsbetrag adjust");
+                Job."HISQuote Value (LCY)" := Imp."Verkaufsbetrag adjust";
+            end;
             Job.Modify();
             Commit();
         end;
@@ -142,6 +153,11 @@ codeunit 50057 "HISImport PSP with Budget"
         NewAPCode: Text[50];
         DescrEndSum1: Text[100];
         DescrEndSum2: Text[100];
+
+    local procedure IsJobQuote(Job: Record Job): Boolean
+    begin
+        exit(CopyStr(Job."No.", 1, 1) = '1');
+    end;
 
     local procedure GetNextBudgetLineNo(): Integer
     var
@@ -249,12 +265,12 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetEntry.Insert(true);
             KVSPSAJobBudgetEntry.Validate("Job No.");
             KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
-            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
+            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandsbetrag, 0.01));
 
             if PSPLine."Unit of Measure Code" = 'STD' then
                 KVSPSAJobBudgetEntry.Validate(Quantity, Round(KVSPSAJobBudgetEntry.Quantity, 1));
-            if Imp.Einstandsbetrag <> 0 then
-                KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandsbetrag / Imp.Menge, 0.01));
+            //if Imp.Einstandsbetrag <> 0 then
+            //    KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandsbetrag / Imp.Menge, 0.01));
             KVSPSAJobBudgetEntry.Modify(true);
             if Imp.Einstandsbetrag <> 0 then
                 KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", Round((Imp.Einstandsbetrag / Imp.Menge), 0.01));

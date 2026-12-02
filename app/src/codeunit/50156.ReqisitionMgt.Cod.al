@@ -11,6 +11,9 @@ codeunit 50156 HISReqisitionMgt
         RequisitionLine."HISCustomer Reference" := KVSPSAJobBudgetLine."HISCustomer Reference";
         RequisitionLine."KVSPSATo-Do No." := KVSPSAJobBudgetLine."To-Do No.";
         RequisitionLine.Validate("Variant Code", KVSPSAJobBudgetLine."Variant Code");
+        if KVSPSAJobBudgetLine."HISRequested Receipt Date" <> 0D then
+            RequisitionLine.Validate("HISRequested Receipt Date", KVSPSAJobBudgetLine."HISRequested Receipt Date");
+
         RequisitionLine.Validate("HISShipment Method Code", KVSPSAJobBudgetLine.HISShipmentMethodCode);
         if KVSPSAJobBudgetLine.Description <> '' then begin
             RequisitionLine.Description := KVSPSAJobBudgetLine.Description;

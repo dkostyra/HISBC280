@@ -61,7 +61,6 @@ report 50125 "HISFd Asset - Book Value Adv."
             column(BuchwerteCaption; BuchwerteCaptionLbl) { }
             column(BudgetReport_Ctrl; BudgetReport) { }
             column(COMPANYNAME; CompanyName) { }
-            column(CurrReport_PAGENO; CurrReport.PageNo()) { }
             column(CurrReport_PAGENOCaption; CurrReport_PAGENOCaptionLbl) { }
             column(DeprBookText; DeprBookText) { }
             column(DisposalAmounts_1_; DisposalAmounts[1])
@@ -274,50 +273,42 @@ report 50125 "HISFd Asset - Book Value Adv."
                     GroupTotals::"FA Class":
                         begin
                             SetCurrentKey("FA Class Code");
-                            if IsServiceTier then
-                                GroupFieldIndex := 1;
+                            GroupFieldIndex := 1;
                         end;
                     GroupTotals::"FA Subclass":
                         begin
                             SetCurrentKey("FA Subclass Code");
-                            if IsServiceTier then
-                                GroupFieldIndex := 2;
+                            GroupFieldIndex := 2;
                         end;
                     GroupTotals::"FA Location":
                         begin
                             SetCurrentKey("FA Location Code");
-                            if IsServiceTier then
-                                GroupFieldIndex := 3;
+                            GroupFieldIndex := 3;
                         end;
                     GroupTotals::"Main Asset":
                         begin
                             SetCurrentKey("Component of Main Asset");
-                            if IsServiceTier then
-                                GroupFieldIndex := 4;
+                            GroupFieldIndex := 4;
                         end;
                     GroupTotals::"Global Dimension 1":
                         begin
                             SetCurrentKey("Global Dimension 1 Code");
-                            if IsServiceTier then
-                                GroupFieldIndex := 5;
+                            GroupFieldIndex := 5;
                         end;
                     GroupTotals::"Global Dimension 2":
                         begin
                             SetCurrentKey("Global Dimension 2 Code");
-                            if IsServiceTier then
-                                GroupFieldIndex := 6;
+                            GroupFieldIndex := 6;
                         end;
                     GroupTotals::"FA Posting Group":
                         begin
                             SetCurrentKey("FA Posting Group");
-                            if IsServiceTier then
-                                GroupFieldIndex := 7;
+                            GroupFieldIndex := 7;
                         end;
                     GroupTotals::"FA Class/Subclass":
                         begin
                             SetCurrentKey("FA Class Code", "FA Subclass Code");
-                            if IsServiceTier() then
-                                GroupFieldIndex := 8;
+                            GroupFieldIndex := 8;
                         end;
                 end;
 
@@ -344,9 +335,8 @@ report 50125 "HISFd Asset - Book Value Adv."
                             SetFilter("FA Class Code", FAClassFilter);
                         until FAClass.Next() = 0;
                 //start GL01.sst
-                if IsServiceTier then
-                    if "Fixed Asset"."HISStart Group" then
-                        MakeMainGroupHeadLine();
+                if "Fixed Asset"."HISStart Group" then
+                    MakeMainGroupHeadLine();
                 //stop  GL01.sst
             end;
 
@@ -433,17 +423,14 @@ report 50125 "HISFd Asset - Book Value Adv."
                     BookValueAtStartingDate := BookValueAtStartingDate + StartAmounts[j];
                 end;
                 //start GL01.sst
-                if IsServiceTier() then begin
-                    MakeGroupHeadLine();
-                    MakeMainGroupHeadLine();
-                end;
+                MakeGroupHeadLine();
+                MakeMainGroupHeadLine();
                 //start GL01.sst
             end;
 
             trigger OnPostDataItem()
             begin
-                if IsServiceTier then
-                    CreateTotals();
+                CreateTotals();
             end;
         }
     }

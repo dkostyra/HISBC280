@@ -5,7 +5,7 @@ page 50053 "HISEquipment Spare Parts"
     Caption = 'Equipment Spare Parts';
     PageType = List;
     SourceTable = "HISEquipment Spare Part";
-    SourceTableView = sorting("Equipment No.", Code)
+    SourceTableView = sorting("No.", "Code", "Line No.")
                       where("Equipment No." = const(0));
     layout
     {

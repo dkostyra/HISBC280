@@ -11,7 +11,7 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
         {
             field("HISYour Reference"; Rec."Your Reference") { ApplicationArea = All; }
 
-            field(HISEffDateHIS387; Rec."KVSPSAEfficiency Period") { ApplicationArea = All; }
+            field(HISEffDateHIS387; Rec."KVSPSAEfficiencyPeriod") { ApplicationArea = All; }
 
             field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; }
         }

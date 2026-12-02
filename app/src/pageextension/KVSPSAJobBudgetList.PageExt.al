@@ -1,7 +1,53 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-07-31  AnMa    200189875   Neues Feld "Requested Receipt Date"
+
 pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
 {
     layout
     {
+        addafter(TotalPriceLCY)
+        {
+            field(HISDB1; HISDB1)
+            {
+                ApplicationArea = All;
+                AutoFormatType = 1;
+                BlankZero = true;
+                Caption = 'DB1';
+                Editable = false;
+                ToolTip = 'DB1 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1';
+            }
+            field(HISDB1Pct; HISDB1Pct)
+            {
+                ApplicationArea = All;
+                BlankZero = true;
+                Caption = 'DB1 %';
+                DecimalPlaces = 2 : 2;
+                Editable = false;
+                ToolTip = 'DB1 % = DB1 / VK-Betrag x 100';
+            }
+            field(HISDB2; HISDB2)
+            {
+                ApplicationArea = All;
+                AutoFormatType = 1;
+                BlankZero = true;
+                Caption = 'DB2';
+                Editable = false;
+                ToolTip = 'DB2 = VK-Betrag - Budget Gesamtkosten inkl. GK Stufe 1+2';
+            }
+            field(HISDB2Pct; HISDB2Pct)
+            {
+                ApplicationArea = All;
+                BlankZero = true;
+                Caption = 'DB2 %';
+                DecimalPlaces = 2 : 2;
+                Editable = false;
+                ToolTip = 'DB2 % = DB2 / VK-Betrag x 100';
+            }
+        }
         addafter(VariantCode)
         {
             field("HISVendor Item No."; Rec."HISVendor Item No.") { ApplicationArea = All; }
@@ -26,6 +72,7 @@ pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.") { ApplicationArea = All; }
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address") { ApplicationArea = All; }
             field("HISExpected Rcpt. Date"; Rec."HISExpected Rcpt. Date") { ApplicationArea = All; }
+            field("HISRequested Receipt Date"; Rec."HISRequested Receipt Date") { ApplicationArea = All; }
             field("HISDate Shipped"; Rec."HISDate Shipped")
             {
                 ApplicationArea = All;
@@ -64,4 +111,23 @@ pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
             field("HISSupplement Number"; Rec."HISSupplement Number") { ApplicationArea = All; }
         }
     }
+    trigger OnAfterGetRecord()
+    begin
+        Rec.CalcFields(HISBudgetTotalCostWithOhL1LCY, HISBudgetTotalCostWithOhL2LCY, "Total Price (LCY)");
+        HISDB1 := Rec."Total Price (LCY)" - Rec.HISBudgetTotalCostWithOhL1LCY;
+        HISDB2 := Rec."Total Price (LCY)" - Rec.HISBudgetTotalCostWithOhL2LCY;
+        if Rec."Total Price (LCY)" <> 0 then begin
+            HISDB1Pct := HISDB1 / Rec."Total Price (LCY)" * 100;
+            HISDB2Pct := HISDB2 / Rec."Total Price (LCY)" * 100;
+        end else begin
+            HISDB1Pct := 0;
+            HISDB2Pct := 0;
+        end;
+    end;
+
+    var
+        HISDB1: Decimal;
+        HISDB1Pct: Decimal;
+        HISDB2: Decimal;
+        HISDB2Pct: Decimal;
 }

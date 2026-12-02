@@ -35,6 +35,10 @@ pageextension 50020 HISGSGHandymanAddinSettings extends "GSG Handyman Add-in Set
                 {
                     ApplicationArea = All;
                 }
+                field(HISCheckExistingOrders; Rec.HISCheckExistingOrders)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

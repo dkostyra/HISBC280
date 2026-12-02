@@ -152,7 +152,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         AddField(Rec.FieldNo(Rec.Type));
         AddField(Rec.FieldNo(Rec."No."));
         AddField(Rec.FieldNo(Rec.Quantity));
-        AddField(Rec.FieldNo(Rec."Direct Unit Cost (LCY)"));
+        //AddField(Rec.FieldNo(Rec."Direct Unit Cost (LCY)"));
         AddField(Rec.FieldNo(Rec."Unit Cost (LCY)"));
         AddField(Rec.FieldNo(Rec."Unit Price (LCY)"));
         AddField(Rec.FieldNo(Rec."Manual Unit Price"));
@@ -500,21 +500,21 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         if ModificationIsNotAllowedBudgetLine(Rec) then
             Error(C_KVS_BudgetLineFieldError, Rec.FieldCaption(Rec."Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos());
     end;
+    /*
+        [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "Direct Unit Cost (LCY)", false, false)]
+        local procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
+        begin
+            if CurrFieldNo <> Rec.FieldNo(Rec."Direct Unit Cost (LCY)") then
+                exit;
+            if Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" then
+                exit;
+            if not RecordMustBeChecked() then
+                exit;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "Direct Unit Cost (LCY)", false, false)]
-    local procedure CheckUserPermissionBeforeValidateDirectUnitCostLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
-    begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."Direct Unit Cost (LCY)") then
-            exit;
-        if Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" then
-            exit;
-        if not RecordMustBeChecked() then
-            exit;
-
-        if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos());
-    end;
-
+            if ModificationIsNotAllowedPSPLine(Rec) then
+                Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos());
+        end;
+    */
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeValidateEvent, "Invoicing Qty. %", false, false)]
     local procedure CheckUserPermissionBeforeValidateInvoicingQtyInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
