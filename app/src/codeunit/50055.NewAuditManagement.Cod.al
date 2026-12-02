@@ -1676,6 +1676,8 @@ codeunit 50055 "HISNew Audit Management"
                 MyDate := Job."KVSPSAClosing Date";
             Enum::HISAuditJobDateReference::"Postings Allowed Until":
                 MyDate := Job."HISPostings Allowed Until";
+            Enum::HISAuditJobDateReference::"Prepayment Closing Date":
+                MyDate := Job.HISPrepaymentClosingDate;
             else
                 MyDate := Job."Creation Date";
         end;

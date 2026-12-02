@@ -35,6 +35,7 @@ pageextension 50187 HISKVSPSAJobPSPLineListPart extends KVSPSAJobPSPLineListPart
             }
             // Stop HIS Ticket#200180866 
             field(HISHandymanOrderNo; Rec.HISHandymanOrderNo) { ApplicationArea = All; }
+            field(HISOrderCategoryCode; Rec.HISOrderCategoryCode) { ApplicationArea = All; }
         }
         addafter(Description)
         {

@@ -54,6 +54,7 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelKilometer);
 
                         InbOrderSalarycode.SetRange(HSID, Rec.HSID);
+                        InbOrderSalarycode.SetRange(Exclude, false);
                         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
                         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
                         if InbOrderSalarycode.FindSet() then

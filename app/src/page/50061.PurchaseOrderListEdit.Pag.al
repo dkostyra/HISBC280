@@ -209,6 +209,7 @@ page 50061 HISPurchaseOrderListEdit
                         Rec.ShowDocDim();
                     end;
                 }
+                /*
                 action(Statistics)
                 {
                     Caption = 'Statistics';
@@ -220,6 +221,7 @@ page 50061 HISPurchaseOrderListEdit
                         Rec.OpenPurchaseOrderStatistics();
                     end;
                 }
+                */
                 action(Approvals)
                 {
                     Caption = 'Approvals';
@@ -477,7 +479,7 @@ page 50061 HISPurchaseOrderListEdit
                         Rec.SendToPosting(Codeunit::"Purch.-Post (Yes/No)");
                     end;
                 }
-                action(Preview)
+                action("Preview")
                 {
                     Caption = 'Preview Posting';
                     Image = ViewPostedOrder;
@@ -533,7 +535,7 @@ page 50061 HISPurchaseOrderListEdit
                 Caption = 'Category_Process';
                 actionref(Post_Promoted; Post) { }
                 actionref(PostAndPrint_Promoted; PostAndPrint) { }
-                actionref(Statistics_Promoted; Statistics) { }
+                //actionref(Statistics_Promoted; Statistics) { }
                 actionref(Print_Promoted; Print) { }
                 actionref(PostBatch_Promoted; PostBatch) { }
             }

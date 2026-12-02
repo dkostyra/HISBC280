@@ -21,15 +21,20 @@ codeunit 50131 HISHRCockpitAgilesMgt
         if HRCockpit."User ID" <> '' then begin
             NewRecord := false;
             if not AWFEmployee.Get(HRCockpit."Employee No.") then begin
-                NewRecord := true;
-                AWFEmployee.INIT();
-                AWFEmployee.Code := HRCockpit."Employee No.";
-#pragma warning disable AA0139        
-                AWFEmployee."Created By" := UserId;
-#pragma warning restore AA0139                
-                AWFEmployee."Created On" := Today;
-                AWFEmployee."Created At" := Time;
-                AWFEmployee.Insert();
+                AWFEmployee.Reset();
+                AWFEmployee.SetRange("Employee No.", HRCockpit."Employee No.");
+                if not AWFEmployee.FindFirst() then begin
+                    AWFEmployee.Reset();
+                    NewRecord := true;
+                    AWFEmployee.INIT();
+                    AWFEmployee.Code := HRCockpit."Employee No.";
+#pragma warning disable AA0139
+                    AWFEmployee."Created By" := UserId;
+#pragma warning restore AA0139
+                    AWFEmployee."Created On" := Today;
+                    AWFEmployee."Created At" := Time;
+                    AWFEmployee.Insert();
+                end;
             end;
 #pragma warning disable AA0139
             AWFEmployee.Name := HRCockpit.GetFullName(maxstrlen(AWFEmployee.Name));

@@ -64,9 +64,16 @@ codeunit 50068 HISExtCopyPSPManagement
         // PurchaseLine."Vendor Item No." := JobBudgetLine."HISVendor Item No.";
         // Stop HIS Ticket#200187122
 
-        PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."Starting Date");
+        // Start HIS Ticket#200189875 
+        if JobBudgetLine."HISRequested Receipt Date" <> 0D then
+            PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."HISRequested Receipt Date")
+        else
+            // Stop HIS Ticket#200189875 
+            PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."Starting Date");
+
         if JobBudgetLine."HISExpected Rcpt. Date" <> 0D then
             PurchaseLine.Validate("Expected Receipt Date", JobBudgetLine."HISExpected Rcpt. Date");
+
         PurchaseLine."HISCauser of Demand" := JobBudgetLine."HISCauser of Demand";
         if JobBudgetLine.HISShipmentMethodCode <> '' then begin
             PurchHeader.Validate("Shipment Method Code", JobBudgetLine.HISShipmentMethodCode);
@@ -78,4 +85,35 @@ codeunit 50068 HISExtCopyPSPManagement
         PurchaseLine.Modify(false);
         // Stop HIS Ticket#200187122
     end;
+
+    /*
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACopy PSP Management", KVSPSAOnAfterCopiedPSPLineOnPSPCopy, '', false, false)]
+    local procedure KVSPSAOnAfterCopiedPSPLineOnPSPCopy(var FromJobPSPLine: Record KVSPSAJobPSPLine; var ToJobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        PSPLine: Record KVSPSAJobPSPLine;
+        ErrText: Text;
+        ErrLabel: Label 'PSP-Line already exists: %1';
+    begin
+        if ToJobPSPLine.Type <> ToJobPSPLine.Type::"Work Package" then
+            exit;
+        PSPLine.SetRange("Job No.", ToJobPSPLine."Job No.");
+        PSPLine.SetRange("Job Budget Name", ToJobPSPLine."Job Budget Name");
+        PSPLine.SetRange("Version No.", ToJobPSPLine."Version No.");
+        PSPLine.SetRange(Type, ToJobPSPLine.Type);
+        PSPLine.SetRange("No.", ToJobPSPLine."No.");
+        PSPLine.SetRange("Task Code", ToJobPSPLine."Task Code");
+        PSPLine.SetRange("Phase Code", ToJobPSPLine."Phase Code");
+        PSPLine.SetRange("Step Code", ToJobPSPLine."Step Code");
+        PSPLine.SetFilter("Line No.", '<>%1', ToJobPSPLine."Line No.");
+        if not PSPLine.IsEmpty then begin
+            ErrText :=
+                PSPLine.FieldCaption("No.") + ': ' + ToJobPSPLine."No." + ', ' +
+                PSPLine.FieldCaption("Task Code") + ': ' + ToJobPSPLine."Task Code" + ', ' +
+                PSPLine.FieldCaption("Phase Code") + ': ' + ToJobPSPLine."Phase Code" + ', ' +
+                PSPLine.FieldCaption("Step Code") + ': ' + ToJobPSPLine."Step Code" + ', ';
+            Error(ErrLabel, ErrText);
+        end;
+    end;
+    */
 }
+

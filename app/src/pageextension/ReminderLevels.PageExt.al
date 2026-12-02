@@ -1,8 +1,8 @@
-pageextension 50084 "HISReminder Levels" extends "Reminder Levels"
+pageextension 50084 "HISReminder Levels" extends "Reminder Level Setup"
 {
     layout
     {
-        addafter("Add. Fee per Line Description")
+        addafter("Customer Communications")
         {
             field("HISAlternative Headline"; Rec."HISAlternative Headline") { ApplicationArea = All; }
             field("HISAlternative Salesperson"; Rec."HISAlternative Salesperson") { ApplicationArea = All; }

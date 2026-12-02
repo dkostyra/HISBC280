@@ -4,7 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-20  AnMa    200177341   new field "Implementierungsart"
-// 2026-02-19  AnMa    200179817   new field "Klatt" 
+// 2026-02-19  AnMa    200179817   new field "Klatt"
 
 tableextension 50038 HISJob extends Job
 {
@@ -42,6 +42,15 @@ tableextension 50038 HISJob extends Job
         }
         modify("KVSPSAResponsibility Center")
         {
+            trigger OnBeforeValidate()
+            var
+                Job: Record Job;
+            begin
+                Job.SetLoadFields("No.");
+                if Job.Get(Rec."No.") then
+                    Rec.Modify(true);
+            end;
+
             trigger OnAfterValidate()
             var
                 DefDim: Record "Default Dimension";
@@ -74,6 +83,19 @@ tableextension 50038 HISJob extends Job
                     until ExistingAdditionRate.Next() = 0;
             end;
         }
+        modify("Person Responsible")
+        {
+            trigger OnAfterValidate()
+            var
+                AuditHeader: Record "HISAudit Header";
+            begin
+                if Rec."Person Responsible" <> '' then begin
+                    AuditHeader.SetRange("Responsible Resource No.", xRec."Person Responsible");
+                    AuditHeader.SetRange("Job No.", Rec."No.");
+                    AuditHeader.ModifyAll("Responsible Resource No.", Rec."Person Responsible");
+                end;
+            end;
+        }
         modify("Sell-to Contact No.")
         {
             trigger OnAfterValidate()
@@ -97,13 +119,13 @@ tableextension 50038 HISJob extends Job
                 if Rec."KVSPSAResponsibility Center" = '' then
                     if KVSPSAJobTemplate.Get(Rec."KVSPSAPSP Job Template Code") then
                         if KVSPSAJobTemplate."HISResponsibility Center" <> '' then
-                            Rec."KVSPSAResponsibility Center" := KVSPSAJobTemplate."HISResponsibility Center";
+                            Rec.Validate("KVSPSAResponsibility Center", KVSPSAJobTemplate."HISResponsibility Center");
 
                 // Prio 2: Einstellung Debitor
                 if Rec."KVSPSAResponsibility Center" = '' then
                     if Customer.Get(Rec."Sell-to Customer No.") then
                         if Customer."Responsibility Center" <> '' then
-                            Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center");
+                            Rec.Validate("KVSPSAResponsibility Center", UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center"));
 
                 if Rec."Sell-to Country/Region Code" <> xRec."Sell-to Country/Region Code" then
                     JobAutoDimensionMgt.ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("Sell-to Country/Region Code"), Rec."Sell-to Country/Region Code");
@@ -126,20 +148,23 @@ tableextension 50038 HISJob extends Job
                     end;
                 end;
             end;
-        }
-        modify("Person Responsible")
-        {
+
             trigger OnAfterValidate()
             var
-                AuditHeader: Record "HISAudit Header";
+                JobPSPLine: Record KVSPSAJobPSPLine;
+                ConfirmMgt: Codeunit "Confirm Management";
+                ConfirmLabel: Label 'Do you want to update Work Status of all empty PSP-Lines to Open?';
             begin
-                if rec."Person Responsible" <> '' then begin
-                    AuditHeader.SetRange("Responsible Resource No.", xRec."Person Responsible");
-                    AuditHeader.SetRange("Job No.", Rec."No.");
-                    AuditHeader.ModifyAll("Responsible Resource No.", Rec."Person Responsible");
+                if (xRec.Status in [xRec.Status::Planning, xRec.Status::Quote]) and (Rec.Status = Rec.Status::Open) then begin
+                    JobPSPLine.SetRange("Job No.", Rec."No.");
+                    JobPSPLine.SetRange("Version No.", Rec."KVSPSAActive Version No.");
+                    JobPSPLine.SetRange(Type, JobPSPLine.Type::"Work Package");
+                    JobPSPLine.SetRange("Work Status", JobPSPLine."Work Status"::" ");
+                    //if not JobPSPLine.IsEmpty then
+                    if ConfirmMgt.GetResponseOrDefault(ConfirmLabel, true) then
+                        UpdatePSPLineWorkStatusOpen(JobPSPLine);
                 end;
             end;
-
         }
         field(50000; "HISPostings Allowed Until"; Date)
         {
@@ -313,6 +338,23 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = "HISBusiness Area";
         }
+        field(50016; "HISBudgeted Cost PSP Active"; Decimal)
+        {
+            AutoFormatType = 1;
+            CalcFormula = sum(KVSPSAJobPSPLine."Total Cost (LCY)" where(
+                "Job No." = field("No."),
+                "Version No." = field("KVSPSAActive Version No."),
+                "Job Budget Name" = field("KVSPSAPSP Job-Budgetfilter"),
+                Type = const("Work Package"),
+                "No." = field("KVSPSAWork Package Filter"),
+                "Phase Code" = field("KVSPSAPhase Filter"),
+                "Task Code" = field("KVSPSATask Filter"),
+                "Step Code" = field("KVSPSAStep Filter"),
+                "Starting Date" = field("Posting Date Filter")));
+            Caption = 'Budgeted Cost WBS (active)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(50041; HISDimensionsInPSPmissing; Boolean)
         {
             CalcFormula = exist(KVSPSAJobPSPLine where(
@@ -448,7 +490,7 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = KVSKBAProductCommissionGroup;
         }
-        field(50076; "HISProtection class"; enum HISProtectionClass)
+        field(50076; "HISProtection class"; Enum HISProtectionClass)
         {
             Caption = 'Protection Class';
             DataClassification = CustomerContent;
@@ -456,9 +498,8 @@ tableextension 50038 HISJob extends Job
             begin
                 "HISInfoSecurity requirement" := SetSecurity("HISProtection class", "HISProject risk assessment");
             end;
-
         }
-        field(50077; "HISProject risk assessment"; enum HISProjectRiskAssessment)
+        field(50077; "HISProject risk assessment"; Enum HISProjectRiskAssessment)
         {
             Caption = 'Project risk assessment';
             DataClassification = CustomerContent;
@@ -467,7 +508,7 @@ tableextension 50038 HISJob extends Job
                 "HISInfoSecurity requirement" := SetSecurity("HISProtection class", "HISProject risk assessment");
             end;
         }
-        field(50078; "HISInfoSecurity requirement"; enum "HISInfoSecurity requirement")
+        field(50078; "HISInfoSecurity requirement"; Enum "HISInfoSecurity requirement")
         {
             Caption = 'Information Security requirement';
             DataClassification = CustomerContent;
@@ -561,12 +602,11 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
-
         field(50095; HISReplicated; Boolean)
         {
             Caption = 'Replicated';
             DataClassification = CustomerContent;
-            Editable = false;
+            Editable = true;
         }
         field(50096; HISOpeningDate; Date)
         {
@@ -635,7 +675,7 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
         }
 
-        // Stop HIS Ticket#200179817 
+        // Stop HIS Ticket#200179817
         field(50500; "HISIndividual Field Caption 1"; Text[50])
         {
             Caption = 'Individual Field Caption 1';
@@ -744,6 +784,37 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50532; HISNoOfPurchOrderLines; Integer)
+        {
+            CalcFormula = count("Purchase Line" where("Document Type" = const(Order),
+                                                       "Job No." = field("No.")));
+            Caption = 'No. of Purch. Order Lines';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50533; HISNoOfPostedSalesInvLines; Integer)
+        {
+            CalcFormula = count("Sales Invoice Line" where("Job No." = field("No.")));
+            Caption = 'No. of Posted Sales Inv. Lines';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        // Start HIS Ticket#200188890
+        field(50534; HISNoOfTransferOrders; Integer)
+        {
+            CalcFormula = count("Transfer Header" where("Shortcut Dimension 2 Code" = field("No.")));
+            Caption = 'No. of Transfer Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50535; HISNoOfTransferOrderArchives; Integer)
+        {
+            CalcFormula = count(HISTransferOrderArchiveHeader where("Shortcut Dimension 2 Code" = field("No.")));
+            Caption = 'No. of Transfer Order Archives';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        // Stop HIS Ticket#200188890
         field(50600; "HISJob Posting in Quote"; Boolean)
         {
             Caption = 'Job Posting in Status Quote';
@@ -1013,37 +1084,47 @@ tableextension 50038 HISJob extends Job
         end;
     end;
 
-    local procedure SetSecurity(ProtectionClass: enum HISProtectionClass; RiskAssessment: enum HISProjectRiskAssessment): enum "HISInfoSecurity requirement"
+    local procedure SetSecurity(ProtectionClass: Enum HISProtectionClass; RiskAssessment: Enum HISProjectRiskAssessment): Enum "HISInfoSecurity requirement"
     begin
         case
             ProtectionClass of
             ProtectionClass::normal:
-                Case RiskAssessment of
+                case RiskAssessment of
                     RiskAssessment::"non-critical":
-                        exit(enum::"HISInfoSecurity requirement"::low);
+                        exit(Enum::"HISInfoSecurity requirement"::low);
                     RiskAssessment::critical:
-                        exit(enum::"HISInfoSecurity requirement"::medium);
+                        exit(Enum::"HISInfoSecurity requirement"::medium);
                     RiskAssessment::"very critical":
-                        exit(enum::"HISInfoSecurity requirement"::"check rating");
-                End;
+                        exit(Enum::"HISInfoSecurity requirement"::"check rating");
+                end;
             ProtectionClass::high:
-                Case RiskAssessment of
+                case RiskAssessment of
                     RiskAssessment::"non-critical":
-                        exit(enum::"HISInfoSecurity requirement"::"check rating");
+                        exit(Enum::"HISInfoSecurity requirement"::"check rating");
                     RiskAssessment::critical:
-                        exit(enum::"HISInfoSecurity requirement"::high);
+                        exit(Enum::"HISInfoSecurity requirement"::high);
                     RiskAssessment::"very critical":
-                        exit(enum::"HISInfoSecurity requirement"::high);
-                End;
+                        exit(Enum::"HISInfoSecurity requirement"::high);
+                end;
             ProtectionClass::"very high":
-                Case RiskAssessment of
+                case RiskAssessment of
                     RiskAssessment::"non-critical":
-                        exit(enum::"HISInfoSecurity requirement"::"check rating");
+                        exit(Enum::"HISInfoSecurity requirement"::"check rating");
                     RiskAssessment::critical:
-                        exit(enum::"HISInfoSecurity requirement"::"very high");
+                        exit(Enum::"HISInfoSecurity requirement"::"very high");
                     RiskAssessment::"very critical":
-                        exit(enum::"HISInfoSecurity requirement"::"very high");
-                End;
+                        exit(Enum::"HISInfoSecurity requirement"::"very high");
+                end;
         end;
+    end;
+
+    local procedure UpdatePSPLineWorkStatusOpen(var JobPSPLine: Record KVSPSAJobPSPLine);
+    begin
+        //JobPSPLine.LockTable(true, true);
+        if JobPSPLine.FindSet(true) then
+            repeat
+                JobPSPLine.Validate("Work Status", JobPSPLine."Work Status"::open);
+                JobPSPLine.Modify(true);
+            until JobPSPLine.Next() = 0;
     end;
 }

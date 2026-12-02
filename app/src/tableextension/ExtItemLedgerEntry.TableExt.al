@@ -13,5 +13,10 @@ tableextension 50030 HISExtItemLedgerEntry extends "Item Ledger entry"
             DataClassification = CustomerContent;
 
         }
+        field(50002; "HISTo-Do No."; Code[20])
+        {
+            Caption = 'To-Do No.';
+            DataClassification = CustomerContent;
+        }
     }
 }

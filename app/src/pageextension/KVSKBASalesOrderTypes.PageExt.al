@@ -8,6 +8,10 @@ pageextension 50306 HISKVSKBASalesOrderTypes extends KVSKBASalesOrderTypes
             {
                 ApplicationArea = All;
             }
+            field(HISKVSPSAJobType; Rec.HISKVSPSAJobType)
+            {
+                ApplicationArea = All;
+            }
         }
     }
 }

@@ -81,8 +81,8 @@ report 50501 "HISUpdate Job Prices"
                     if CommitAfterNoOfRecord <> 0 then
                         CommitCounter := CommitCounter + 1;
 
-                    if ("Entry Type" <> "Entry Type"::Usage) or
-                       ("Document No." <> '')
+                    if ("Entry Type" <> "Entry Type"::Usage) //or
+                                                             //("Document No." <> '')
                     then
                         CurrReport.Skip();
 

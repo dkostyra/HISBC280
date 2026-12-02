@@ -14,6 +14,7 @@ pageextension 50229 HISKVSPSAJobPSPLineTemplateSub extends KVSPSAJobPSPLineTempl
         {
             field("HISSub-Project Manager"; Rec."HISSub-Project Manager") { ApplicationArea = All; }
             field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation") { ApplicationArea = All; }
+            field(HISOrderCategoryCode; Rec.HISOrderCategoryCode) { ApplicationArea = All; }
         }
     }
 }

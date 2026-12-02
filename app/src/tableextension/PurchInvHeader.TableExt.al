@@ -1,3 +1,11 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-09  200181063  AnMa    neues Feld "On Hold (UserID)"
+// 2026-07-23  200191274  AnMa    Erfassung von Rechnungen mit Skonto -> Feld eingefügt
+
 tableextension 50031 "HISPurch.Inv.Header" extends "Purch. Inv. Header"
 {
     fields
@@ -101,6 +109,25 @@ tableextension 50031 "HISPurch.Inv.Header" extends "Purch. Inv. Header"
             Description = 'HIS058';
             Editable = false;
         }
+        // Start HIS Ticket#200191274
+        field(50105; HISRemainingPmtDiscPossible; Decimal)
+        {
+            AutoFormatExpression = "Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Remaining Pmt. Disc. Possible';
+            DataClassification = CustomerContent;
+            Description = 'HIS087';
+        }
+        // Stop HIS Ticket#200191274
+
+        // Start HIS Ticket#200181063 
+        field(50200; HISOnHoldUserID; Code[50])
+        {
+            Caption = 'On Hold (UserID)';
+            Editable = false;
+            DataClassification = CustomerContent;
+        }
+        // Stop HIS Ticket#200181063
         field(95001; "HISDocument Archived"; Boolean)
         {
             Caption = 'Document Archived';

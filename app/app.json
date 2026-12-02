@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "28.0.0.0",
+  "version": "29.0.0.0",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -60,12 +60,6 @@
       "version": "25.1.0.0"
     },
     {
-      "id": "424886e9-d07d-47b1-848a-cf87921a2b2b",
-      "name": "Continia Document Capture OnPremise",
-      "publisher": "Continia Software",
-      "version": "25.1.0.0"
-    },
-    {
       "id": "88cf5d4c-8afc-4a98-9cb7-212196c51d74",
       "name": "Continia OPplus",
       "publisher": "Continia Software",
@@ -84,10 +78,10 @@
       "version": "25.1.0.0"
     },
     {
-      "id": "2349b8a7-c9a9-49b2-b2ad-bc74a3377652",
-      "name": "Jet Library for Business Central",
-      "publisher": "insightsoftware",
-      "version": "1.24.5.0"
+      "id": "e4b442d0-e8e3-4210-bfca-f1e66686caa0",
+      "name": "Continia System Application",
+      "publisher": "ontinia Software",
+      "version": "29.0.0.213829"
     },
     {
       "id": "32a8e514-216f-487a-82ea-23709b370af9",
@@ -100,6 +94,12 @@
       "name": "SIEVERS DATEV",
       "publisher": "SIEVERS-GROUP",
       "version": "24.0.1.92"
+    },
+    {
+      "id": "9dab35c4-2f17-4b11-8664-a98b32319cde",
+      "name": "SIEVERS E-Rechnung",
+      "publisher": "SIEVERS-GROUP",
+      "version": "25.0.0.147"
     },
     {
       "id": "afea8649-f294-4f48-8c27-6b8a0dcd1337",
@@ -156,6 +156,12 @@
       "version": "25.0.939.0"
     },
     {
+      "id": "bde295aa-f0f1-4be9-9f14-9063e133abec",
+      "name": "GAEB Interface and Calculation",
+      "publisher": "Kumavision AG",
+      "version": "25.5.261.0"
+    },
+    {
       "id": "ca605aca-d6df-42aa-9297-5c8300eb3ba1",
       "name": "KUMAVISION project Advance Payment Bridge",
       "publisher": "Kumavision AG",
@@ -168,16 +174,16 @@
       "version": "25.5.20.0"
     },
     {
-      "id": "7c6c5234-656e-4b15-97ff-25a31122a19c",
-      "name": "KUMAVISION project OPplus Bridge",
-      "publisher": "Kumavision AG",
-      "version": "25.5.371.0"
-    },
-    {
       "id": "6e258a6f-aa1e-4fd9-b93d-562e46607731",
       "name": "KUMAVISION project TempVision Bridge",
       "publisher": "Kumavision AG",
       "version": "25.5.316.0"
+    },
+    {
+      "id": "f80755f2-ab16-45e6-a585-2278001e31af",
+      "name": "KUMAVISION project GAEB Bridge",
+      "publisher": "Kumavision AG",
+      "version": "25.12.405.0"
     },
     {
       "id": "aa9a123c-f9c5-44aa-bbd8-3dbb3f01d048",
@@ -246,18 +252,6 @@
       "version": "1.0.0.19"
     },
     {
-      "id": "bde295aa-f0f1-4be9-9f14-9063e133abec",
-      "name": "GAEB Interface and Calculation",
-      "publisher": "Kumavision AG",
-      "version": "25.5.261.0"
-    },
-    {
-      "id": "f80755f2-ab16-45e6-a585-2278001e31af",
-      "name": "KUMAVISION project GAEB Bridge",
-      "publisher": "Kumavision AG",
-      "version": "25.12.405.0"
-    },
-    {
       "id": "ac14293f-1eb7-4a7b-9936-b280da31970b",
       "name": "Data Search",
       "publisher": "Microsoft",
@@ -299,8 +293,8 @@
     }
   ],
   "screenshots": [],
-  "platform": "25.0.0.0",
-  "application": "25.5.0.0",
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
   "features": [
     "TranslationFile",
     "NoImplicitWith",
@@ -311,6 +305,6 @@
     "allowDownloadingSource": true,
     "includeSourceInSymbolFile": true
   },
-  "runtime": "14.0",
+  "runtime": "18.0",
   "target": "Cloud"
 }

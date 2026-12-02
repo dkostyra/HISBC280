@@ -66,6 +66,21 @@ codeunit 50168 HISHandymanMgt
     begin
         UpdateJobInfosInSalesHeader(SalesHeader, InboundOrderHeader);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATaskLinkManagement, KVSPSAOnBeforeHandleDates, '', false, false)]
+    local procedure CalcDurationWithoutCalendarForOpenEndingDate(var Type: Option FromStartingDate,FromEndingDate,FromDuration; var StartingDate: Date; var EndingDate: Date; var Duration: Integer; var IsHandled: Boolean)
+    begin
+        if IsHandled then
+            exit;
+        if not (Type in [Type::FromStartingDate, Type::FromEndingDate]) then
+            exit;
+        if (EndingDate <> GetOpenEndingDate()) or (StartingDate = 0D) or (StartingDate > EndingDate) then
+            exit;
+
+        Duration := CalcWeekdaysBetween(StartingDate, EndingDate);
+        IsHandled := true;
+    end;
+
     #endregion
 
     #region Globals
@@ -74,6 +89,11 @@ codeunit 50168 HISHandymanMgt
     #endregion
 
     #region procedures
+    procedure GetOpenEndingDate(): Date
+    begin
+        exit(20991231D);
+    end;
+
     procedure CreateJournalLines(var InboundOrderHeader: Record "GSG Inbound Order Header")
     var
         InbOrderMaterialLine: Record "GSG Inb. Order Material Line";
@@ -88,6 +108,7 @@ codeunit 50168 HISHandymanMgt
 
         GlobalHandymanAddinSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderMaterialLine.SetRange(Exclude, false);
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
@@ -105,6 +126,7 @@ codeunit 50168 HISHandymanMgt
         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelTime);
 
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderSalarycode.SetRange(Exclude, false);
         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
         if InbOrderSalarycode.FindSet() then begin
@@ -140,6 +162,7 @@ codeunit 50168 HISHandymanMgt
 
         GlobalHandymanAddinSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderMaterialLine.SetRange(Exclude, false);
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         InbOrderMaterialLine.SetFilter(Quantity, '<>%1', 0);
         if InbOrderMaterialLine.FindSet() then begin
@@ -191,6 +214,7 @@ codeunit 50168 HISHandymanMgt
         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelTime);
 
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderSalarycode.SetRange(Exclude, false);
         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
         if InbOrderSalarycode.FindSet() then begin
@@ -284,7 +308,7 @@ codeunit 50168 HISHandymanMgt
         Job.Validate("KVSPSAResponsibility Center", InboundOrderHeader.ResponsibilityCenter);
         Job.Validate("Person Responsible", Resource."No.");
         Job.Validate("KVSPSASalesperson Code", Resource."No.");
-        Job."Ending Date" := 20991231D;
+        Job."Ending Date" := GetOpenEndingDate();
         if InboundOrderHeader.OrderType <> '11' then
             Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
         Job.Modify();
@@ -355,6 +379,7 @@ codeunit 50168 HISHandymanMgt
         Location: Record Location;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
+
         Item.Get(InbOrderMaterialLine.ItemNo);
         if Item."HISNo Usage From Handyman" then
             exit;
@@ -662,6 +687,28 @@ codeunit 50168 HISHandymanMgt
         PSADimensionManagement.HandleJobPlanDimensions(JobJournalLine.RecordId(), DefaultDimSource, JobJournalLine."Job No.",
             JobJournalLine."KVSPSAWork Package Code", JobJournalLine."KVSPSAPhase Code", JobJournalLine."KVSPSATask Code", JobJournalLine."KVSPSAStep Code", JobJournalLine."KVSPSABudget Line No.");
         JobJournalLine.CreateDim(DefaultDimSource);
+    end;
+
+    local procedure CalcWeekdaysBetween(StartingDate: Date; EndingDate: Date): Integer
+    var
+        FullWeeks: Integer;
+        i: Integer;
+        RemainingDays: Integer;
+        TotalDays: Integer;
+        Weekdays: Integer;
+    begin
+        TotalDays := EndingDate - StartingDate + 1;
+        FullWeeks := TotalDays div 7;
+        RemainingDays := TotalDays mod 7;
+        Weekdays := FullWeeks * 5;
+        for i := 0 to RemainingDays - 1 do
+            if Date2DWY(StartingDate + FullWeeks * 7 + i, 1) <= 5 then
+                Weekdays += 1;
+
+        // Same minimum as the standard calculation in KVSPSATaskLinkManagement.CalcDuration
+        if Weekdays = 0 then
+            Weekdays := 1;
+        exit(Weekdays);
     end;
     #endregion
 }

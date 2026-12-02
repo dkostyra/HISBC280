@@ -90,9 +90,12 @@ codeunit 50115 HISExtHRCockpit
             aWFEmployeeLoc.Insert(false);
         end else
             if not aWFEmployeeLoc.Get(HRCockpitVar."Employee No.") then begin
-                aWFEmployeeLoc.Init();
-                aWFEmployeeLoc.Code := HRCockpitVar."Employee No.";
-                aWFEmployeeLoc.Insert(false);
+                aWFEmployeeLoc.SetRange("Employee No.", HRCockpitVar."Employee No.");
+                if not aWFEmployeeLoc.FindFirst() then begin
+                    aWFEmployeeLoc.Init();
+                    aWFEmployeeLoc.Code := HRCockpitVar."Employee No.";
+                    aWFEmployeeLoc.Insert(false);
+                end;
             end;
         if not CockpitSetup.Get(UserId) then
             if not CockpitSetup.Get('') then

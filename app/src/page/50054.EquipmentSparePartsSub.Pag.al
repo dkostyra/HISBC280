@@ -21,8 +21,15 @@ page 50054 "HISEquipment Spare Parts Sub"
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)
+    var
+        EquipmentSparePart: Record "HISEquipment Spare Part";
     begin
         Rec.Quantity := 1;
+        EquipmentSparePart.SetRange("No.", Rec."No.");
+        if EquipmentSparePart.FindLast() then
+            Rec."Line No." := EquipmentSparePart."Line No." + 10000
+        else
+            Rec."Line No." := 10000;
     end;
 
     internal procedure HideHiddenSpareParts(Hide: Boolean)

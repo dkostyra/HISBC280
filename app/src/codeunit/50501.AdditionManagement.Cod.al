@@ -1,7 +1,7 @@
 codeunit 50501 HISAdditionManagement
 {
-    Permissions = tabledata "KVSPSA Job Budget Entry" = rm,
-    tabledata "HISJobLedgerEntryAdd" = rim;
+    Permissions = tabledata HISJobLedgerEntryAdd = rim,
+tabledata "KVSPSA Job Budget Entry" = rm;
 
     var
         GlobalGeneralLedgerSetup: Record "General Ledger Setup";
@@ -11,6 +11,9 @@ codeunit 50501 HISAdditionManagement
         CompanyNotHandledErr: Label 'Writing into other companies is not implemented. Please check, if necessary.';
         MultipleRatesFoundErr: Label 'Multiple addition rates have been found with Filter: %1.';
         UnsupportedFieldNotSupportedErr: Label '%1 %2 must not be used, this is not usable with the addition calculations.';
+
+    var
+        GlobalResponsibilityCenterJobNo: Code[20]; // neu
 
     internal procedure InsertJobSpecificRates(JobNo: Code[20])
     var
@@ -92,7 +95,13 @@ codeunit 50501 HISAdditionManagement
     local procedure GetRespFromJob(JobNo: Code[20])
     var
         Job: Record Job;
+
     begin
+        // Fix Problem 3a — FindAdditionRate teuer im Hot Path
+        if JobNo = GlobalResponsibilityCenterJobNo then
+            exit;
+        GlobalResponsibilityCenterJobNo := JobNo;
+        // End Fix Problem 3a
         if JobNo = '' then begin
             GlobalResponsibilityCenterCode := '';
             exit;
@@ -150,6 +159,14 @@ codeunit 50501 HISAdditionManagement
         CalculateAdditionsInPSAJobPSPLine(Rec);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterInsertEvent, '', false, false)]
+    local procedure UpdateJobDB1DB2AfterInsertPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine)
+    begin
+        if Rec.IsTemporary then
+            exit;
+        UpdateJobContribMargin(Rec."Job No.");
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine)
     begin
@@ -158,8 +175,79 @@ codeunit 50501 HISAdditionManagement
 
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
-        CalculateAdditionsInPSAJobPSPLine(Rec);
+        // Fix Problem 2 — Kein Guard bei OnBeforeModify
+        if (Rec."Job No." <> xRec."Job No.") or
+            (Rec."No." <> xRec."No.") or
+            (Rec."Starting Date" <> xRec."Starting Date") or
+            (Rec."Total Cost (LCY)" <> xRec."Total Cost (LCY)") or
+            (Rec.GetGeneralProductPostingGroup() <> xRec.GetGeneralProductPostingGroup())
+        then
+            // End Fix Problem 2
+            CalculateAdditionsInPSAJobPSPLine(Rec);
         JobStatusBudgetModifCheck.CheckUserPermissionBeforeModificationPSPLine(Rec, xRec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
+    local procedure UpdateJobDB1DB2AfterModifyPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine)
+    begin
+        if Rec.IsTemporary then
+            exit;
+        UpdateJobContribMargin(Rec."Job No.");
+        if xRec."Job No." <> Rec."Job No." then
+            UpdateJobContribMargin(xRec."Job No.");
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterDeleteEvent, '', false, false)]
+    local procedure UpdateJobDB1DB2AfterDeletePSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine)
+    begin
+        if Rec.IsTemporary then
+            exit;
+        UpdateJobContribMargin(Rec."Job No.");
+    end;
+
+    internal procedure UpdateJobContribMargin(JobNo: Code[20])
+    var
+        Job: Record Job;
+        PSPLine: Record KVSPSAJobPSPLine;
+        TotalPriceLCY: Decimal;
+        TotalCostOhL1LCY: Decimal;
+        TotalCostOhL2LCY: Decimal;
+        IsHandled: Boolean;
+    begin
+        if JobNo = '' then
+            exit;
+        // HOER84-27: the WBS copy suspends the update per line and recalculates once at the end (HISCopyPSPManualSubscribers)
+        HISOnBeforeUpdateJobContribMargin(JobNo, IsHandled);
+        if IsHandled then
+            exit;
+        // HOER84-27: Job.Modify fires the global database triggers (change log, Aptean workflow) for every PSP line modification,
+        // so the job is only read partially and only modified when DB1/DB2 actually change
+        Job.SetLoadFields(HISDB1, HISDB2);
+        if not Job.Get(JobNo) then
+            exit;
+
+        PSPLine.SetRange("Job No.", JobNo);
+        PSPLine.SetRange(Active, true);
+        PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
+        PSPLine.SetLoadFields("Total Price (LCY)", HISPSPTotalCostWithOhL1LCY, HISPSPTotalCostWithOhL2LCY);
+        if PSPLine.FindSet(false) then
+            repeat
+                TotalPriceLCY += PSPLine."Total Price (LCY)";
+                TotalCostOhL1LCY += PSPLine.HISPSPTotalCostWithOhL1LCY;
+                TotalCostOhL2LCY += PSPLine.HISPSPTotalCostWithOhL2LCY;
+            until PSPLine.Next() = 0;
+
+        if (Job.HISDB1 = TotalPriceLCY - TotalCostOhL1LCY) and (Job.HISDB2 = TotalPriceLCY - TotalCostOhL2LCY) then
+            exit;
+
+        Job.HISDB1 := TotalPriceLCY - TotalCostOhL1LCY;
+        Job.HISDB2 := TotalPriceLCY - TotalCostOhL2LCY;
+        Job.Modify(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure HISOnBeforeUpdateJobContribMargin(JobNo: Code[20]; var IsHandled: Boolean)
+    begin
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Responsibility Center", OnAfterDeleteEvent, '', false, false)]
@@ -223,7 +311,6 @@ codeunit 50501 HISAdditionManagement
     var
         AdditionRate: Record HISAdditionRate;
         AdditionFound: Boolean;
-        Quantity: Integer;
     begin
         if AdditionCode = '' then
             exit(0);
@@ -268,12 +355,10 @@ codeunit 50501 HISAdditionManagement
                     AdditionRate.SetRange(ResponsibilityCenter, '');
             end;
         end;
-        Quantity := AdditionRate.Count;
-        if Quantity = 0 then
+        if not AdditionRate.FindFirst() then
             exit(0);
-        if Quantity > 1 then
+        if AdditionRate.Next() <> 0 then
             Error(MultipleRatesFoundErr, AdditionRate.GetFilters);
-        AdditionRate.FindFirst();
         exit(AdditionRate.AdditionPercentage);
     end;
 
@@ -353,6 +438,9 @@ codeunit 50501 HISAdditionManagement
     var
         PSAJobBudgetEntryLoc: Record "KVSPSA Job Budget Entry";
     begin
+        // No., Starting Date, Ending Date, Price, Unit of Masure, Unit Cost
+        if not CheckChangesInBudgetLineforAdditionCalculation(Rec, xRec) then
+            exit;
         PSAJobBudgetEntryLoc.Reset();
         PSAJobBudgetEntryLoc.SetRange("Job No.", Rec."Job No.");
         PSAJobBudgetEntryLoc.SetRange("Job Budget Name", Rec."Job Budget Name");
@@ -362,7 +450,7 @@ codeunit 50501 HISAdditionManagement
         if PSAJobBudgetEntryLoc.FindSet(false) then
             repeat
                 CalculateAdditionsInPSAJobBudgetEntry(PSAJobBudgetEntryLoc);
-                PSAJobBudgetEntryLoc.Modify(false);
+            //PSAJobBudgetEntryLoc.Modify(false);  // Fix problem 1 Doppelte Berechnung
             until PSAJobBudgetEntryLoc.Next() = 0;
     end;
 
@@ -373,6 +461,21 @@ codeunit 50501 HISAdditionManagement
             exit;
 
         Rec.DeleteAdditionEntry();
+    end;
+
+    local procedure CheckChangesInBudgetLineforAdditionCalculation(Rec: Record "KVSPSA Job Budget Line"; xRec: Record "KVSPSA Job Budget Line"): Boolean
+    begin
+        if (Rec.Type = xRec.Type) and
+            (Rec."No." = xRec."No.") and
+            (Rec."Starting Date" = xRec."Starting Date") and
+            (Rec."Ending Date" = xRec."Ending Date") and
+            (Rec.Quantity = xRec.Quantity) and
+            (Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)")
+        then
+            exit(false)
+        else
+            exit(true);
+
     end;
     #endregion
 

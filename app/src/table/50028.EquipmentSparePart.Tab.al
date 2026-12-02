@@ -41,11 +41,15 @@ table 50028 "HISEquipment Spare Part"
         {
             Caption = 'No.';
         }
+        field(7; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+        }
     }
 
     keys
     {
-        key(Key1; "No.", "Code")
+        key(Key1; "No.", "Code", "Line No.")
         {
             Clustered = true;
         }

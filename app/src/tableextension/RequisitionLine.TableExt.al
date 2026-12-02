@@ -119,6 +119,13 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
             Editable = false;
             FieldClass = FlowField;
         }
+        // Start HIS Ticket#200189875 
+        field(50032; "HISRequested Receipt Date"; Date)
+        {
+            Caption = 'Requested Receipt Date';
+            DataClassification = CustomerContent;
+        }
+        // Stop HIS Ticket#200189875 
     }
     keys
     {

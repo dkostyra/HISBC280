@@ -50,6 +50,11 @@ tableextension 50039 HISJobLedgerEntry extends "Job Ledger Entry"
     keys
     {
         key(HISKey1; "HISOutline Agreement No.") { }
+        key(HISKey2; "Job No.", "Gen. Prod. Posting Group")
+        {
+            // HOER46-339: covers CalcAdvanceBalance() on the job card (CalcSums "Line Amount (LCY)" per job and posting group)
+            IncludedFields = "Line Amount (LCY)";
+        }
     }
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'IM')]

@@ -63,8 +63,8 @@ codeunit 50112 HISInspectionProcessor
         EquipmentCheckEntry.SetRange(Date, Inspection."Inspection Date");
 
         if not EquipmentCheckEntry.FindFirst() then begin
-            StartDate := CalcDate('<-1M>', Inspection."Inspection Date");
-            EndDate := CalcDate('<+1M>', Inspection."Inspection Date");
+            StartDate := CalcDate('<-3M>', Inspection."Inspection Date");
+            EndDate := CalcDate('<+3M>', Inspection."Inspection Date");
             EquipmentCheckEntry.SetRange(Date, StartDate, EndDate);
             if not EquipmentCheckEntry.FindFirst() then
                 exit(2);

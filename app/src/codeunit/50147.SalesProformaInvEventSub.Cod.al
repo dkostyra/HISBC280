@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------
 // 2026-02-05  AnMa    200178847   Correction Bundle Print field "Item No."
 // 2026-02-18  AnMa    200179919   Change Caption "VAT Registration No."
+// 2026-07-23  AnMa    200191336   Proforma Rechnung vs Gebuchte Rechnung HEE
 
 codeunit 50147 HISSalesProformaInvEventSub
 {
@@ -26,8 +27,23 @@ codeunit 50147 HISSalesProformaInvEventSub
         HISMasterDocSingleInstMgt.InitDocumentInfo();
         MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
 
+        // Start HIS Ticket#200191336
+        // Add AZ-List captions
+        if HISMasterDocSingleInstMgt.GetShowAdvance() then begin
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentServicesCaption', HISMasterDocReportMgt.GetAdvPaymentServicesCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentsCaption', HISMasterDocReportMgt.GetAdvPaymentsCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentPostingDateCaption', HISMasterDocReportMgt.GetAdvPaymentDateCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentDocumentNoCaption', HISMasterDocReportMgt.GetAdvPaymentDocumentNoCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentNetAmountCaption', HISMasterDocReportMgt.GetAdvPaymentNetAmountCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentVATAmountCaption', HISMasterDocReportMgt.GetAdvPaymentVATAmountCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentGrossAmountCaption', HISMasterDocReportMgt.GetAdvPaymentGrossAmountCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentDateCaption', HISMasterDocReportMgt.GetAdvPaymentDateCaption());
+        end;
+        // Stop HIS Ticket#200191336
+
         if not JobSetup.Get() then
             exit;
+
         if HISMasterDocSingleInstMgt.GetPrintCustomCaption() then
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), JobSetup."HISSales Proforma Inv. Caption");
     end;
@@ -153,7 +169,8 @@ codeunit 50147 HISSalesProformaInvEventSub
             '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
-        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
+        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) or
+                (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics) then
             if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
                 // Add Spacer, if individual fields are found
                 MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -195,7 +212,7 @@ codeunit 50147 HISSalesProformaInvEventSub
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        HISMasterDocReportMgt.AddEfficiencyDateText(MasterDoc, TempDocHeaderBuffer, DocHeader."Language Code", DocHeader."KVSPSAEfficiency Period");
+        HISMasterDocReportMgt.AddEfficiencyDateText(MasterDoc, TempDocHeaderBuffer, DocHeader."Language Code", DocHeader."KVSPSAEfficiencyPeriod");
     end;
 
     local procedure BundleSubtotalHasLineAmount(DocumentLine: Record "Sales Line"; QuantityType: Option): Boolean

@@ -29,7 +29,7 @@ codeunit 50602 "HISTMP Ledger Entry Corr"
             TempGLEntryVATEntryLink.Deleteall();
 
             GLEntryVATEntryLink.SetRange("G/L Entry No.", 0);
-            if GLEntryVATEntryLink.FindSet(true, false) then
+            if GLEntryVATEntryLink.FindSet(true) then
                 repeat
                     VATEntry.get(GLEntryVATEntryLink."VAT Entry No.");
                     GLEntry.SetRange("Document No.", VATEntry."Document No.");

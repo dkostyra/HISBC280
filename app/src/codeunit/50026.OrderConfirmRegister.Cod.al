@@ -533,7 +533,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         //  EXIT;
         // Stop KVS002.psc
 
-        PurchaseLibLoc.CalcPurchOrderConfLine4PurchLi(PurchaseLinePar, OrderConfNo, OrderConfDate, OrderConfLineLoc);
+        PurchaseLibLoc.CalculatePurchaseOrderConfirmationLineForPurchLine(PurchaseLinePar, OrderConfNo, OrderConfDate, OrderConfLineLoc);
         if not OrderConfLineLoc.Modify(false) then
             OrderConfLineLoc.Insert(false);
         // Stop KVS001.psc

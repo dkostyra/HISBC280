@@ -11,7 +11,7 @@ codeunit 50160 HISInterfacePSATempVision
         DialogWindow: Dialog;
     begin
         if TempVisionSetupPSA.FindFirst() then
-            if TempVisionSetupPSA.TempvisionToProject then
+            if TempVisionSetupPSA.TempVisionToProject then
                 exit;
 
         // Transferring of Job Time Entries to Interface Table

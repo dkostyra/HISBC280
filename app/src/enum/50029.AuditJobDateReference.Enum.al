@@ -8,4 +8,5 @@ enum 50029 HISAuditJobDateReference
     value(3; "Ending Date") { Caption = 'Ending Date'; }
     value(4; "Closing Date") { Caption = 'Closing Date'; }
     value(5; "Postings Allowed Until") { Caption = 'Postings Allowed Until'; }
+    value(6; "Prepayment Closing Date") { Caption = 'Prepayment Closing Date'; }
 }

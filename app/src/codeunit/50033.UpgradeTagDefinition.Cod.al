@@ -305,6 +305,13 @@ codeunit 50033 HISUpgradeTagDefinition
         exit(TagNameTok);
     end;
 
+    internal procedure MigrateEquipmentSparePartPK(): Code[250]
+    var
+        TagNameTok: Label 'HIS Migrate EquipmentSparePart PK add LineNo', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyUpgradeTagsUpgradeTag(var PerCompanyUpgradeTags: List of [Code[250]])
     begin
