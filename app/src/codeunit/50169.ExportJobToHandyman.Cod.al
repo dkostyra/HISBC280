@@ -54,30 +54,51 @@ codeunit 50169 "HISExport Job To Handyman"
     local procedure GetHandymanOrdersForJob(JobNo: Code[20]; CustomerNo: Code[20]; InstallationSite: Code[10]; Status: Integer): JsonArray
     var
         GSGOrderAPIHandler: Codeunit "GSG Orders API Handler";
+        GSGCustAPIHandler: Codeunit "GSG Cust/Supplier API Handler";
         APIParamDebugInput: Page "HISAPIParamDebugInput";
         XMLDebugPreview: Page "HISXMLDebugPreview";
         AllOrders: JsonArray;
         AllOrdersJson: Text;
+        AllCustomers: JsonArray;
         FilteredOrders: JsonArray;
         OrderToken: JsonToken;
         OrderObject: JsonObject;
         HeadToken: JsonToken;
         HeadObject: JsonObject;
         MainOrderToken: JsonToken;
+        CustToken: JsonToken;
+        CustObject: JsonObject;
+        HSIdToken: JsonToken;
+        HandymanCustomerId: Integer;
         Param: Text;
+        CustParam: Text;
         // TODO: Verify if installationId must be numeric - HISInstallation Site in BC is Code[10] (text)
         // For initial testing, installationId is omitted to isolate potential type mismatch issues
         // TODO: Re-add &installationId=%3 once confirmed that the value format is correct
         ParamLbl: Label 'status=%1&customerId=%2', locked = true;
+        CustParamLbl: Label 'externalID=%1', locked = true;
     begin
-        Param := StrSubstNo(ParamLbl, Format(Status), CustomerNo);
+        CustParam := StrSubstNo(CustParamLbl, CustomerNo);
+        AllCustomers := GSGCustAPIHandler.GetCustomersJsonArray(CustParam);
+
+        if AllCustomers.Count = 0 then
+            Error('No Handyman customer found for Customer No. %1', CustomerNo);
+        AllCustomers.Get(0, CustToken);
+        CustObject := CustToken.AsObject();
+        if not CustObject.Get('HSId', HSIdToken) then
+            Error('No Handyman Customer ID found for Customer No. %1', CustomerNo);
+        HandymanCustomerId := HSIdToken.AsValue().AsInteger();
+        if HandymanSetup.xmlDebugMode then
+            Message('Handyman Customer ID for Customer %1: %2', CustomerNo, HandymanCustomerId);
+
+        Param := StrSubstNo(ParamLbl, Format(Status), Format(HandymanCustomerId));
         if HandymanSetup.xmlDebugMode then begin
             APIParamDebugInput.SetParam(Param);
             APIParamDebugInput.LookupMode(true);
             if APIParamDebugInput.RunModal() = Action::LookupOK then
                 Param := APIParamDebugInput.GetParam()
             else
-                exit;
+                Error('');
         end;
         AllOrders := GSGOrderAPIHandler.GetAllOrdersJsonArray(Param);
 
