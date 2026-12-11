@@ -4,6 +4,7 @@ report 50126 "HISDelete ZDE-Header"
     Caption = 'Delete ZDE-Header';
     UsageCategory = ReportsAndAnalysis;
     UseRequestPage = true;
+    ProcessingOnly = true;
     dataset
     {
         dataitem(KVSPSAZDEHeader; "KVSPSAZDE-Header")

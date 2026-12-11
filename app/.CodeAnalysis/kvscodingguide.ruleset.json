@@ -33,6 +33,11 @@
                     "id": "AA0247",
                     "action": "None",
                     "justification": "later"
+                  },
+                  {
+                    "id": "AS0011",
+                    "action": "None",
+                    "justification": "Legacy fields without HIS prefix from BC14 migration"
                   }
               ]
 }
