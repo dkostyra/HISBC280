@@ -1,6 +1,6 @@
 codeunit 50056 HISCarryOutActionEventSub
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Carry Out Action", OnInsertProdOrderLineOnAfterProdOrderLineInsert, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Mfg. Carry Out Action", OnInsertProdOrderLineOnAfterProdOrderLineInsert, '', false, false)]
     local procedure InsertBudgetLineFieldsOnInsertProdOrderLineOnAfterProdOrderLineInsert(var ProdOrderLine: Record "Prod. Order Line"; var RequisitionLine: Record "Requisition Line")
     var
         JobBudgetLine: Record "KVSPSA Job Budget Line";
