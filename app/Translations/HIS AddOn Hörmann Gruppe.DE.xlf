@@ -2433,6 +2433,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEPlan BOM Import - Field Qty. Available - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3779926523 - Field 1602222300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Requested Receipt Date</source>
+          <target>Gewünschtes Wareneingangsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEPlan BOM Import - Field Requested Receipt Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3779926523 - Field 2922226186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ship-to Customer Address</source>
           <target>Lief.-an Debitoradresse</target>
@@ -6824,6 +6830,78 @@
           <target>Datensatz-ID</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming HR Data Error Log - Field Record ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incoming Invoice Buffer</source>
+          <target>Eingangsrechnungspuffer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 1812944613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adresskürzel</source>
+          <target>Adresskürzel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Address Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 2570673311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Erstellt am</source>
+          <target>Erstellt am</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Created At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bezeichnung</source>
+          <target>Bezeichnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lfd.-Nr.</source>
+          <target>Lfd.-Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 3852983238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sachkonto</source>
+          <target>Sachkonto</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field G/L Account No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 4286292223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsdatum</source>
+          <target>Rechnungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Invoice Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 2378998104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ID der Eingangsrechnung</source>
+          <target>ID der Eingangsrechnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Invoice ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 166038250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsnummer</source>
+          <target>Rechnungsnummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 2555715240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buchungsbetrag</source>
+          <target>Buchungsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Posting Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 646290153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vorgangsbezug</source>
+          <target>Vorgangsbezug</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Transaction Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1326680711 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Kreditorennummer</source>
+          <target>Kreditorennummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming Invoice Buffer - Field Vendor No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3436965224 - Field 1651921640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Department</source>
@@ -12399,6 +12477,294 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISUser Responsibility - Field User ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3282492570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>X2API Connection</source>
+          <target>X2API Verbindung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2722158932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Authentication method used when calling the target URL. Credentials are stored in Isolated Storage, not in this table.</source>
+          <target>Authentifizierungsmethode beim Aufruf der Ziel-URL. Zugangsdaten werden im Isolated Storage gespeichert, nicht in dieser Tabelle.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Auth Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2722158932 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Auth Type</source>
+          <target>Authentifizierungstyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Auth Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2722158932 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>None,Bearer Token,Basic Auth</source>
+          <target>Keine,Bearer Token,Basic Auth</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Auth Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2517242498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full base URL of the target system endpoint, e.g. https://api.example.com/bc/v2.0/. Leave empty for same-instance company-to-company transfers.</source>
+          <target>Vollständige Basis-URL des Zielsystem-Endpunkts, z.B. https://api.example.com/bc/v2.0/. Leer lassen bei mandantenübergreifenden Transfers innerhalb derselben Instanz.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Base URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2517242498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base URL</source>
+          <target>Basis-URL</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Base URL - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target>Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2891538263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>When disabled, this connection is skipped by the job queue runner but can still be triggered manually.</source>
+          <target>Wenn deaktiviert, wird diese Verbindung von der Aufgabenwarteschlange übersprungen, kann aber manuell ausgelöst werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enabled</source>
+          <target>Aktiviert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 1312032076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Sync At</source>
+          <target>Letzte Synchronisation am</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Last Sync At - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 1991270674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Sync Message</source>
+          <target>Letzte Synchronisationsmeldung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Last Sync Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 900697603 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Sync Status</source>
+          <target>Letzter Synchronisationsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Last Sync Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 900697603 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,Success,Error</source>
+          <target> ,Erfolgreich,Fehler</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Last Sync Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 1225117715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key name under which the token or password is stored in Isolated Storage. The value is never stored in the database.</source>
+          <target>Schlüsselname, unter dem das Token oder Passwort im Isolated Storage gespeichert wird. Der Wert wird nie in der Datenbank gespeichert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Secret Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 1225117715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Secret Name</source>
+          <target>Geheimnis-Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Secret Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 3149191145 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Mapping</source>
+          <target>Quell-Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Source Mapping Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2732100306 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping used to read data from the source (export side). Must have API Enabled = true.</source>
+          <target>Mapping zum Lesen der Daten aus der Quelle (Exportseite). API Enabled muss auf true gesetzt sein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Source Mapping No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2732100306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Mapping No.</source>
+          <target>Quell-Mapping Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Source Mapping No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 634438274 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target company name for same-instance company-to-company transfers. Leave empty when Base URL is set (external system).</source>
+          <target>Ziel-Mandantenname für mandantenübergreifende Transfers innerhalb derselben Instanz. Leer lassen, wenn Basis-URL gesetzt ist (externes System).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Target Company - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 634438274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Company</source>
+          <target>Ziel-Mandant</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Target Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 49340837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Mapping</source>
+          <target>Ziel-Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Target Mapping Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2786960094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping used to write data to the target (import side). Must have API Enabled = true. Can be the same as Source Mapping No.</source>
+          <target>Mapping zum Schreiben der Daten in das Ziel (Importseite). API Enabled muss auf true gesetzt sein. Kann identisch mit der Quell-Mapping Nr. sein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Target Mapping No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3282492570 - Field 2786960094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Mapping No.</source>
+          <target>Ziel-Mapping Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Connection - Field Target Mapping No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>X2API Log</source>
+          <target>X2API Protokoll</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 2081653085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection Code</source>
+          <target>Verbindungscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Connection Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 39585143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direction</source>
+          <target>Richtung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Direction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 39585143 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export,Import,Both</source>
+          <target>Export,Import,Beides</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Direction - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 2852966117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Message</source>
+          <target>Fehlermeldung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Error Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 3592937245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fields Changed</source>
+          <target>Geänderte Felder</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Fields Changed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 4175166008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Timestamp</source>
+          <target>Zeitstempel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field HISTimestamp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 4208776898 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The JSON payload sent or received during this run. Only stored when payload logging is enabled on the connection.</source>
+          <target>Die gesendete oder empfangene JSON-Nutzlast dieses Durchlaufs. Wird nur gespeichert, wenn die Protokollierung auf der Verbindung aktiviert ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Payload - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 4208776898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JSON Payload</source>
+          <target>JSON-Nutzlast</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Payload - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 858616192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Records Processed</source>
+          <target>Verarbeitete Datensätze</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Records Processed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 2732100306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Mapping No.</source>
+          <target>Quell-Mapping Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Source Mapping No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <target>Status</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Success,Error</source>
+          <target>Erfolgreich,Fehler</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 2786960094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Mapping No.</source>
+          <target>Ziel-Mapping Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Target Mapping No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 389127248 - Field 553526790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Triggered By</source>
+          <target>Ausgelöst von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Log - Field Triggered By - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Mapping Wizard Buffer</source>
+          <target>API-Mapping-Assistent Puffer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 3330720848 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC Field Name</source>
+          <target>BC Feldname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field BC Field Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 3852469992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC Field No.</source>
+          <target>BC Feldnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field BC Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 3349558288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Include</source>
+          <target>Einschließen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field Include - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 2562840449 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JSON Key</source>
+          <target>JSON-Schlüssel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field JSON Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 1717583220 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JSON Type</source>
+          <target>JSON-Typ</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field JSON Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <target>Zeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1593492249 - Field 1093413183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sample Value</source>
+          <target>Beispielwert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISX2API Mapping Wizard Buffer - Field Sample Value - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1308405559 - Method 1083559350 - NamedType 2118798855" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are %1 transfer lines with notices/errors in the order %2.\\Do you want to continue posting?</source>
           <target>Es gibt %1 Umlagerungszeilen mit Hinweisen/Fehlern im Auftrag %2.\\Möchten Sie mit dem Buchen fortfahren?</target>
@@ -14492,6 +14858,66 @@
           <target>-- %1: %2: Manuell abgeschlossen von %3 --</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISWorkflow Nofification Mgt. - Method CreateRecordNotesOnAfterCalcWorkflowStatus - NamedType ManualCompleteTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3089062619 - NamedType 2050801723" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HTTP %1 to %2 failed: %3</source>
+          <target>HTTP %1 an %2 fehlgeschlagen: %3</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIClient - NamedType HttpSendErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3089062619 - NamedType 2197075555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HTTP request returned status %1: %2</source>
+          <target>HTTP-Anfrage hat Status %1 zurückgegeben: %2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIClient - NamedType HttpStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3318704024 - Method 2107985777 - NamedType 2373604540" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Frankfurter API response could not be parsed: %1</source>
+          <target>Frankfurter API-Antwort konnte nicht verarbeitet werden: %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIFlatTransformer - Method TransformFrankfurterRates - NamedType ParseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3318704024 - Method 2107985777 - NamedType 666514337" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Frankfurter Rates transform requires exactly 5 mapping lines (Currency Code, Starting Date, Exchange Rate Amount, Rel. Exch. Rate Amount, Relational Currency Code). Found %1 active lines.</source>
+          <target>Die Frankfurter Kurs-Transformation erfordert genau 5 Mapping-Zeilen (Währungscode, Startdatum, Wechselkursbetrag, Rel. Wechselkursbetrag, Rel. Währungscode). Gefunden: %1 aktive Zeilen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIFlatTransformer - Method TransformFrankfurterRates - NamedType MissingLineErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 83769773 - NamedType 3265578459" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target company "%1" does not exist. Check the "Target Company" field on the API connection.</source>
+          <target>Ziel-Mandant "%1" existiert nicht. Prüfen Sie das Feld "Ziel-Mandant" in der API-Verbindung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIMapper - NamedType CompanyNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 83769773 - Method 3330308893 - NamedType 2715195543" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping %1 (%2) is not enabled for API use. Set "API Enabled" = true on the mapping header.</source>
+          <target>Mapping %1 (%2) ist nicht für die API-Nutzung aktiviert. Setzen Sie "API Enabled" = true im Mapping-Kopf.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIMapper - Method CheckApiEnabled - NamedType NotEnabledErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 83769773 - Method 3330308893 - NamedType 1596066933" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping %1 (%2) does not allow direction %3. Current setting: %4.</source>
+          <target>Mapping %1 (%2) erlaubt die Richtung %3 nicht. Aktuelle Einstellung: %4.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APIMapper - Method CheckApiEnabled - NamedType WrongDirectionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3042954721 - NamedType 1801035684" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field "%1" is not set on connection %2.</source>
+          <target>Feld "%1" ist in Verbindung %2 nicht gesetzt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APISyncRunner - NamedType NoMappingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3042954721 - NamedType 646474487" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Connection Code found. Set the Connection Code in the "Parameter String" field of the Job Queue Entry.</source>
+          <target>Kein Verbindungscode gefunden. Setzen Sie den Verbindungscode im Feld "Parameterzeichenfolge" des Aufgabenwarteschlangeneintrags.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APISyncRunner - NamedType NoParameterErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3042954721 - NamedType 2680674902" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 records processed, %2 fields changed.</source>
+          <target>%1 Datensätze verarbeitet, %2 Felder geändert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2APISyncRunner - NamedType SyncOkMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 3143799267 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field Delimiter</source>
@@ -18092,6 +18518,78 @@
           <target>Fehlermeldung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming HR Data Error List - Control GetErrorMessage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 2883920637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adresskürzel</source>
+          <target>Adresskürzel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control addressCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 2475235959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Erstellt am</source>
+          <target>Erstellt am</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control createdAt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 4232699882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bezeichnung</source>
+          <target>Bezeichnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 2683860767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lfd.-Nr.</source>
+          <target>Lfd.-Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control entryNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1776223629 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sachkonto</source>
+          <target>Sachkonto</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control glAccountNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 304051935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsdatum</source>
+          <target>Rechnungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control invoiceDate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1465565208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ID der Eingangsrechnung</source>
+          <target>ID der Eingangsrechnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control invoiceId - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1108393212 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rechnungsnummer</source>
+          <target>Rechnungsnummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control invoiceNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 3354689968 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buchungsbetrag</source>
+          <target>Buchungsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control postingAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 3550673745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vorgangsbezug</source>
+          <target>Vorgangsbezug</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control transactionReference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3042873399 - Control 1764391503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Kreditorennummer</source>
+          <target>Kreditorennummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice API - Control vendorNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 796057369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Eingehende Eingangsrechnungen</source>
+          <target>Eingehende Eingangsrechnungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming Invoice List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2485361476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming SAP G/L Data List</source>
@@ -23162,6 +23660,444 @@
           <target>Blob Text</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISVendor Notes Sub - Control BlobText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>X2API Connection</source>
+          <target>X2API Verbindung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - NamedType 3681085033" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zugangsdaten wurden gespeichert.</source>
+          <target>Zugangsdaten wurden gespeichert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - NamedType CredentialSavedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - NamedType 3342232752" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gespeicherte Zugangsdaten wirklich löschen?</source>
+          <target>Gespeicherte Zugangsdaten wirklich löschen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - NamedType DeleteCredentialQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - NamedType 602748911" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bitte zuerst einen "Secret Name" eintragen.</source>
+          <target>Bitte zuerst einen "Secret Name" eintragen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - NamedType NoSecretNameErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - NamedType 1649695370" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Synchronisation abgeschlossen: %1</source>
+          <target>Synchronisation abgeschlossen: %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - NamedType SyncDoneMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target>Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unique code for this connection.</source>
+          <target>Eindeutiger Code für diese Verbindung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Short description of what this connection does.</source>
+          <target>Kurze Beschreibung dieser Verbindung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2891538263 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>When disabled this connection is skipped by the job queue but can still be triggered manually.</source>
+          <target>Wenn deaktiviert, wird diese Verbindung von der Aufgabenwarteschlange übersprungen, kann aber manuell ausgelöst werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2752369205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Run</source>
+          <target>Letzte Ausführung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control LastRun - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 668720920 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping</source>
+          <target>Zuordnung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Mapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2732100306 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping used to read data from the source (export side).</source>
+          <target>Mapping zum Lesen der Daten aus der Quelle (Exportseite).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Source Mapping No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2786960094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping used to write data to the target (import side).</source>
+          <target>Mapping zum Schreiben der Daten in das Ziel (Importseite).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Target Mapping No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 714498981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transport</source>
+          <target>Transport</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Transport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2722158932 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Authentication method used when calling the target URL.</source>
+          <target>Authentifizierungsmethode beim Aufruf der Ziel-URL.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Auth Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 2517242498 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full URL of the target API endpoint. Leave empty for same-instance company-to-company transfers.</source>
+          <target>Vollständige URL des Ziel-API-Endpunkts. Leer lassen bei mandantenübergreifenden Transfers innerhalb derselben Instanz.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Base URL - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 1225117715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key name under which the credential is stored in Isolated Storage.</source>
+          <target>Schlüsselname, unter dem die Zugangsdaten im Isolated Storage gespeichert werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Secret Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 1447262943 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows whether a credential has been saved in Isolated Storage for the configured Secret Name.</source>
+          <target>Zeigt an, ob Zugangsdaten für den konfigurierten Geheimnis-Namen im Isolated Storage gespeichert wurden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control SecretStored - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 1447262943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credential Stored</source>
+          <target>Zugangsdaten gespeichert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control SecretStored - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Control 634438274 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target company for same-instance transfers. Leave empty when Base URL is set.</source>
+          <target>Ziel-Mandant für mandantenübergreifende Transfers. Leer lassen, wenn Basis-URL gesetzt ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Control Target Company - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 2807120070 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Removes the stored credential from Isolated Storage.</source>
+          <target>Entfernt die gespeicherten Zugangsdaten aus dem Isolated Storage.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action DeleteCredential - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 2807120070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zugangsdaten löschen</source>
+          <target>Zugangsdaten löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action DeleteCredential - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 2888907977 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the API Mapping Wizard to auto-detect JSON fields from this connection and pre-fill a mapping.</source>
+          <target>Öffnet den API-Mapping-Assistenten zur automatischen Erkennung von JSON-Feldern und Vorausfüllung eines Mappings.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action MappingWizard - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 2888907977 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping-Wizard</source>
+          <target>Mapping-Wizard</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action MappingWizard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 746829113 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Runs the sync for this connection immediately.</source>
+          <target>Führt die Synchronisation für diese Verbindung sofort aus.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action RunNow - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 746829113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Jetzt synchronisieren</source>
+          <target>Jetzt synchronisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action RunNow - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 1759718803 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stores a token or password in Isolated Storage for this connection.</source>
+          <target>Speichert ein Token oder Passwort im Isolated Storage für diese Verbindung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action SetCredential - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 1759718803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zugangsdaten speichern</source>
+          <target>Zugangsdaten speichern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action SetCredential - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 858950785 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the execution log for this connection.</source>
+          <target>Zeigt das Ausführungsprotokoll für diese Verbindung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action ShowLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1023231806 - Action 858950785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Log anzeigen</source>
+          <target>Log anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection Card - Action ShowLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3133639480 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>X2API Connections</source>
+          <target>X2API Verbindungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3133639480 - Action 746829113 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Runs the sync for the selected connection immediately.</source>
+          <target>Führt die Synchronisation für die ausgewählte Verbindung sofort aus.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection List - Action RunNow - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3133639480 - Action 746829113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Jetzt synchronisieren</source>
+          <target>Jetzt synchronisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection List - Action RunNow - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3133639480 - Action 858950785 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the execution log for this connection.</source>
+          <target>Zeigt das Ausführungsprotokoll für diese Verbindung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection List - Action ShowLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3133639480 - Action 858950785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Log anzeigen</source>
+          <target>Log anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Connection List - Action ShowLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1292879554 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>X2API Log</source>
+          <target>X2API Protokoll</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Log List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1292879554 - NamedType 224698810" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Für diesen Eintrag wurde kein Payload gespeichert.</source>
+          <target>Für diesen Eintrag wurde kein Payload gespeichert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Log List - NamedType NoPayloadMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1292879554 - Action 3591764463 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the JSON payload stored for this log entry.</source>
+          <target>Zeigt die gespeicherte JSON-Nutzlast für diesen Protokolleintrag an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Log List - Action ShowPayload - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1292879554 - Action 3591764463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JSON Payload anzeigen</source>
+          <target>JSON Payload anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Log List - Action ShowPayload - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Mapping Wizard</source>
+          <target>API-Mapping-Assistent</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - NamedType 1763845894" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API call failed: %1</source>
+          <target>API-Aufruf fehlgeschlagen: %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - NamedType FetchFailedErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - NamedType 128301118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please select a Connection.</source>
+          <target>Bitte wählen Sie eine Verbindung aus.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - NamedType NoConnectionErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - NamedType 1801035684" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please enter a Target Mapping No.</source>
+          <target>Bitte geben Sie eine Ziel-Mapping Nr. ein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - NamedType NoMappingErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - NamedType 2808191070" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The API response contained no records to analyse.</source>
+          <target>Die API-Antwort enthielt keine Datensätze zur Analyse.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - NamedType NoRecordsErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - NamedType 2320893945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected connection has no Base URL. Only connections with a Base URL can be probed.</source>
+          <target>Die ausgewählte Verbindung hat keine Basis-URL. Nur Verbindungen mit einer Basis-URL können abgefragt werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - NamedType NoURLErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 2916936581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 1 of 3 – Connection &amp; Mapping</source>
+          <target>Schritt 1 von 3 – Verbindung &amp; Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control Step1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 1826542112 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>URL taken from the selected connection.</source>
+          <target>URL wird von der ausgewählten Verbindung übernommen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control BaseURLDisplay - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 1826542112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base URL</source>
+          <target>Basis-URL</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control BaseURLDisplay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 180859637 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the API connection whose endpoint will be probed.</source>
+          <target>Wählen Sie die API-Verbindung aus, deren Endpunkt abgefragt werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control ConnectionCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 180859637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection</source>
+          <target>Verbindung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control ConnectionCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 3226564119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Output = Export lines (Source Field). Input = Import lines (Destination Field).</source>
+          <target>Output = Exportzeilen (Quellfeld). Input = Importzeilen (Zielfeld).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control FieldTypeToCreate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 3226564119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Type</source>
+          <target>Feldart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control FieldTypeToCreate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 3668860607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mapping into which the wizard will insert lines. Must exist and have API Enabled = true.</source>
+          <target>Mapping, in das der Assistent Zeilen einfügt. Muss vorhanden sein und API Enabled = true haben.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control MappingNo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 3668860607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Target Mapping No.</source>
+          <target>Ziel-Mapping Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control MappingNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 4197519750 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC Table Name</source>
+          <target>BC Tabellenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control TargetTableNameDisplay - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 1005011914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC table to map the JSON fields to. Used for automatic field matching (BC-to-BC only).</source>
+          <target>BC-Tabelle, der die JSON-Felder zugeordnet werden. Wird für automatischen Feldabgleich verwendet (nur BC-zu-BC).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control TargetTableNo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 1005011914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC Table No.</source>
+          <target>BC Tabellennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control TargetTableNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 2279239964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 2 of 3 – Detected JSON Fields</source>
+          <target>Schritt 2 von 3 – Erkannte JSON-Felder</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control Step2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 2818724911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JSON Fields</source>
+          <target>JSON-Felder</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control BufferLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 1641543347 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 3 of 3 – Summary</source>
+          <target>Schritt 3 von 3 – Zusammenfassung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control Step3 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Control 2110562275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Summary</source>
+          <target>Zusammenfassung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Control SummaryText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Action 742034285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&lt; Back</source>
+          <target>&lt; Zurück</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Action Back - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Action 2667510389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finish</source>
+          <target>Beenden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Action Finish - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2707457457 - Action 1235620153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next &gt;</source>
+          <target>Weiter &gt;</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Mapping Wizard - Action Next - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 978307690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zugangsdaten</source>
+          <target>Zugangsdaten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Secret Dialog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 978307690 - Control 3567459362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source></source>
+          <target></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Secret Dialog - Control Input - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 978307690 - Control 1427920047 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bearer Token oder Webservice-Schlüssel des Benutzers. Der Wert wird verschlüsselt im Isolated Storage gespeichert.</source>
+          <target>Bearer Token oder Webservice-Schlüssel des Benutzers. Der Wert wird verschlüsselt im Isolated Storage gespeichert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Secret Dialog - Control SecretValue - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 978307690 - Control 1427920047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Token / Webservice-Schlüssel</source>
+          <target>Token / Webservice-Schlüssel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Secret Dialog - Control SecretValue - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 978307690 - Control 2994142618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC-Benutzername für die Basic Auth Authentifizierung.</source>
+          <target>BC-Benutzername für die Basic Auth Authentifizierung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Secret Dialog - Control Username - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 978307690 - Control 2994142618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Benutzername</source>
+          <target>Benutzername</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Secret Dialog - Control Username - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2257966794 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JSON Fields</source>
+          <target>JSON-Felder</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Wizard Buffer Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2257966794 - Control 3852469992 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BC field number to map this JSON key to. Auto-filled when a BC table is selected.</source>
+          <target>BC-Feldnummer, der dieser JSON-Schlüssel zugeordnet wird. Wird automatisch gefüllt, wenn eine BC-Tabelle ausgewählt ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Wizard Buffer Lines - Control BC Field No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2257966794 - Control 3349558288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Uncheck to skip this field.</source>
+          <target>Deaktivieren, um dieses Feld zu überspringen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISX2API Wizard Buffer Lines - Control Include - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2077194404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>XML Preview</source>
@@ -30831,6 +31767,78 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Control HISBal. Account - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 3498568479 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>Runs all API connections that use this mapping as source or target.</source>
+          <target>Führt alle API-Verbindungen aus, die dieses Mapping als Quelle oder Ziel verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Action HISRunAPIConnection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 3498568479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>Jetzt API synchronisieren</source>
+          <target>Jetzt API synchronisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Action HISRunAPIConnection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 3498568479 - Method 1377591017 - NamedType 128301118" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1003139731">
+          <source>Kein API-Connection für dieses Mapping gefunden.</source>
+          <target>Kein API-Connection für dieses Mapping gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Action HISRunAPIConnection - Method OnAction - NamedType NoConnectionErr</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 3498568479 - Method 1377591017 - NamedType 1649695370" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1003139731">
+          <source>Synchronisation abgeschlossen.</source>
+          <target>Synchronisation abgeschlossen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Action HISRunAPIConnection - Method OnAction - NamedType SyncDoneMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 1949983089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>API Settings</source>
+          <target>API-Einstellungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPISettings - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 2124377916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>When enabled, the outgoing payload and the raw API response are shown in a preview dialog before import. Use during setup to verify data before it is written to BC.</source>
+          <target>Wenn aktiviert, werden die ausgehende Nutzlast und die rohe API-Antwort vor dem Import in einem Vorschaudialog angezeigt. Zur Überprüfung der Daten vor dem Schreiben in BC.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPI Debug Mode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 3718392049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>Controls whether this mapping may be used for export (read), import (write), or both.</source>
+          <target>Steuert, ob dieses Mapping für Export (Lesen), Import (Schreiben) oder beides verwendet werden darf.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPI Direction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 1183030769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>When enabled, this mapping can be used as source or target in an X2API Connection.</source>
+          <target>Wenn aktiviert, kann dieses Mapping als Quelle oder Ziel in einer X2API-Verbindung verwendet werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPI Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 811687864 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>Short code used to identify this mapping in API connections.</source>
+          <target>Kurzcode zur Identifizierung dieses Mappings in API-Verbindungen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPI Endpoint Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 3820701522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3955040463">
+          <source>Applies a built-in transformation to the raw API response. Use "Frankfurter Rates" for the Frankfurter exchange rate API to convert the nested rates object into one flat record per currency.</source>
+          <target>Wendet eine integrierte Transformation auf die rohe API-Antwort an. "Frankfurter Rates" für die Frankfurter Wechselkurs-API verwenden, um das verschachtelte Kursobjekt in einen flachen Datensatz pro Währung umzuwandeln.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapCard Ext - Control HISAPI JSON Transform - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 342875074 - Control 90152981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 342875074">
+          <source>When enabled, this field is excluded from API export and import. Excel/CSV/XML behaviour is unchanged.</source>
+          <target>Wenn aktiviert, wird dieses Feld vom API-Export und -Import ausgeschlossen. Das Verhalten bei Excel/CSV/XML bleibt unverändert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapSubpage Ext - Control HISAPI Skip - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 342875074 - Control 481823382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 342875074">
+          <source>JSON property name used in API payloads. Falls back to Headline when empty.</source>
+          <target>JSON-Eigenschaftsname in API-Nutzlasten. Fällt auf Überschrift zurück, wenn leer.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISX2API MapSubpage Ext - Control HISJSON Property Name - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3066293689 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
           <source>aWF To-do Activities</source>
           <target>aWF Aufgabenaktivitäten</target>
@@ -37202,6 +38210,102 @@
           <target>Vorgabe Startzeit ZDE</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2124377916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>When enabled, the outgoing JSON payload and the raw API response are displayed in a preview dialog before processing. Use during setup to verify the data before it is written to BC.</source>
+          <target>Wenn aktiviert, werden die ausgehende JSON-Nutzlast und die rohe API-Antwort vor der Verarbeitung in einem Vorschaudialog angezeigt. Zur Überprüfung der Daten vor dem Schreiben in BC.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Debug Mode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2124377916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>API Debug Mode</source>
+          <target>API-Debugmodus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Debug Mode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3718392049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>Controls which operations are permitted via API. Export = read from BC, Import = write to BC, Both = read and write.</source>
+          <target>Steuert, welche Operationen über die API erlaubt sind. Export = aus BC lesen, Import = in BC schreiben, Beides = lesen und schreiben.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Direction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3718392049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>API Direction</source>
+          <target>API-Richtung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Direction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3718392049 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>Export,Import,Both</source>
+          <target>Export,Import,Beides</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Direction - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1183030769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>Enables this mapping for use via the X2API interface. Has no effect on Excel/CSV/XML export or import.</source>
+          <target>Aktiviert dieses Mapping für die Verwendung über die X2API-Schnittstelle. Hat keinen Einfluss auf Excel/CSV/XML-Export oder -Import.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1183030769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>API Enabled</source>
+          <target>API aktiviert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 811687864 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>Unique identifier used to reference this mapping from an API connection. Must be unique across all mappings.</source>
+          <target>Eindeutiger Bezeichner zur Referenzierung dieses Mappings aus einer API-Verbindung. Muss über alle Mappings hinweg eindeutig sein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Endpoint Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 811687864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>API Endpoint Code</source>
+          <target>API-Endpunktcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI Endpoint Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3820701522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>Applies a built-in transformation to the raw API response before import. Use "Frankfurter Rates" when importing from api.frankfurter.dev to convert the nested rates object into a flat array suitable for the Currency Exchange Rate table.</source>
+          <target>Wendet eine integrierte Transformation auf die rohe API-Antwort vor dem Import an. "Frankfurter Rates" verwenden beim Import von api.frankfurter.dev, um das verschachtelte Kursobjekt in ein flaches Array für die Wechselkurstabelle umzuwandeln.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI JSON Transform - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3820701522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>JSON Transform</source>
+          <target>JSON-Transformation</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI JSON Transform - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3820701522 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2422338026">
+          <source>None,Frankfurter Rates</source>
+          <target>Keine,Frankfurter Rates</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapHeader Ext - Field HISAPI JSON Transform - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 90152981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2218592507">
+          <source>When enabled, this field is excluded from API export and import. All other mapping behaviour (Excel, CSV, XML) is unaffected.</source>
+          <target>Wenn aktiviert, wird dieses Feld vom API-Export und -Import ausgeschlossen. Alle anderen Mapping-Funktionen (Excel, CSV, XML) sind nicht betroffen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapLine Ext - Field HISAPI Skip - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 90152981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2218592507">
+          <source>API Skip</source>
+          <target>API überspringen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapLine Ext - Field HISAPI Skip - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 481823382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2218592507">
+          <source>Property name used in the JSON payload for API export/import. Falls back to Headline if empty. Use camelCase for REST conventions, e.g. "postingDate".</source>
+          <target>Eigenschaftsname in der JSON-Nutzlast für API-Export/-Import. Fällt auf Überschrift zurück, wenn leer. camelCase für REST-Konventionen verwenden, z.B. "postingDate".</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapLine Ext - Field HISJSON Property Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 481823382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2218592507">
+          <source>JSON Property Name</source>
+          <target>JSON-Eigenschaftsname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISX2API MapLine Ext - Field HISJSON Property Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2412472491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hörmann Projekttest</source>
