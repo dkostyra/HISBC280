@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "BC25-Sync Status beim Sessionstart",
+      "trigger": "SessionStart",
+      "description": "Meldet beim Sessionstart, wenn mindestens 20 neue Commits im BC25-Repo noch nicht in main sind.",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Scripts/Sync-BC25.ps1 -StatusOnly -Threshold 20",
+        "timeout": 30
+      }
+    }
+  ]
+}
